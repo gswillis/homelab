@@ -37,7 +37,7 @@ Key points:
 
 ## 2. How it fits into the full plan
 
-Once the server runs, Forgejo becomes the main home for your repo, and GitHub stays as the offsite mirror. Photos move from Google Photos to Immich on your own hard drive. Jellyfin will serve movies, shows and music from a separate media drive to your TVs over the home network, once you have a library. Option A (one box) is the chosen design. Home Assistant talks to your sensors through the two USB radio sticks, and the UPS keeps the router and server running through short power cuts.
+Once the server runs, Forgejo becomes the main home for your repo, and GitHub stays as the offsite mirror. Photos move from Google Photos to Immich on a data SSD in the mini PC. Jellyfin starts with your music (about 150 GB) on the same data SSD, and serves it to your TV and phones over the home network. Video, if it ever grows, goes on an external drive. Option A (one box) is the chosen design. Home Assistant talks to your sensors through the two USB radio sticks, and the UPS keeps the router and server running through short power cuts.
 
 ```mermaid
 flowchart TB
@@ -58,8 +58,8 @@ flowchart TB
             FORGEJO["Forgejo - git server"]
             JELLYFIN["Jellyfin - movies, shows, music"]
             SSD["NVMe SSD - Proxmox and VMs"]
-            HDD["4 TB hard drive - photo library"]
-            MEDIA["Media drive - added when a library exists"]
+            DATA["Data SSD 2 to 4 TB - photos and music"]
+            MEDIA["External drive - video, added later if needed"]
             ZB["Zigbee stick"]
             ZW["Z-Wave stick"]
         end
@@ -82,7 +82,8 @@ flowchart TB
     PC ==>|"git push - works today"| GH
 
     PHONE -->|"auto-upload on home Wi-Fi only"| IMMICH
-    IMMICH --> HDD
+    IMMICH --> DATA
+    JELLYFIN -->|"music"| DATA
     TV -->|"stream over home network only"| JELLYFIN
     JELLYFIN --> MEDIA
     MEDIA -.->|"optional copy"| BACKUP
@@ -94,8 +95,8 @@ flowchart TB
     TABLET -->|"dashboard"| HA
     INFO -->|"dashboard"| HA
 
-    HDD -->|"backup copy"| BACKUP
-    HDD -->|"encrypted copy"| CLOUD
+    DATA -->|"backup copy"| BACKUP
+    DATA -->|"encrypted copy"| CLOUD
 
     UPS -.->|"power"| NET
     UPS -.->|"power"| ROUTER
@@ -118,9 +119,10 @@ Legend:
 |---|---|---|
 | Main git home | GitHub | Forgejo on the server |
 | GitHub's role | Primary copy | Offsite mirror |
-| Photos | Google Photos | Immich on your own hard drive, with a backup drive |
+| Photos | Google Photos | Immich on a data SSD in the mini PC, with a backup drive |
 | Streaming services | Netflix, Hulu, HBO Max, Prime, Disney+, YouTube, YouTube TV, Paramount in their own apps | Unchanged. They stay separate from Jellyfin. Test them after the Pi-hole switch |
-| Media | Not set up here | Jellyfin on a separate media drive, added once a library exists, local network only |
+| Music | Spotify, plus about 150 GB of purchased files | Jellyfin on the data SSD, backed up to the external drive, local network only |
+| Video | Not set up here | An external drive later, only if a library grows |
 | Smart home | None | Home Assistant with Zigbee and Z-Wave sticks |
 | Ad blocking | None | Pi-hole, set as your network's DNS |
 | Power protection | None | UPS for the server, router and modem |

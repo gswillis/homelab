@@ -44,6 +44,19 @@ Target: a used small-form-factor desktop to run Proxmox. Budget about $150 to $3
 - Take a photo of the model label and ID for your records.
 - Skip any listing that will not let you see it boot.
 
+## If you buy a mini PC instead
+
+You settled on a ready-made mini PC with SSD storage. A mini PC has no 3.5" bay, so the checks change:
+
+- [ ] At least two M.2 slots, or one M.2 slot plus a 2.5" SATA bay, so the system and the data can sit on separate SSDs
+- [ ] 16 GB of RAM or more, and ideally upgradable
+- [ ] At least 4 USB ports, with a couple of them USB 2.0 if possible
+- [ ] Ethernet (2.5 GbE is a bonus, not a need)
+- [ ] Intel CPU with integrated graphics (no "F" suffix if it is a desktop-class chip) for Jellyfin transcoding
+- [ ] Power adapter included
+- [ ] Data SSD of 2 to 4 TB. 4 TB is comfortable for about 1 TB of photos plus 150 GB of music, and 2 TB runs close to full
+- [ ] Check current SSD prices, because they have swung a lot
+
 ## Setting up alerts
 
 Alerts are set up in your own accounts, so you do this yourself. Do it once per search.

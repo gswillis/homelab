@@ -1,18 +1,38 @@
 # Media library (Jellyfin)
 
-Last updated: 2026-11-25
+Last updated: 2026-12-04
 
 Plan for the Jellyfin server: where media lives, how to name it, how to grow it, and what to back up. Jellyfin replaced Plex in the plan on 2026-11-25. See D14 and D15 in `docs/architecture.md`.
 
 ## Where this stands
 
-- There is no media library yet, so no media drive is needed yet.
-- The plan is to grow a library over time. Buy the media drive when there are files to put on it.
+- You have about 150 GB of music. That is the starting library, and it fits on the data SSD.
+- There is no video library yet. If one grows, it goes on an external drive.
+- Spotify and other streaming content cannot be added. Only files you own can.
 - Jellyfin is free and open source, needs no vendor account, and includes hardware transcoding at no cost.
+
+## Music first
+
+Start Jellyfin with your music.
+
+- **Where it lives:** its own folder on the data SSD, separate from the photos. It is small enough that no extra drive is needed.
+- **Space:** photos (about 1 TB) plus thumbnails plus music (about 150 GB) is roughly 1.5 TB. A 4 TB data SSD is comfortable. A 2 TB drive works but stays near full.
+- **Tags matter.** Check artist, album, year, track number and cover art before importing. A free tagging tool such as MusicBrainz Picard can fix messy files.
+- **Folder layout:** `Music / Artist Name / Album Name / 01 - Track Name.flac`.
+- **Listening:** Jellyfin's web page and phone apps (Finamp is a popular one, so check what is current for your phone) play it at home. Because there is no remote access, download albums to your phone over home Wi-Fi to listen elsewhere. Your Samsung TV's Jellyfin app can play music too, if the app is available for your model.
+- **Backups:** include the music in the external drive backup, because buying it again costs money. A cloud copy is cheap at this size.
+
+Checklist:
+
+- [ ] Confirm the music size and formats (about 150 GB, mix of MP3 and FLAC?)
+- [ ] Check and fix tags and cover art
+- [ ] Arrange the folders as `Artist / Album / Track`
+- [ ] Copy a small batch first and test playback
+- [ ] Add the music folder to the backup list
 
 ## Principles
 
-- Media lives on its own drive, never on the photo drive.
+- Video lives on its own external drive, never on the data SSD with the photos. Music (about 150 GB) is the exception, because it is small.
 - Jellyfin runs in its own container or VM named `jellyfin`, with a reserved address.
 - Local network only. No port forwarding, and keep Jellyfin's automatic port mapping (UPnP) off, along with UPnP on the eero.
 - Media is mostly replaceable. Photos are not. Spend backup effort accordingly.
@@ -38,7 +58,7 @@ Fill in as the library grows.
 |---|---|---|---|
 | Movies | | | |
 | TV shows | | | |
-| Music | | | |
+| Music | | about 150 GB | Purchased files. Lives on the data SSD |
 | Other (home videos, concerts, audiobooks) | | | |
 | **Total now** | | | |
 | **Plan for (total plus about 50%)** | | | |
@@ -86,8 +106,8 @@ media/
 | Tier | What | Where |
 |---|---|---|
 | 1 | Photos | Live copy, external drive, encrypted cloud copy |
-| 2 | Jellyfin database and configs | Proxmox VM backups on the external drive, configs in git |
-| 3 | Media files | No cloud copy. Keep original discs or purchase records. Copy to the external drive only if there is space |
+| 2 | Jellyfin database and configs, and purchased music | Proxmox VM backups on the external drive, music copied to it too, configs in git |
+| 3 | Video files | No cloud copy. Keep original discs or purchase records. Copy to the external drive only if there is space |
 
 ## Jellyfin setup checklist
 

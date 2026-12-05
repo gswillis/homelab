@@ -1,6 +1,6 @@
 # Architecture
 
-Last updated: 2026-11-25 (Option A decided, Jellyfin chosen for media, Samsung TV and streaming notes added)
+Last updated: 2026-12-04 (Option A decided, mini PC with SSDs, Jellyfin chosen, music first)
 
 This is the design reference to check before spending any money. Each decision is recorded with the choice, the reasons, the cost if it turns out wrong, and what would change it. Update it whenever a decision changes.
 
@@ -34,16 +34,17 @@ flowchart TB
         IMMICH["Immich"]
         FORGEJO["Forgejo"]
         JELLYFIN["Jellyfin - movies, shows, music"]
-        SSD["NVMe SSD - OS and VMs"]
-        HDD["4 TB HDD - photo library"]
-        MEDIA["Media drive - added when a library exists"]
+        SSD["SSD - Proxmox and VMs"]
+        DATA["Data SSD 2 to 4 TB - photos and music"]
+        MEDIA["External drive - video, added later if needed"]
         ZB["Zigbee stick"]
         ZW["Z-Wave stick"]
     end
 
-    HDD --> BACKUP["External USB drive"]
-    HDD --> CLOUD["Encrypted cloud copy"]
+    DATA --> BACKUP["External USB drive"]
+    DATA --> CLOUD["Encrypted cloud copy"]
     TV["Samsung Smart TV"] -->|"stream over home network"| JELLYFIN
+    JELLYFIN -->|"music"| DATA
     JELLYFIN --> MEDIA
     MEDIA -.->|"optional copy"| BACKUP
     UPS["UPS"] -.-> SERVER
@@ -120,7 +121,7 @@ Choose **Option B now** only if all of these are true:
 - You expect to break and rebuild the server often, and want the photos kept out of that.
 - You want mirrored drives from the start.
 
-Buy a server with a 3.5" bay either way if it fits the budget, so Option A stays usable if the NAS plan changes.
+Your ready-made mini PC has no 3.5" bay, so photos and music live on a data SSD. If the library outgrows it, a NAS (Option B) is the upgrade.
 
 **Status: Decided on 2026-11-25. Option A.**
 
@@ -140,18 +141,18 @@ Status values: Decided, Open.
 
 ### D2. Hardware class
 
-- **Choice (Option A):** a used small-form-factor desktop with a 3.5" drive bay, Intel 8th generation or newer, 16 to 32 GB RAM, an NVMe slot and at least 4 USB ports. Pick a CPU **without an "F" suffix** (for example i5-8500, not i5-8400F), so it has Intel integrated graphics for free Jellyfin hardware transcoding. Check whether the case has room for a second drive.
+- **Choice (Option A):** a ready-made mini PC (or small prebuilt) with 16 to 32 GB RAM, Ethernet, at least 4 USB ports, and either two M.2 slots or one M.2 slot plus a 2.5" SATA bay, so the system and the data can sit on separate SSDs. Pick a CPU **without an "F" suffix** if it is a desktop-class Intel chip, so it has integrated graphics for free Jellyfin hardware transcoding.
 - **Choice (Option B):** a used tiny or micro PC is enough, because the photo drive lives in the NAS.
-- **Why:** an SFF desktop has room for a 3.5" photo drive. Tiny and micro models usually do not.
+- **Why:** a ready-made mini PC is compact, quiet and needs no building. SSDs replace the 3.5" drive, so a drive bay is not required.
 - **Cost if wrong:** high. The case, bays and RAM ceiling are fixed.
 - **Status:** Decided (Option A). Check each listing against `docs/marketplace-shopping.md`.
 
 ### D3. Storage layout
 
-- **Choice (Option A):** NVMe SSD for Proxmox and the VMs, and one 4 TB hard drive for the photo library. No mirror. Media (Jellyfin) gets its own drive later, sized in D15, so a full media drive can never crowd out the photos.
+- **Choice (Option A):** one SSD (500 GB to 1 TB) for Proxmox and the VMs, and a second SSD (2 to 4 TB) for photos and music. No mirror. Large video, if it ever comes, goes on an external drive, so a full video drive can never crowd out the photos.
 - **Choice (Option B):** NVMe SSD in the server, and two mirrored 4 TB drives in the NAS.
-- **Why:** 4 TB gives about four times today's 1 TB. A mirror protects uptime, not data.
-- **Cost if wrong:** high if you later want a mirror in Option A, because it needs a second 3.5" bay.
+- **Why:** photos are about 1 TB and music about 150 GB. A 4 TB data SSD leaves comfortable room. A 2 TB drive works but runs close to full once thumbnails and growth are counted. A mirror protects uptime, not data.
+- **Cost if wrong:** high if you later want a mirror in Option A, because a mini PC with one data SSD cannot mirror.
 - **Status:** Decided (Option A).
 
 ### D4. Backups
@@ -257,13 +258,23 @@ Status values: Decided, Open.
 | Music album, MP3 | about 0.1 GB |
 
   Plan for the current library plus about 50% growth.
-- **Drive options for Option A:** a second internal 3.5" drive if the case has room, or an external USB drive. External drives can sleep or disconnect, which is tolerable for replaceable media and not for photos. A large library is the main reason to revisit Option B.
+- **Drive options for Option A:** an external USB drive for video, since a mini PC has no spare bay. External drives can sleep or disconnect, which is tolerable for replaceable video and not for photos. A large video library is the main reason to revisit Option B.
 - **Backup tiers:**
   - Tier 1, photos: three copies (live, external drive, encrypted cloud).
-  - Tier 2, system and configs: Jellyfin database and VM backups on the external drive, configs in git.
+  - Tier 2, system and configs: Jellyfin database and VM backups on the external drive, configs in git. Purchased music (about 150 GB) also goes on the external drive, because it is small and costs money to replace.
   - Tier 3, media: no cloud copy. Keep the original discs or purchase records. Copy to the external drive only if there is space.
 - **Budget impact:** deferred. When you add a media drive it costs roughly $90 to $250 depending on size, which takes Option A to about $770 to $1,385. The top end passes the $1,200 ceiling, so size the drive to what you actually own.
 - **Status:** Deferred. No library exists yet. Buy the drive when one does.
+
+### D16. Music first
+
+- **Choice:** start Jellyfin with your music, about 150 GB, stored in its own folder on the data SSD.
+- **Why:** music is small, so it needs no media drive. Spotify content is locked to its app and cannot be moved, so this covers only music you bought as plain files or ripped from discs you own.
+- **Storage:** photos (about 1 TB) plus thumbnails plus music (about 150 GB) is roughly 1.5 TB. A 4 TB data SSD is comfortable. A 2 TB drive works but stays near full.
+- **Backups:** include the music in the external drive backup. It cannot be re-downloaded without paying again. A cloud copy of it is cheap if you decide to add one.
+- **Access:** no remote access, so music plays on the home network. Most Jellyfin music apps can download albums to your phone while you are on home Wi-Fi.
+- **Needs:** clean tags and a folder layout of `Artist / Album / 01 - Track`. See `docs/media-library.md`.
+- **Status:** Decided on 2026-12-04.
 
 ## Failure walkthrough
 
@@ -370,7 +381,8 @@ Repeat the restore drills about every three months.
 - [ ] Whether to buy the eero instead of renting. Compare the monthly fee against the purchase price.
 - [ ] How to back up the Zigbee and Z-Wave networks. Check the Home Assistant documentation for each.
 - [ ] Whether to add a mirrored second drive later (Option A needs a case with two bays).
-- [ ] Media library: none yet. Its size and type decide the media drive, and a large library may reopen Option B.
+- [ ] Music: about 150 GB. Check tags and folder layout before importing.
+- [ ] Video: none yet. If it grows, it decides an external drive, and a large library may reopen Option B.
 - [x] Media server: Jellyfin, chosen 2026-11-25. Plex is out of the plan.
 - [ ] Samsung TV model year, and whether the Jellyfin app is available for it (sideload or a streaming device if not).
 - [ ] Where the media drive goes (second internal drive or external).

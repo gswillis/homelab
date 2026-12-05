@@ -57,7 +57,7 @@ Work top to bottom. Change one thing at a time and test after each step. Take a 
 ## 6. Jellyfin
 
 - [ ] Create the `jellyfin` container or VM and give it a fixed address
-- [ ] Mount the media drive and follow the folder layout in `docs/media-library.md`
+- [ ] Create a music folder on the data SSD, follow the layout in `docs/media-library.md`, and copy a small batch first
 - [ ] Pass the Intel integrated graphics through to Jellyfin if you need hardware transcoding (it is free)
 - [ ] Keep Jellyfin's automatic port mapping (UPnP) off
 - [ ] Add the libraries and test direct play from the Samsung TV
@@ -73,7 +73,7 @@ Work top to bottom. Change one thing at a time and test after each step. Take a 
 
 - [ ] Schedule Proxmox backups of the VMs to the external USB drive
 - [ ] Back up the photo library to the external drive
-- [ ] Include the Jellyfin VM in the Proxmox backups (the media files themselves are optional)
+- [ ] Include the Jellyfin VM in the Proxmox backups, and copy the music folder to the external drive (the media files themselves are optional)
 - [ ] Restore one small backup to prove it works
 - [ ] Set up an encrypted cloud copy, if you decide to use one
 - [ ] Connect the UPS by USB and set up NUT for automatic shutdown
