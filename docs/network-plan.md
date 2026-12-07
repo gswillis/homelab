@@ -87,6 +87,7 @@ Reserve a block outside the router's automatic range for infrastructure. Write t
 
 - The server uses Ethernet, not Wi-Fi.
 - No port forwarding, and UPnP stays off. Jellyfin's automatic port mapping (UPnP) stays off too.
+- If remote access is added later, the preference is Tailscale, which needs no port forwarding.
 - TVs on the eero guest network may not see Jellyfin. Keep streaming devices on the main network.
 - After pointing the eero's DNS at Pi-hole, open each streaming app on the TV (Netflix, Hulu, HBO Max, Prime, Disney+, YouTube, YouTube TV, Paramount). If one breaks, allowlist the blocked domain in Pi-hole, or turn Custom DNS off in the eero app.
 - Wi-Fi uses WPA2 or WPA3 with a strong password, plus a guest network for visitors.

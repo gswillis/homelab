@@ -1,6 +1,6 @@
 # Architecture
 
-Last updated: 2026-12-04 (Option A decided, mini PC with SSDs, Jellyfin chosen, music first)
+Last updated: 2026-12-06 (Option A decided, mini PC, Jellyfin chosen, music first, offline library, SSD prices, one SSD plus a hard drive)
 
 This is the design reference to check before spending any money. Each decision is recorded with the choice, the reasons, the cost if it turns out wrong, and what would change it. Update it whenever a decision changes.
 
@@ -34,6 +34,7 @@ flowchart TB
         IMMICH["Immich"]
         FORGEJO["Forgejo"]
         JELLYFIN["Jellyfin - movies, shows, music"]
+        KIWIX["Kiwix - Wikipedia and maps"]
         SSD["SSD - Proxmox and VMs"]
         DATA["Data SSD 2 to 4 TB - photos and music"]
         MEDIA["External drive - video, added later if needed"]
@@ -41,15 +42,18 @@ flowchart TB
         ZW["Z-Wave stick"]
     end
 
-    DATA --> BACKUP["External USB drive"]
+    DATA --> BACKUP["External hard drive - backups and offline copy"]
     DATA --> CLOUD["Encrypted cloud copy"]
     TV["Samsung Smart TV"] -->|"stream over home network"| JELLYFIN
     JELLYFIN -->|"music"| DATA
+    KIWIX -->|"serves ZIM and map files"| DATA
+    DATA -.->|"offline library copy"| BACKUP
     JELLYFIN --> MEDIA
     MEDIA -.->|"optional copy"| BACKUP
     UPS["UPS"] -.-> SERVER
     UPS -.-> EERO
     UPS -.-> NET
+    AWAY["Phone away from home"] -.->|"Tailscale - later, optional"| SERVER
 ```
 
 ### Option B: server plus a separate NAS - not chosen for now
@@ -94,7 +98,7 @@ Rejected. USB drives can sleep or disconnect, and passing them to a VM adds frag
 
 | | Option A: one box | Option B: server plus NAS |
 |---|---|---|
-| Rough cost | about $680 to $1,135 | about $925 to $1,545 |
+| Rough cost | about $680 to $1,135 before the 2026 SSD price jump. See D3 | about $925 to $1,545 |
 | Fits the $1,200 ceiling? | Yes, with room | Only with lean choices. The top end does not fit |
 | Boxes to run and learn | One | Two |
 | Photos survive a server experiment gone wrong | Only through backups | Yes. The NAS is separate from the experiments |
@@ -153,6 +157,8 @@ Status values: Decided, Open.
 - **Choice (Option B):** NVMe SSD in the server, and two mirrored 4 TB drives in the NAS.
 - **Why:** photos are about 1 TB and music about 150 GB. A 4 TB data SSD leaves comfortable room. A 2 TB drive works but runs close to full once thumbnails and growth are counted. A mirror protects uptime, not data.
 - **Cost if wrong:** high if you later want a mirror in Option A, because a mini PC with one data SSD cannot mirror.
+- **SSD prices (December 2026, approximate):** an AI-driven flash shortage has pushed prices up, roughly $210 to $450 for 2 TB NVMe, $550 to $1,000 for 4 TB NVMe, about $330 for 4 TB SATA, and $80 to $110 for a 4 TB hard drive. Your preference is a 4 TB and a 2 TB SSD. That could cost $760 to $1,450 for the two, which strains the $1,200 ceiling. See the options in `docs/offline-library.md` and decide against live prices.
+- **Decision (2026-12-06):** one 4 TB SSD for data, plus a hard drive for backups and the cold copy. Proxmox goes on the SSD that comes with the mini PC, if it has one. The second 2 TB SSD is dropped for now. Choose SATA or NVMe by the mini PC's slots and live prices, because a 4 TB SATA SSD is much cheaper than a 4 TB NVMe.
 - **Status:** Decided (Option A).
 
 ### D4. Backups
@@ -188,10 +194,12 @@ Status values: Decided, Open.
 
 ### D8. Remote access
 
-- **Choice:** none.
-- **Why:** it removes most exposure risk. Immich uploads happen when phones are on home Wi-Fi.
+- **Choice:** none for now. If remote access is added later, the preference is **Tailscale**.
+- **Why none for now:** it removes most exposure risk. Immich uploads happen when phones are on home Wi-Fi.
+- **Why Tailscale later:** it is a private network between your own devices, needs no port forwarding and no public web address, and reaches every service on the server (Home Assistant, Immich, Jellyfin), not only Home Assistant. Its Personal plan is free for up to six users with unlimited devices (checked December 2026). The trade-offs are an account and the app on each remote device.
+- **Alternative:** Nabu Casa's Home Assistant Cloud, being renamed Home Assistant Link, is the easiest route for Home Assistant only. It is paid, and it does not cover Immich or Jellyfin.
 - **Cost if wrong:** low. It is simple to add later.
-- **Status:** Decided.
+- **Status:** Decided. Revisit after the system has run at home for a few weeks. Adding Tailscale reverses the "no remote-access tools" line in the security checklist, so update that then.
 
 ### D9. Source control
 
@@ -276,6 +284,16 @@ Status values: Decided, Open.
 - **Needs:** clean tags and a folder layout of `Artist / Album / 01 - Track`. See `docs/media-library.md`.
 - **Status:** Decided on 2026-12-04.
 
+### D17. Offline library (Wikipedia and maps)
+
+- **Choice:** Kiwix serving English Wikipedia with pictures (about 127 GB), plus offline maps for the United States and Canada, and the whole world if affordable. A cold copy goes on an external hard drive.
+- **Why:** it works with no internet and costs little space. Both are replaceable, so they sit below photos and music in backup priority.
+- **Where:** a small container named `kiwix` on the server, with the files on the data SSD in `offline/` folders.
+- **Cold storage:** use a hard drive, not an unpowered SSD. With one hard drive, it is both the backup drive and the cold copy, kept unplugged between uses. A second hard drive ($80 to $110) adds redundancy later. Keep a SHA-256 manifest in git, check the drive every 6 to 12 months, keep two copies, and replace drives about every 5 years.
+- **Details:** see `docs/offline-library.md`.
+- **Cost if wrong:** low. Everything can be downloaded again.
+- **Status:** Decided to do it. Drive sizes are open (see D3).
+
 ## Failure walkthrough
 
 For each scenario: the planned answer, what you need to build so the answer is true, and a box to tick once you have proved it. You do not have these answers yet. This table is how you get them.
@@ -297,6 +315,7 @@ For each scenario: the planned answer, what you need to build so the answer is t
 | Jellyfin VM breaks | Jellyfin is down. The media files are untouched | Restore the Jellyfin VM from its Proxmox backup. The library rescans | [ ] |
 | Internet down while watching | Local playback should keep working, because Jellyfin has no cloud sign-in. Metadata for newly added items will not download until the internet returns | Test it as a drill | [ ] |
 | Heavy transcode during a photo import | The server slows down for everything | Schedule imports for off-hours. Prefer direct play | [ ] |
+| Cold drive deteriorates or is lost | The offline copy is damaged | Re-download it, because it is replaceable. Check checksums every 6 to 12 months and keep a second copy | [ ] |
 | A streaming app breaks after the Pi-hole switch | Netflix, Hulu or another app stops loading | Allowlist the blocked domain in Pi-hole, or turn Custom DNS off in the eero app to go back | [ ] |
 
 ### What changes with a NAS (Option B)
@@ -369,6 +388,7 @@ Do these before trusting the system with the only copy of anything.
 | Jellyfin direct play | Play a video to your TV from the server | It plays without transcoding | After Jellyfin is set up |
 | Jellyfin offline | Turn the internet off at the modem and play a local file | Playback works | After Jellyfin is set up |
 | Streaming apps | After switching DNS, open each streaming app on the TV | Each one loads and plays | After Pi-hole is set up |
+| Offline library check | Plug in the cold drive and compare checksums with the manifest | Every file matches | Every 6 to 12 months |
 
 Repeat the restore drills about every three months.
 
@@ -384,6 +404,10 @@ Repeat the restore drills about every three months.
 - [ ] Music: about 150 GB. Check tags and folder layout before importing.
 - [ ] Video: none yet. If it grows, it decides an external drive, and a large library may reopen Option B.
 - [x] Media server: Jellyfin, chosen 2026-11-25. Plex is out of the plan.
+- [x] Remote access: none for now. If added later, Tailscale (your preference, noted 2026-12-04).
+- [x] SSD plan: one 4 TB SSD plus a hard drive, decided 2026-12-06. Pick SATA or NVMe by the mini PC's slots and live prices.
+- [ ] Confirm the mini PC's slots (2.5" SATA bay or a second M.2) and whether it includes a system SSD.
+- [ ] Map sizes for the United States, Canada and the world, once downloaded.
 - [ ] Samsung TV model year, and whether the Jellyfin app is available for it (sideload or a streaming device if not).
 - [ ] Where the media drive goes (second internal drive or external).
 

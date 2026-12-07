@@ -69,6 +69,15 @@ Work top to bottom. Change one thing at a time and test after each step. Take a 
 - [ ] Create a private `homelab` repo there and add it as a second remote
 - [ ] Set up a push mirror to the private GitHub repo
 
+## Offline library (optional)
+
+- [ ] Create the `kiwix` container and give it a fixed address
+- [ ] Create `offline/wikipedia` and `offline/maps` folders on the data SSD
+- [ ] Copy the ZIM and map files in, and check them against the checksum manifest
+- [ ] Test reading Wikipedia from a phone and a PC on the home network
+- [ ] Copy the folders to the cold hard drive and store it safely
+- [ ] Commit the checksum manifest to git
+
 ## 8. Backups and power
 
 - [ ] Schedule Proxmox backups of the VMs to the external USB drive
@@ -84,3 +93,14 @@ Work top to bottom. Change one thing at a time and test after each step. Take a 
 - [ ] No port forwarding, and UPnP is off on the router
 - [ ] Every service has a unique password in the password manager
 - [ ] The household guide is updated with the real names and who to ask
+
+## 10. Later, optional: remote access
+
+Only do this after the system has run at home for a few weeks. The preference is Tailscale. Follow Tailscale's current documentation for the exact steps.
+
+- [ ] Decide what you want to reach while away (Home Assistant, photos, music)
+- [ ] Create a Tailscale account, and turn on two-factor authentication for the sign-in you use
+- [ ] Install Tailscale on the server side, and on each phone or laptop that needs access
+- [ ] Keep every router port closed. Tailscale needs no port forwarding
+- [ ] Update the security checklist and `docs/architecture.md` (D8) to match
+- [ ] Test Immich uploads and music playback from away

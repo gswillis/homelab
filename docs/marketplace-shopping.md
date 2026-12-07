@@ -54,7 +54,9 @@ You settled on a ready-made mini PC with SSD storage. A mini PC has no 3.5" bay,
 - [ ] Ethernet (2.5 GbE is a bonus, not a need)
 - [ ] Intel CPU with integrated graphics (no "F" suffix if it is a desktop-class chip) for Jellyfin transcoding
 - [ ] Power adapter included
-- [ ] Data SSD of 2 to 4 TB. 4 TB is comfortable for about 1 TB of photos plus 150 GB of music, and 2 TB runs close to full
+- [ ] Includes a system SSD of 500 GB or more, so you only buy the 4 TB data SSD
+- [ ] Has a free 2.5" SATA bay, so a cheaper 4 TB SATA SSD fits (otherwise you need a 4 TB NVMe, which costs far more)
+- [ ] Data SSD: 4 TB is comfortable for photos, music and the offline library, and 2 TB runs close to full. SSD prices are very high in late 2026, so see `docs/offline-library.md` for the options
 - [ ] Check current SSD prices, because they have swung a lot
 
 ## Setting up alerts
