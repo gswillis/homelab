@@ -57,6 +57,7 @@ flowchart TB
             IMMICH["Immich - photos and video"]
             FORGEJO["Forgejo - git server"]
             JELLYFIN["Jellyfin - movies, shows, music"]
+            KIWIX["Kiwix - Wikipedia and maps"]
             SSD["NVMe SSD - Proxmox and VMs"]
             DATA["Data SSD 2 to 4 TB - photos and music"]
             MEDIA["External drive - video, added later if needed"]
@@ -64,7 +65,7 @@ flowchart TB
             ZW["Z-Wave stick"]
         end
 
-        BACKUP["External USB backup drive"]
+        BACKUP["External hard drive - backups and offline copy"]
         PC["Windows PC - VS Code and Git"]
         PHONE["Phones with Immich app"]
         SENSORS["Zigbee and Z-Wave sensors"]
@@ -84,6 +85,8 @@ flowchart TB
     PHONE -->|"auto-upload on home Wi-Fi only"| IMMICH
     IMMICH --> DATA
     JELLYFIN -->|"music"| DATA
+    KIWIX -->|"serves Wikipedia and maps"| DATA
+    DATA -.->|"offline library copy"| BACKUP
     TV -->|"stream over home network only"| JELLYFIN
     JELLYFIN --> MEDIA
     MEDIA -.->|"optional copy"| BACKUP
@@ -101,6 +104,7 @@ flowchart TB
     UPS -.->|"power"| NET
     UPS -.->|"power"| ROUTER
     UPS -.->|"power and shutdown signal"| SERVER
+    PHONE -.->|"Tailscale when away - later, optional"| SERVER
 
     classDef have fill:#E1F5EE,stroke:#0F6E56,color:#04342C
     class PC,GH have
@@ -120,6 +124,9 @@ Legend:
 | Main git home | GitHub | Forgejo on the server |
 | GitHub's role | Primary copy | Offsite mirror |
 | Photos | Google Photos | Immich on a data SSD in the mini PC, with a backup drive |
+| Network gear | Rented eero | The eero stays. A spare EdgeRouter X and access point are a phase-two option |
+| Remote access | None | None by design. If added later, Tailscale (no open ports) |
+| Offline library | None | Kiwix on the server (English Wikipedia, maps for the US, Canada and ideally the world), with the offline copy on the external hard drive |
 | Streaming services | Netflix, Hulu, HBO Max, Prime, Disney+, YouTube, YouTube TV, Paramount in their own apps | Unchanged. They stay separate from Jellyfin. Test them after the Pi-hole switch |
 | Music | Spotify, plus about 150 GB of purchased files | Jellyfin on the data SSD, backed up to the external drive, local network only |
 | Video | Not set up here | An external drive later, only if a library grows |

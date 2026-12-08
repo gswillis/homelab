@@ -1,6 +1,6 @@
 # Network plan
 
-Last updated: 2026-11-25
+Last updated: 2026-12-08
 
 Fill in the blanks when you open the eero app. Do not guess addresses. Use the ones the app shows.
 
@@ -59,6 +59,30 @@ Both required features exist, so the plan works with the current router. No upgr
 - If you buy, cover the same space as the rented units, check the model, and move the network to your own eero account.
 - Swapping the eero causes a short outage, so do it when nobody is online.
 - Revisit after the server and UPS are running.
+
+## Spare gear: EdgeRouter X and access point (phase two)
+
+You found a Ubiquiti EdgeRouter X, a round Ubiquiti access point and a PoE injector (2026-12-08). They are not part of the first build.
+
+**What they could do**
+
+- Replace the rented eero, which saves the rental fee.
+- Hand Pi-hole's address directly to devices as their DNS server, so Pi-hole shows per-device stats. The eero hides this.
+- Support separate networks (VLANs), so smart devices could sit apart from everything else.
+
+**Why not now**
+
+- A misconfigured router takes the whole house offline, which is a lot for a first project.
+- The access point needs Ubiquiti's controller software, which would run on a PC or the future server. Older models may not work with current software, so check.
+- One access point may cover less than the eero mesh, and it may be older Wi-Fi.
+
+**Before connecting anything**
+
+- Read the PoE injector and power adapter labels for voltage (24 V versus 48 V) and match each adapter to its device.
+- Factory reset the gear and update the firmware before connecting it to the internet.
+- Do not expose the management page to outside traffic.
+
+**Decision:** keep the eero for now. Revisit after the server and UPS are running, once you want to own the network, add VLANs, or get per-device Pi-hole stats. It can also act as a spare router or extra Ethernet ports in a pinch.
 
 ## Address plan
 

@@ -1,6 +1,6 @@
 # Architecture
 
-Last updated: 2026-12-06 (Option A decided, mini PC, Jellyfin chosen, music first, offline library, SSD prices, one SSD plus a hard drive)
+Last updated: 2026-12-08 (spare Ubiquiti gear noted; Option A decided, mini PC, Jellyfin chosen, music first, offline library, SSD prices, one SSD plus a hard drive)
 
 This is the design reference to check before spending any money. Each decision is recorded with the choice, the reasons, the cost if it turns out wrong, and what would change it. Update it whenever a decision changes.
 
@@ -173,7 +173,7 @@ Status values: Decided, Open.
 - **Choice:** the eero's Custom DNS points to Pi-hole, with a public resolver as the second server.
 - **Why:** it applies network-wide and needs no per-device setup, and the second server keeps the internet working when the server is off.
 - **Trade-offs:** Pi-hole sees requests from the eero, so no per-device stats. Some lookups may go to the public resolver and skip blocking. Check how much in the Pi-hole query log. Test your streaming apps after the switch, because blocking can occasionally break an app. If one breaks, allowlist the domain it needs.
-- **Would change it:** a second Pi-hole on a small device as the secondary, if the leaks bother you.
+- **Would change it:** a second Pi-hole on a small device as the secondary, if the leaks bother you. The spare EdgeRouter X could replace the eero and give Pi-hole per-device stats (see `docs/network-plan.md`).
 - **Status:** Decided for now. Review after a week of real use.
 
 ### D6. Network separation
@@ -181,7 +181,7 @@ Status values: Decided, Open.
 - **Choice:** one network plus the eero guest network for visitors.
 - **Why:** simplest, and enough to start.
 - **Cost if wrong:** medium to high if you later want smart devices isolated on their own network.
-- **Would change it:** you want smart-home devices separated. Check what your eero supports before assuming it can.
+- **Would change it:** you want smart-home devices separated. Check what your eero supports before assuming it can. The spare EdgeRouter X supports VLANs, but using it means swapping the router (see `docs/network-plan.md`).
 - **Status:** Decided for now.
 
 ### D7. Radios
@@ -406,6 +406,7 @@ Repeat the restore drills about every three months.
 - [x] Media server: Jellyfin, chosen 2026-11-25. Plex is out of the plan.
 - [x] Remote access: none for now. If added later, Tailscale (your preference, noted 2026-12-04).
 - [x] SSD plan: one 4 TB SSD plus a hard drive, decided 2026-12-06. Pick SATA or NVMe by the mini PC's slots and live prices.
+- [ ] Spare Ubiquiti gear: identify the access point model and the injector voltage, then decide whether to use it in phase two.
 - [ ] Confirm the mini PC's slots (2.5" SATA bay or a second M.2) and whether it includes a system SSD.
 - [ ] Map sizes for the United States, Canada and the world, once downloaded.
 - [ ] Samsung TV model year, and whether the Jellyfin app is available for it (sideload or a streaming device if not).

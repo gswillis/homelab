@@ -48,3 +48,21 @@ Status values: Not paired, Paired, Retired.
 | Device | Model and year | Connection | Notes |
 |---|---|---|---|
 | Samsung Smart TV | | Prefer Ethernet | The only Jellyfin client. Check the model year for the Jellyfin app. Also runs the streaming apps (Netflix, Hulu, HBO Max, Prime, Disney+, YouTube, YouTube TV, Paramount) |
+| Ubiquiti EdgeRouter X | Found in the basement 2026-12-08. Label reads EdgeRouter X | Wired, five ports | Spare. A phase-two option, see `docs/network-plan.md` |
+| Ubiquiti round access point | Model unknown. Read the label on the underside | Wi-Fi, powered by a PoE injector | Spare. Needs Ubiquiti controller software. Check the requirements for the exact model |
+| PoE injector and power adapters | Voltage unknown. Read the label on each | Mains | Check the voltage before connecting anything |
+
+## Spare network gear (found 2026-12-08)
+
+- The EdgeRouter X is identified from its label. The access point looks like a Ubiquiti round access point, but the model is not confirmed. The black box with the Ethernet cable looks like a PoE injector.
+- Ubiquiti's download page lists EdgeRouter X firmware v3.0.1 dated October 30, 2025, so it still gets updates, though it is old hardware.
+- **Safety:** Ubiquiti uses different power-over-Ethernet types (24 V and 48 V). Connecting the wrong adapter or injector to a device that is not built for it can damage it. Read each label before plugging anything in.
+- Factory reset the gear and update the firmware before connecting it to the internet. Do not expose its management page to outside traffic.
+
+Checklist:
+
+- [ ] Read the model name on the underside of the access point
+- [ ] Read the output voltage on the PoE injector and on each power adapter
+- [ ] Match each adapter to the device it belongs to
+- [ ] Check the current controller software requirements for the access point model
+

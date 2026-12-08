@@ -19,9 +19,13 @@ homelab/
     server-day-checklist.md         what to do when the hardware arrives
     home-assistant-study-guide.md   concepts, examples and a short quiz
     media-library.md                Jellyfin plan: folders, growing, backup tiers
+    github-issues.md                the open items as GitHub issues and labels
+    offline-library.md              Wikipedia and maps, drive plan, cold storage, checksums
     password-manager.md             short version, with a link to the full guide
     ssh-setup.md                    SSH key walkthrough for Windows
     marketplace-shopping.md         what to buy used, what to check, how to set alerts
+  scripts/
+    create-issues.ps1               creates the GitHub labels and issues (run once)
   homeassistant/
     secrets.example.yaml            placeholders only, never real values
   esphome/                          ESPHome device files, later
@@ -34,8 +38,11 @@ homelab/
 - Commit small and often. One change, one commit, with a message that says what changed.
 - Barcodes (EAN numbers), FCC IDs and model names are fine to commit. They are public product IDs.
 - **Never use the Z-Wave smart plug with an EV charger.** GM says not to use wall adapters or extension cords of any kind with its charge cord, and the plug's documented load types do not include EV charging. See `docs/devices.md`.
+- Remote access: none for now. If added later, use Tailscale (no port forwarding).
 
 ## Pre-hardware tracker
+
+The open items below are also written up as GitHub issues in `docs/github-issues.md`, with a script to create them (`scripts/create-issues.ps1`). Once they exist on GitHub, track progress there.
 
 Status key: `[x]` done, `[ ]` to do, `[-]` skipped on purpose.
 
@@ -70,6 +77,7 @@ Status key: `[x]` done, `[ ]` to do, `[-]` skipped on purpose.
 - [ ] Note the eero model, subnet and DHCP range in `docs/network-plan.md`
 - [ ] Confirm the modem is modem-only (not a router combo)
 - [ ] Find the monthly eero rental fee, and decide about buying later
+- [ ] Identify the spare Ubiquiti gear: access point model (underside label) and PoE injector voltage. It is a phase-two option, see `docs/network-plan.md`
 
 ### 5. Photo move prep
 
@@ -87,13 +95,20 @@ Status key: `[x]` done, `[ ]` to do, `[-]` skipped on purpose.
 ### 7. Before spending
 
 - [x] Decide Option A (one box) over B (server plus NAS), 2026-11-25
-- [ ] Start the media plan in `docs/media-library.md`. There is no library yet, so the media drive is deferred
+- [ ] Start the music-first plan in `docs/media-library.md` (about 150 GB, fits the data SSD). The video drive is deferred
 - [x] Choose Jellyfin over Plex, 2026-11-25
 - [ ] Review the open decisions in `docs/architecture.md`
 - [ ] Find the Samsung TV's model year and check for the Jellyfin app (`docs/media-library.md`)
 - [ ] Settle or accept the other open decisions
 - [ ] Walk through the failure scenarios and close the gaps you care about
 - [ ] Check every listing against the architecture before buying
+
+### 8. Offline library
+
+- [x] SSD plan: one 4 TB SSD plus a hard drive (decided 2026-12-06). Choose SATA or NVMe by the mini PC's slots and live prices
+- [ ] Check the internet plan for data caps before big downloads
+- [ ] Download English Wikipedia and maps for the US and Canada (world if affordable)
+- [ ] Set up checksums and a cold hard drive copy
 
 ## Related docs
 
