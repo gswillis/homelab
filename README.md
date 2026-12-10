@@ -1,114 +1,124 @@
 # Homelab
 
-Plans, configs and notes for my home server: Proxmox, Pi-hole, Home Assistant, Immich, Forgejo and Jellyfin. No outside access, local first.
+Plans, configs and notes for my home server. No outside access, local first.
 
-Last updated: 2026-11-25
+- **Phase 1:** basic server functionality (Proxmox, Pi-hole, Home Assistant, Immich, Forgejo, backups and power).
+- **Phase 2:** adding functionality (Jellyfin, offline library, smart mirror, water leak sensors, displays, remote access).
+
+Last updated: 2026-12-09
 
 ## Folder map
 
 ```text
 homelab/
-  README.md                         this file and the tracker
-  .gitignore                        keeps secrets and big files out
+  README.md                          this file and the tracker
+  .gitignore                         keeps secrets and big files out
   docs/
-    devices.md                      inventory of sensors and devices
-    naming-scheme.md                how to name rooms, devices, VMs
-    network-plan.md                 addresses, DNS, router checks
-    flow-diagrams.md                today's flow and the full plan, as diagrams
-    architecture.md                 design options, decisions, failure walkthrough, runbooks
-    server-day-checklist.md         what to do when the hardware arrives
-    home-assistant-study-guide.md   concepts, examples and a short quiz
-    media-library.md                Jellyfin plan: folders, growing, backup tiers
-    github-issues.md                the open items as GitHub issues and labels
-    offline-library.md              Wikipedia and maps, drive plan, cold storage, checksums
-    password-manager.md             short version, with a link to the full guide
-    ssh-setup.md                    SSH key walkthrough for Windows
-    marketplace-shopping.md         what to buy used, what to check, how to set alerts
+    README.md                        index of the docs by phase
+    common/                          applies to every phase
+      architecture.md                design options, decisions D1 to D19, failure walkthrough, drills
+      flow-diagrams.md               diagrams, with phase 2 items marked
+      devices.md                     inventory of sensors and other devices
+      naming-scheme.md               how to name rooms, devices, containers and VMs
+      password-manager.md            options and what to store
+      ssh-setup.md                   SSH key setup on Windows
+      plan.md                        the plan for beginners
+      household-guide.md             plain-language guide for the household
+      github-issues.md               labels and issues, by phase
+      moving-plan.md                 what to do now and later, around the move
+    phase_1/                         basic server functionality
+      network-plan.md                router facts, eero notes, address plan, DNS
+      server-day-checklist.md        step-by-step checklist for the core server
+      marketplace-shopping.md        what to buy used, and how to set alerts
+      home-assistant-study-guide.md  concepts, examples and a quiz
+    phase_2/                         adding functionality
+      phase-2-checklist.md           checklist for everything in phase 2
+      media-library.md               Jellyfin: music first, folders, backup tiers
+      offline-library.md             Wikipedia and maps, drive plan, cold storage
+      smart-mirror.md                smart mirror design, parts, build
+      smart-mirror-shopping-list.md  everything to buy for the mirror
+      water-sensors.md               Govee water leak sensors
   scripts/
-    create-issues.ps1               creates the GitHub labels and issues (run once)
+    create-issues.ps1                creates the GitHub labels and issues (run once)
   homeassistant/
-    secrets.example.yaml            placeholders only, never real values
-  esphome/                          ESPHome device files, later
-  docker/                           compose files (Immich and others), later
+    secrets.example.yaml             placeholders only, never real values
+  esphome/                           ESPHome device files, later
+  docker/                            compose files (Immich and others), later
 ```
 
 ## Rules
 
-- Never commit `secrets.yaml`, passwords, API keys, Wi-Fi passwords, or Z-Wave PINs, QR codes and DSKs. Those go in the password manager.
+- Never commit `secrets.yaml`, passwords, API keys, Wi-Fi passwords, calendar links, or Z-Wave PINs, QR codes and DSKs. Those go in the password manager.
 - Commit small and often. One change, one commit, with a message that says what changed.
 - Barcodes (EAN numbers), FCC IDs and model names are fine to commit. They are public product IDs.
-- **Never use the Z-Wave smart plug with an EV charger.** GM says not to use wall adapters or extension cords of any kind with its charge cord, and the plug's documented load types do not include EV charging. See `docs/devices.md`.
+- **Never use the Z-Wave smart plug with an EV charger.** GM says not to use wall adapters or extension cords of any kind with its charge cord, and the plug's documented load types do not include EV charging. See `docs/common/devices.md`.
 - Remote access: none for now. If added later, use Tailscale (no port forwarding).
+- Put new docs in the phase they belong to. Put cross-cutting docs in `common`.
 
-## Pre-hardware tracker
+## Tracker
 
-The open items below are also written up as GitHub issues in `docs/github-issues.md`, with a script to create them (`scripts/create-issues.ps1`). Once they exist on GitHub, track progress there.
+The open items are also written up as GitHub issues in `docs/common/github-issues.md`, with a script to create them (`scripts/create-issues.ps1`). No issues have been created yet. Once they exist on GitHub, track progress there.
 
 Status key: `[x]` done, `[ ]` to do, `[-]` skipped on purpose.
 
-### 1. Check the two sensors
+### Common
 
-- [x] Sensor 1 identified: Shelly BLU H&T ZB (Zigbee and Bluetooth temperature and humidity sensor), barcode 3800238072414
+- [x] Local repo and private GitHub repo set up, docs committed
+- [x] Option A (one box) chosen over a NAS, 2026-11-25
+- [x] Mini PC with SSDs, one 4 TB data SSD plus a hard drive, 2026-12-06
+- [ ] Set up a password manager (`docs/common/password-manager.md`)
+- [ ] Secure the GitHub account with two-factor
+- [ ] Generate an SSH key and add it to GitHub (`docs/common/ssh-setup.md`)
+- [ ] Review the open decisions in `docs/common/architecture.md`
+- [ ] Moving soon, new place unknown: do the location-free tasks now and hold the rest (`docs/common/moving-plan.md`)
+
+### Phase 1: basic server functionality
+
+Sensors
+- [x] Sensor 1 identified: Shelly BLU H&T ZB (Zigbee and Bluetooth temperature and humidity sensor)
 - [x] Sensor 2 identified: Shelly Wave Plug US (Z-Wave smart plug with power metering), FCC ID 28DC6-WAVEPLUGUS
-- [x] Z-Wave region confirmed: the plug is a US version at 908.4 MHz, so buy a US Z-Wave stick
-- [ ] Photograph each box and label. For the plug, photograph the Z-Wave DSK label (it has the 5-digit PIN). Store the photos in the password manager, not in git
+- [x] Z-Wave region confirmed: US version at 908.4 MHz, so buy a US Z-Wave stick
+- [ ] Photograph each box and label, including the Wave Plug's DSK label with the 5-digit PIN, into the password manager
 - [ ] Do not pair either device to anything else yet
-- [ ] Read the safety note in `docs/devices.md` before choosing what to plug into the Wave Plug
 
-### 2. Practice on the PC
-
-- [-] Skipped on purpose: no VM managers on the PC
-- [ ] Read `docs/home-assistant-study-guide.md` instead, and try the quiz at the end
-
-### 3. Prep the repo
-
-- [x] Local repo and private GitHub repo set up
-- [ ] Commit this starter set of files
-- [ ] Fill in the rooms in `docs/devices.md`
-- [ ] Agree the room and device names in `docs/naming-scheme.md`
-- [ ] Fill in the subnet and reservations in `docs/network-plan.md`
-
-### 4. Router check
-
-- [x] Router is an eero (rented from the ISP), connected to an owned modem
-- [x] Router can reserve fixed addresses (Reservations & Port Forwarding in the eero app)
-- [x] Router lets me set custom DNS (no eero Plus, so the setting is not blocked)
+Network (redo at the new place)
+- [x] Router is an eero (rented), connected to an owned modem
+- [x] Router can reserve fixed addresses and set custom DNS (no eero Plus)
 - [x] Leave IPv6 off for now
-- [ ] Note the eero model, subnet and DHCP range in `docs/network-plan.md`
-- [ ] Confirm the modem is modem-only (not a router combo)
+- [ ] Note the eero model, subnet and DHCP range in `docs/phase_1/network-plan.md`
+- [ ] Confirm the modem is modem-only
 - [ ] Find the monthly eero rental fee, and decide about buying later
-- [ ] Identify the spare Ubiquiti gear: access point model (underside label) and PoE injector voltage. It is a phase-two option, see `docs/network-plan.md`
 
-### 5. Photo move prep
+Repo and learning
+- [ ] Fill in the rooms in `docs/common/devices.md` and agree the names in `docs/common/naming-scheme.md`
+- [ ] Read `docs/phase_1/home-assistant-study-guide.md` and take the quiz
 
-- [ ] Check library size in Google Photos or Takeout, to confirm the 1 TB estimate
-- [ ] Delete obvious junk and duplicates first
-- [ ] Do not start a full Takeout until the photo drive and backup drive exist
+Photos
+- [ ] Check the library size and clean up. Do not start a full Takeout until the drives exist
 
-### 6. Housekeeping
+Buying (after the move is simpler)
+- [ ] Set up Marketplace and eBay alerts (`docs/phase_1/marketplace-shopping.md`)
+- [ ] Choose the mini PC, then buy the 4 TB data SSD and the hard drive, a UPS, and the Zigbee and Z-Wave sticks
 
-- [ ] Pick and set up a password manager (`docs/password-manager.md` and the full guide)
-- [ ] Generate an SSH key and add it to GitHub (`docs/ssh-setup.md`)
-- [ ] Work through the Home Assistant study guide
-- [ ] Set up Marketplace and eBay alerts from `docs/marketplace-shopping.md`
+Build
+- [ ] Server day (`docs/phase_1/server-day-checklist.md`)
+- [ ] Pair the two Shelly devices
+- [ ] Switch the eero DNS to Pi-hole and test the streaming apps
+- [ ] Backups and restore drills
+- [ ] Move photos from Google Photos to Immich
 
-### 7. Before spending
+### Phase 2: adding functionality
 
-- [x] Decide Option A (one box) over B (server plus NAS), 2026-11-25
-- [ ] Start the music-first plan in `docs/media-library.md` (about 150 GB, fits the data SSD). The video drive is deferred
-- [x] Choose Jellyfin over Plex, 2026-11-25
-- [ ] Review the open decisions in `docs/architecture.md`
-- [ ] Find the Samsung TV's model year and check for the Jellyfin app (`docs/media-library.md`)
-- [ ] Settle or accept the other open decisions
-- [ ] Walk through the failure scenarios and close the gaps you care about
-- [ ] Check every listing against the architecture before buying
+Start only after the phase 1 checks pass. See `docs/phase_2/phase-2-checklist.md`.
 
-### 8. Offline library
-
-- [x] SSD plan: one 4 TB SSD plus a hard drive (decided 2026-12-06). Choose SATA or NVMe by the mini PC's slots and live prices
-- [ ] Check the internet plan for data caps before big downloads
-- [ ] Download English Wikipedia and maps for the US and Canada (world if affordable)
-- [ ] Set up checksums and a cold hard drive copy
+- [ ] Music: check size, tags and folders, then set up Jellyfin (`docs/phase_2/media-library.md`)
+- [ ] Find the Samsung TV model year and check for the Jellyfin app
+- [ ] Offline library: check data caps, download Wikipedia and maps, record checksums (`docs/phase_2/offline-library.md`)
+- [ ] Govee water sensors: identify models, choose the Home Assistant route, place and test (`docs/phase_2/water-sensors.md`)
+- [ ] Displays: control tablet and information display, bought last
+- [ ] Smart mirror: wall spot, frame, display, Pi, mirror sheet, MagicMirror (`docs/phase_2/smart-mirror.md`)
+- [ ] Spare Ubiquiti gear: identify the access point and injector voltage, then decide
+- [ ] Remote access with Tailscale, optional
 
 ## Related docs
 

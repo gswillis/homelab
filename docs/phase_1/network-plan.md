@@ -1,10 +1,14 @@
 # Network plan
 
-Last updated: 2026-12-08
+**Phase 1.** Part of the phase 1 docs. See `docs/README.md` for the full layout.
+
+Last updated: 2026-12-09
 
 Fill in the blanks when you open the eero app. Do not guess addresses. Use the ones the app shows.
 
 ## Router facts
+
+You are moving soon. The subnet, DHCP range, reserved addresses and the router itself will probably change. See `docs/common/moving-plan.md`, and fill this in again at the new place.
 
 | Item | Value |
 |---|---|
@@ -60,7 +64,7 @@ Both required features exist, so the plan works with the current router. No upgr
 - Swapping the eero causes a short outage, so do it when nobody is online.
 - Revisit after the server and UPS are running.
 
-## Spare gear: EdgeRouter X and access point (phase two)
+## Spare gear: EdgeRouter X and access point (phase 2)
 
 You found a Ubiquiti EdgeRouter X, a round Ubiquiti access point and a PoE injector (2026-12-08). They are not part of the first build.
 
@@ -100,6 +104,9 @@ Reserve a block outside the router's automatic range for infrastructure. Write t
 | Control tablet | | Reserved so it is easy to find |
 | Info display | | Reserved |
 | Samsung Smart TV | | Reserved so it is easy to find. Prefer Ethernet |
+| MagicMirror (`magicmirror`) | | Fixed. Phase 2. Web page, default port 8080, home network only |
+| Mirror Raspberry Pi | | Reserved. Phase 2. Wired if possible |
+| Govee Wi-Fi gateway | | Reserved. Phase 2. Needs Wi-Fi and talks to Govee's cloud |
 
 ## DNS design
 

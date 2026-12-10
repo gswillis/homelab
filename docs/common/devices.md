@@ -48,7 +48,7 @@ Status values: Not paired, Paired, Retired.
 | Device | Model and year | Connection | Notes |
 |---|---|---|---|
 | Samsung Smart TV | | Prefer Ethernet | The only Jellyfin client. Check the model year for the Jellyfin app. Also runs the streaming apps (Netflix, Hulu, HBO Max, Prime, Disney+, YouTube, YouTube TV, Paramount) |
-| Ubiquiti EdgeRouter X | Found in the basement 2026-12-08. Label reads EdgeRouter X | Wired, five ports | Spare. A phase-two option, see `docs/network-plan.md` |
+| Ubiquiti EdgeRouter X | Found in the basement 2026-12-08. Label reads EdgeRouter X | Wired, five ports | Spare. A phase 2 option, see `docs/phase_1/network-plan.md` |
 | Ubiquiti round access point | Model unknown. Read the label on the underside | Wi-Fi, powered by a PoE injector | Spare. Needs Ubiquiti controller software. Check the requirements for the exact model |
 | PoE injector and power adapters | Voltage unknown. Read the label on each | Mains | Check the voltage before connecting anything |
 
@@ -66,3 +66,14 @@ Checklist:
 - [ ] Match each adapter to the device it belongs to
 - [ ] Check the current controller software requirements for the access point model
 
+## Govee water leak sensors (phase 2)
+
+Reserved space. Models and counts are not known yet. See `docs/phase_2/water-sensors.md`.
+
+| Planned name | Product | Gateway | Protocol | Power | Room | Status | Notes |
+|---|---|---|---|---|---|---|---|
+| `room_leak_01` | Govee model ______ | Govee model ______ | 433 MHz or Wi-Fi gateway | Battery | TBD | Not set up | Write the model numbers from the boxes |
+
+- [ ] Write down the sensor and gateway model numbers
+- [ ] Record the battery type and the date you replace it
+- [ ] Test each sensor monthly with a wet finger

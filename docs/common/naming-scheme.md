@@ -23,6 +23,8 @@ Pick names once and keep them. Renaming entities later breaks dashboards and aut
 | Motion sensor | `motion` | `hallway_motion_01` |
 | Light | `light` | `living_room_light_01` |
 | Tablet or display | `tablet`, `display` | `kitchen_tablet_01` |
+| Water leak sensor | `leak` | `basement_leak_01` |
+| Smart mirror | `mirror` | `hallway_mirror_01` |
 
 ## Home Assistant
 
@@ -40,6 +42,8 @@ Pick names once and keep them. Renaming entities later breaks dashboards and aut
 | Immich VM | `immich` |
 | Forgejo container | `forgejo` |
 | Jellyfin container or VM | `jellyfin` |
+| Kiwix container | `kiwix` |
+| MagicMirror container | `magicmirror` |
 | Test VM | `test-` plus a short label |
 
 Proxmox IDs: 100s for infrastructure, 200s for apps, 900s for tests.

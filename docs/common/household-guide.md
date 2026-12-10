@@ -1,22 +1,31 @@
 # Home system guide for everyone
 
-Nov 24, 2026 · @Sir
+Updated Dec 9, 2026
 
-This is a small computer in our house that blocks ads, keeps our photos, and runs our smart sensors. You do not need to know anything technical to use it.
+This is a small computer in our house that blocks ads, keeps our photos, and runs our smart sensors. Later it will also play our music and show our calendar on a mirror. You do not need to know anything technical to use it.
 
 ## What is it?
 
-There is one small computer in our home. We call it the box. It runs quietly all day and does three jobs for us. It sits next to the internet router and connects to it with a cable.
+There is one small computer in our home. We call it the box. It runs quietly all day and does a few jobs for us. It sits next to the internet router and connects to it with a cable.
 
 Everything stays inside our home. Nothing here can be reached from outside, so strangers cannot get in.
+
+## Phase 1 and phase 2
+
+- **Phase 1 is the basics:** ad blocking, photo storage and smart sensors. This comes first.
+- **Phase 2 adds more:** our music, an offline copy of Wikipedia and maps, a smart mirror, and water leak sensors.
+
+Anything marked "later" in this guide is phase 2.
 
 ## What the box does
 
 | Job | In plain words | What you will notice |
 | --- | --- | --- |
 | Ad blocking | Stops many ads and trackers before they reach your phone, TV or computer | Fewer ads on websites and apps |
-| Photo storage | Keeps our family photos and videos on a hard drive in our house instead of on Google | Your phone saves photos to our home drive |
+| Photo storage | Keeps our family photos and videos on a drive in our house instead of on Google | Your phone saves photos to our home drive |
 | Smart sensors | Lets our door, window and motion sensors talk to one place | Sensors work together, even if the internet is down |
+| Music (later) | Plays our own music files on the TV and phones | Our music at home, without a subscription |
+| Water leak sensors (later) | Warn us if water starts leaking | An alert on our phones |
 
 ## What is inside and around the box
 
@@ -24,11 +33,11 @@ The box is not alone. A few other parts help it work. You do not need to touch a
 
 | Part | What it is | Why we have it |
 | --- | --- | --- |
-| The box | A small, quiet desktop computer | It runs everything in this guide |
-| Fast drive | A small, fast storage chip inside the box | It holds the programs that run the system |
-| Photo drive | A big hard drive that can hold about four times our photos today | It keeps our photos and videos |
-| Backup drive | A second hard drive, plugged in only now and then | It holds a spare copy of our photos, in case the photo drive breaks |
-| Online copy | A third copy kept on the internet, scrambled so only we can read it | It protects our photos from fire or theft. We may add this later |
+| The box | A small, quiet computer | It runs everything in this guide |
+| System drive | A small, fast storage chip inside the box | It holds the programs that run the system |
+| Data drive | A big, fast storage drive inside the box | It keeps our photos, videos and music |
+| Backup drive | A hard drive that is plugged in only now and then | It holds spare copies, in case the data drive breaks |
+| Online copy | A copy kept on the internet, scrambled so only we can read it | It protects our photos from fire or theft. We may add this later |
 | Battery backup | A big battery the box plugs into | It keeps the box on for a short time if the power goes out |
 | Two small radio sticks | Small plugs in the side of the box | They let the box talk to our sensors, which do not use Wi-Fi |
 | Network cable | A cable from the box to the router | It connects the box to our home internet |
@@ -44,6 +53,9 @@ Programs are the jobs the box does. Each job has a name. You might hear these na
 | Home Assistant | The place where all our sensors connect and work together |
 | Immich | Our photo program. It keeps your phone photos and lets you search them |
 | Forgejo | Keeps our settings and notes safe, with a history, like an undo button for the system |
+| Jellyfin (later) | Our own streaming service for our music, and movies and shows if we get any |
+| Kiwix (later) | Our own offline copy of Wikipedia and maps, which we can read at home without the internet |
+| MagicMirror (later) | Builds the page for our smart mirror, which will show the time, calendar, weather and news |
 
 The system is kept up to date by the person in charge, about once a month. You do not need to do anything.
 
@@ -60,12 +72,31 @@ We keep these files in a safe folder that remembers every change. It works like 
 
 ## Photos and videos
 
-There is a photo app on your phone. It copies your new photos and videos to the hard drive in our house.
+There is a photo app on your phone. It copies your new photos and videos to the drive in our house.
 
 - **It only copies when you are at home on our Wi-Fi.** When you are out, the photos wait on your phone. They copy over when you walk back in.
 - **Your photos stay in our house.** They are not stored on Google.
 - **You can search your photos.** Try typing a person's name or something in the picture, like a dog or a beach.
 - **Ask before deleting lots of photos at once.** It is easy to remove something by mistake.
+
+## Music, movies and shows (later)
+
+We will start by keeping our music on the box. Movies and TV shows may come later. A program called Jellyfin will show them on the TVs and phones in the house, a bit like our own streaming service.
+
+- It only works at home, on our main Wi-Fi.
+- Everyone gets their own Jellyfin login, which the person in charge sets up.
+- If something will not play, check that the box is on first, then ask.
+- Please do not delete files from the media folders. Ask first.
+
+Our streaming apps, like Netflix, Hulu, Disney+, Prime, HBO Max, Paramount and YouTube, are separate. They keep working on the TV as before, and nothing from them goes onto the box. If one stops working after the ad blocking is switched on, tell the person in charge the name of the app.
+
+## Water leak sensors (later)
+
+Small sensors will sit near the water heater, washer and sinks. If one gets wet, it sends an alert to our phones and may sound an alarm.
+
+- If you hear a leak alarm, check the spot and turn off the water if you can. Then tell the person in charge.
+- Please do not move the sensors or take their batteries out.
+- The person in charge tests them every month.
 
 ## The box and the little battery
 
@@ -94,6 +125,6 @@ The box is plugged into a battery backup. It keeps the box running for a short t
 
 ## Who to ask
 
-If anything seems wrong, ask the person in charge of the system. Write their name here: \_\_\_\_\_\_\_\_\_\_\_\_\_\_
+If anything seems wrong, ask the person in charge of the system. Write their name here: ______________
 
 If you are not sure, it is always fine to ask. You cannot get into trouble for asking.

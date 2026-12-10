@@ -9,8 +9,11 @@ if (-not (Get-Command gh -ErrorAction SilentlyContinue)) { throw 'Install the Gi
 gh auth status | Out-Null
 
 $labels = @(
+  @{ Name = 'phase-1'; Color = '1D76DB'; Description = 'Phase 1: basic server functionality' }
+  @{ Name = 'phase-2'; Color = '534AB7'; Description = 'Phase 2: adding functionality' }
+  @{ Name = 'common'; Color = '6E7781'; Description = 'Applies to every phase' }
   @{ Name = 'hardware'; Color = '0E8A16'; Description = 'Buying or installing hardware' }
-  @{ Name = 'network'; Color = '1D76DB'; Description = 'Router, DNS and addresses' }
+  @{ Name = 'network'; Color = '0075CA'; Description = 'Router, DNS and addresses' }
   @{ Name = 'docs'; Color = '5319E7'; Description = 'Documents and notes' }
   @{ Name = 'software'; Color = 'BFD4F2'; Description = 'Software setup' }
   @{ Name = 'security'; Color = 'D93F0B'; Description = 'Passwords, accounts and hardening' }
@@ -21,6 +24,7 @@ $labels = @(
   @{ Name = 'decision'; Color = '7057FF'; Description = 'A choice to make' }
   @{ Name = 'learning'; Color = '006B75'; Description = 'Reading and practice' }
   @{ Name = 'waiting-on-hardware'; Color = 'CCCCCC'; Description = 'Blocked until the hardware arrives' }
+  @{ Name = 'moving'; Color = 'B60205'; Description = 'Depends on the move' }
 )
 
 foreach ($l in $labels) {
@@ -30,7 +34,7 @@ foreach ($l in $labels) {
 $issues = @(
   @{
     Title = 'Secure the GitHub account'
-    Labels = 'security'
+    Labels = 'common,security'
     Body = @'
 Turn on two-factor authentication and keep the email address private.
 
@@ -38,16 +42,16 @@ Turn on two-factor authentication and keep the email address private.
 - [ ] Recovery codes are saved in the password manager, not in git
 - [ ] Commit email uses the GitHub noreply address
 
-See `docs/ssh-setup.md` and `docs/password-manager.md`.
+See `docs/common/ssh-setup.md` and `docs/common/password-manager.md`.
 '@
   }
   @{
     Title = 'Set up a password manager'
-    Labels = 'security'
+    Labels = 'common,security'
     Body = @'
 Pick one and set it up before creating the first server logins.
 
-- [ ] Choose Bitwarden, Proton Pass or KeePassXC (`docs/password-manager.md`)
+- [ ] Choose Bitwarden, Proton Pass or KeePassXC (`docs/common/password-manager.md`)
 - [ ] Make a long master passphrase and write it down once, kept somewhere physically safe
 - [ ] Turn on two-factor for the vault and keep recovery codes on paper
 - [ ] Import browser passwords, then delete the browser copy and the export file
@@ -55,86 +59,10 @@ Pick one and set it up before creating the first server logins.
 '@
   }
   @{
-    Title = 'Photograph sensor labels into the password manager'
-    Labels = 'smart-home,security'
-    Body = @'
-Do this before pairing anything.
-
-- [ ] Photograph the box and label of the Shelly BLU H&T ZB
-- [ ] Photograph the box and label of the Shelly Wave Plug US, including the Z-Wave DSK label with the 5-digit PIN
-- [ ] Store the photos in the password manager. Never commit PINs, QR codes or DSKs to git
-- [ ] Do not pair either device to anything else yet
-- [ ] Remember: never use the Wave Plug with an EV charger (`docs/devices.md`)
-'@
-  }
-  @{
-    Title = 'Record the eero model, subnet and DHCP range'
-    Labels = 'network,docs'
-    Body = @'
-Fill in the router facts in `docs/network-plan.md`.
-
-- [ ] eero model
-- [ ] Home subnet (first three numbers of any device address)
-- [ ] DHCP range
-- [ ] Confirm the modem is modem-only, with no router or Wi-Fi of its own
-'@
-  }
-  @{
-    Title = 'Find the eero rental fee and decide about buying'
-    Labels = 'network,decision'
-    Body = @'
-Owning is a cost question, not a technical one.
-
-- [ ] Find the monthly equipment fee on the bill
-- [ ] Work out the break-even: purchase price divided by the monthly fee
-- [ ] Decide after the server and UPS are running
-
-See `docs/network-plan.md`, section Rented gear.
-'@
-  }
-  @{
-    Title = 'Fill in device rooms and agree the naming scheme'
-    Labels = 'docs,smart-home'
-    Body = @'
-- [ ] Add the room for each device in `docs/devices.md`
-- [ ] Review the room and device names in `docs/naming-scheme.md`
-- [ ] Commit the changes
-'@
-  }
-  @{
-    Title = 'Plan address reservations'
-    Labels = 'network,docs'
-    Body = @'
-Do this after the eero details are recorded.
-
-- [ ] Fill in the address table in `docs/network-plan.md`
-- [ ] Reserve addresses in the eero app after each device has connected once
-'@
-  }
-  @{
-    Title = 'Find the Samsung TV model year and check for the Jellyfin app'
-    Labels = 'media'
-    Body = @'
-- [ ] Find the model code (Settings, Support, About This TV) and confirm the year
-- [ ] Search the TV app store for Jellyfin
-- [ ] If the TV is 2020 or older, choose between sideloading and a streaming device
-
-See `docs/media-library.md`.
-'@
-  }
-  @{
-    Title = 'Read the Home Assistant study guide and take the quiz'
-    Labels = 'learning'
-    Body = @'
-- [ ] Read `docs/home-assistant-study-guide.md`
-- [ ] Answer the six quiz questions without looking
-'@
-  }
-  @{
     Title = 'Generate an SSH key and add it to GitHub'
-    Labels = 'security'
+    Labels = 'common,security'
     Body = @'
-Follow `docs/ssh-setup.md`.
+Follow `docs/common/ssh-setup.md`.
 
 - [ ] Make an ed25519 key with a passphrase
 - [ ] Save the passphrase in the password manager
@@ -144,10 +72,98 @@ Follow `docs/ssh-setup.md`.
 '@
   }
   @{
-    Title = 'Set up Marketplace and eBay alerts'
-    Labels = 'hardware'
+    Title = 'Review the open decisions in the architecture doc'
+    Labels = 'common,decision,docs'
     Body = @'
-Follow `docs/marketplace-shopping.md`.
+- [ ] Read the open decisions in `docs/common/architecture.md`
+- [ ] Settle each one or accept it as open
+- [ ] Walk through the failure scenarios and note the gaps you care about
+'@
+  }
+  @{
+    Title = 'Moving: do the location-free tasks now and hold the rest'
+    Labels = 'common,moving,decision'
+    Body = @'
+You are moving soon and do not know where yet. See `docs/common/moving-plan.md`.
+
+- [ ] Do now: password manager, GitHub two-factor, SSH key, sensor label photos, music tagging, photo cleanup, study guide
+- [ ] Hold: router and subnet, ISP and modem, eero decision, server placement, mirror wall spot, Marketplace alerts, Govee sensor placement
+- [ ] Before the move: back up, commit and push, record settings, download radio backups, shut down cleanly
+- [ ] Packing: carry the backup drive yourself, keep adapters and sticks together
+- [ ] After the move: internet first, then the server, then the sensors
+- [ ] If moving outside North America, check the Z-Wave region
+'@
+  }
+  @{
+    Title = 'Photograph sensor labels into the password manager'
+    Labels = 'phase-1,smart-home,security'
+    Body = @'
+Do this before pairing anything.
+
+- [ ] Photograph the box and label of the Shelly BLU H&T ZB
+- [ ] Photograph the box and label of the Shelly Wave Plug US, including the Z-Wave DSK label with the 5-digit PIN
+- [ ] Store the photos in the password manager. Never commit PINs, QR codes or DSKs to git
+- [ ] Do not pair either device to anything else yet
+- [ ] Remember: never use the Wave Plug with an EV charger
+'@
+  }
+  @{
+    Title = 'Record the eero model, subnet and DHCP range'
+    Labels = 'phase-1,network,docs,moving'
+    Body = @'
+Fill in the router facts in `docs/phase_1/network-plan.md`. The subnet will probably change after the move, so redo this at the new place.
+
+- [ ] eero model
+- [ ] Home subnet (first three numbers of any device address)
+- [ ] DHCP range
+- [ ] Confirm the modem is modem-only, with no router or Wi-Fi of its own
+'@
+  }
+  @{
+    Title = 'Find the eero rental fee and decide about buying'
+    Labels = 'phase-1,network,decision'
+    Body = @'
+Owning is a cost question, not a technical one.
+
+- [ ] Find the monthly equipment fee on the bill
+- [ ] Work out the break-even: purchase price divided by the monthly fee
+- [ ] Decide after the server and UPS are running
+
+See `docs/phase_1/network-plan.md`, section Rented gear.
+'@
+  }
+  @{
+    Title = 'Fill in device rooms and agree the naming scheme'
+    Labels = 'phase-1,docs,smart-home'
+    Body = @'
+- [ ] Add the room for each device in `docs/common/devices.md`
+- [ ] Review the room and device names in `docs/common/naming-scheme.md`
+- [ ] Commit the changes
+'@
+  }
+  @{
+    Title = 'Plan address reservations'
+    Labels = 'phase-1,network,docs,moving'
+    Body = @'
+Do this after the eero details are recorded, at the new place.
+
+- [ ] Fill in the address table in `docs/phase_1/network-plan.md`
+- [ ] Reserve addresses in the eero app after each device has connected once
+'@
+  }
+  @{
+    Title = 'Read the Home Assistant study guide and take the quiz'
+    Labels = 'phase-1,learning'
+    Body = @'
+- [ ] Read `docs/phase_1/home-assistant-study-guide.md`
+- [ ] Answer the six quiz questions without looking
+'@
+  }
+  @{
+    Title = 'Set up Marketplace and eBay alerts'
+    Labels = 'phase-1,hardware,moving'
+    Body = @'
+Follow `docs/phase_1/marketplace-shopping.md`. Listings are local, so set the alerts after the move, around the new location.
 
 - [ ] Save searches for the mini PC models on the shortlist
 - [ ] Turn on notifications in Facebook and eBay
@@ -156,7 +172,7 @@ Follow `docs/marketplace-shopping.md`.
   }
   @{
     Title = 'Check the photo library size and clean up'
-    Labels = 'photos'
+    Labels = 'phase-1,photos'
     Body = @'
 - [ ] Check the size in Google Photos or Takeout, to confirm the 1 TB estimate
 - [ ] Delete obvious junk and duplicates
@@ -164,45 +180,13 @@ Follow `docs/marketplace-shopping.md`.
 '@
   }
   @{
-    Title = 'Check the music: size, formats, tags and folders'
-    Labels = 'media'
-    Body = @'
-About 150 GB of music is the starting Jellyfin library.
-
-- [ ] Confirm the size and the mix of MP3 and FLAC
-- [ ] Check and fix tags and cover art (MusicBrainz Picard is a free tagger)
-- [ ] Arrange folders as `Artist / Album / 01 - Track`
-
-See `docs/media-library.md`.
-'@
-  }
-  @{
-    Title = 'Check the internet plan for data caps'
-    Labels = 'network,media'
-    Body = @'
-Large downloads are coming: English Wikipedia is about 127 GB, plus maps.
-
-- [ ] Check whether the plan has a monthly cap
-- [ ] If it does, plan the downloads across months
-'@
-  }
-  @{
-    Title = 'Review the open decisions in the architecture doc'
-    Labels = 'decision,docs'
-    Body = @'
-- [ ] Read the open decisions in `docs/architecture.md`
-- [ ] Settle each one or accept it as open
-- [ ] Walk through the failure scenarios and note the gaps you care about
-'@
-  }
-  @{
     Title = 'Choose the mini PC'
-    Labels = 'hardware,decision'
+    Labels = 'phase-1,hardware,decision'
     Body = @'
-Check each candidate against this list (`docs/marketplace-shopping.md`, section on mini PCs).
+Check each candidate against this list (`docs/phase_1/marketplace-shopping.md`, section on mini PCs).
 
 - [ ] 16 GB RAM or more, ideally upgradable
-- [ ] At least 4 USB ports, a couple of them USB 2.0 if possible
+- [ ] At least 4 USB ports, a couple of them USB 2.0 if possible (5 if you add a radio dongle for the water sensors)
 - [ ] Ethernet
 - [ ] Intel integrated graphics (no F suffix on desktop-class chips)
 - [ ] Includes a system SSD of 500 GB or more
@@ -213,7 +197,7 @@ Check each candidate against this list (`docs/marketplace-shopping.md`, section 
   }
   @{
     Title = 'Buy the 4 TB data SSD and the hard drive'
-    Labels = 'hardware,backup,decision'
+    Labels = 'phase-1,hardware,backup,decision'
     Body = @'
 Decide against live prices. SSD prices are very high in late 2026.
 
@@ -221,12 +205,12 @@ Decide against live prices. SSD prices are very high in late 2026.
 - [ ] Hard drive, 4 TB, for backups and the cold copy: about $80 to $110
 - [ ] Format any external drive as exFAT, NTFS or ext4, not FAT32
 
-See `docs/offline-library.md`.
+See `docs/phase_2/offline-library.md`.
 '@
   }
   @{
     Title = 'Buy a UPS'
-    Labels = 'hardware'
+    Labels = 'phase-1,hardware'
     Body = @'
 - [ ] Line-interactive, 600 to 850 VA, pure sine wave, with a USB data port
 - [ ] Plug in the server, eero and modem
@@ -235,7 +219,7 @@ See `docs/offline-library.md`.
   }
   @{
     Title = 'Buy the Zigbee and Z-Wave sticks and extension cables'
-    Labels = 'hardware,smart-home'
+    Labels = 'phase-1,hardware,smart-home'
     Body = @'
 - [ ] Zigbee stick (Home Assistant Connect ZBT-2 or similar)
 - [ ] Z-Wave stick, US version (Home Assistant Connect ZWA-2 or similar)
@@ -243,20 +227,10 @@ See `docs/offline-library.md`.
 '@
   }
   @{
-    Title = 'Buy the displays last'
-    Labels = 'hardware,smart-home,waiting-on-hardware'
-    Body = @'
-Only after Home Assistant is running and the sensors are paired.
-
-- [ ] Control tablet (check the Marketplace checklist in the plan)
-- [ ] Information display (e-ink, ESP32 panel or a read-only tablet)
-'@
-  }
-  @{
     Title = 'Server day: install Proxmox and the core services'
-    Labels = 'software,waiting-on-hardware'
+    Labels = 'phase-1,software,waiting-on-hardware'
     Body = @'
-Follow `docs/server-day-checklist.md` from the top, one step at a time.
+Follow `docs/phase_1/server-day-checklist.md` from the top, one step at a time.
 
 - [ ] BIOS settings
 - [ ] Proxmox
@@ -270,17 +244,17 @@ Follow `docs/server-day-checklist.md` from the top, one step at a time.
   }
   @{
     Title = 'Pair the two Shelly devices'
-    Labels = 'smart-home,waiting-on-hardware'
+    Labels = 'phase-1,smart-home,waiting-on-hardware'
     Body = @'
 - [ ] Pair the Shelly BLU H&T ZB over Zigbee
 - [ ] Pair the Shelly Wave Plug US over Z-Wave, using the DSK PIN from the password manager
-- [ ] Name the devices and areas with `docs/naming-scheme.md`
+- [ ] Name the devices and areas with `docs/common/naming-scheme.md`
 - [ ] Download a backup of each radio network
 '@
   }
   @{
     Title = 'Switch the eero DNS to Pi-hole and test the streaming apps'
-    Labels = 'network,waiting-on-hardware'
+    Labels = 'phase-1,network,waiting-on-hardware'
     Body = @'
 - [ ] Test Pi-hole from one PC first by setting its own DNS
 - [ ] Set the eero Custom DNS to Pi-hole, with a fallback, when nobody is online
@@ -290,31 +264,18 @@ Follow `docs/server-day-checklist.md` from the top, one step at a time.
   }
   @{
     Title = 'Set up backups and run the restore drills'
-    Labels = 'backup,waiting-on-hardware'
+    Labels = 'phase-1,backup,waiting-on-hardware'
     Body = @'
 - [ ] Schedule Proxmox backups to the external drive
-- [ ] Back up photos and music to the external drive
+- [ ] Back up photos to the external drive
 - [ ] Restore a VM to a test VM
 - [ ] Restore a few sample photos
-- [ ] Run the power, eero reboot and DNS fallback drills (`docs/architecture.md`)
-'@
-  }
-  @{
-    Title = 'Download Wikipedia and maps, record checksums, make the cold copy'
-    Labels = 'media,backup,waiting-on-hardware'
-    Body = @'
-Follow `docs/offline-library.md`.
-
-- [ ] English Wikipedia with pictures, and the no-pictures version for the phone
-- [ ] Maps for the United States and Canada, and the world if affordable
-- [ ] Record SHA-256 checksums and commit `manifest.csv`
-- [ ] Copy everything to the hard drive and store it safely
-- [ ] Set reminders: refresh yearly, check the drive every 6 to 12 months
+- [ ] Run the power, eero reboot and DNS fallback drills (`docs/common/architecture.md`)
 '@
   }
   @{
     Title = 'Move photos from Google Photos to Immich'
-    Labels = 'photos,waiting-on-hardware'
+    Labels = 'phase-1,photos,waiting-on-hardware'
     Body = @'
 Only after the backup drive exists.
 
@@ -326,8 +287,115 @@ Only after the backup drive exists.
 '@
   }
   @{
-    Title = 'Identify the spare Ubiquiti gear and decide about phase two'
-    Labels = 'network,hardware,decision'
+    Title = 'Check the music: size, formats, tags and folders'
+    Labels = 'phase-2,media'
+    Body = @'
+About 150 GB of music is the starting Jellyfin library.
+
+- [ ] Confirm the size and the mix of MP3 and FLAC
+- [ ] Check and fix tags and cover art (MusicBrainz Picard is a free tagger)
+- [ ] Arrange folders as `Artist / Album / 01 - Track`
+
+See `docs/phase_2/media-library.md`.
+'@
+  }
+  @{
+    Title = 'Find the Samsung TV model year and check for the Jellyfin app'
+    Labels = 'phase-2,media'
+    Body = @'
+- [ ] Find the model code (Settings, Support, About This TV) and confirm the year
+- [ ] Search the TV app store for Jellyfin
+- [ ] If the TV is 2020 or older, choose between sideloading and a streaming device
+
+See `docs/phase_2/media-library.md`.
+'@
+  }
+  @{
+    Title = 'Check the internet plan for data caps'
+    Labels = 'phase-2,network,media'
+    Body = @'
+Large downloads are coming: English Wikipedia is about 127 GB, plus maps.
+
+- [ ] Check whether the plan has a monthly cap
+- [ ] If it does, plan the downloads across months
+'@
+  }
+  @{
+    Title = 'Set up Jellyfin with the music library'
+    Labels = 'phase-2,media,waiting-on-hardware'
+    Body = @'
+Follow the Jellyfin section of `docs/phase_2/phase-2-checklist.md`.
+
+- [ ] Create the `jellyfin` container or VM with a fixed address
+- [ ] Copy a small batch of music and test playback
+- [ ] Keep automatic port mapping (UPnP) off
+- [ ] Include the Jellyfin VM and the music in the backups
+'@
+  }
+  @{
+    Title = 'Download Wikipedia and maps, record checksums, make the cold copy'
+    Labels = 'phase-2,media,backup,waiting-on-hardware'
+    Body = @'
+Follow `docs/phase_2/offline-library.md`.
+
+- [ ] English Wikipedia with pictures, and the no-pictures version for the phone
+- [ ] Maps for the United States and Canada, and the world if affordable
+- [ ] Record SHA-256 checksums and commit `manifest.csv`
+- [ ] Copy everything to the hard drive and store it safely
+- [ ] Set reminders: refresh yearly, check the drive every 6 to 12 months
+'@
+  }
+  @{
+    Title = 'Water sensors: identify the Govee models you own or plan to buy'
+    Labels = 'phase-2,smart-home,decision'
+    Body = @'
+Reserved space. See `docs/phase_2/water-sensors.md`.
+
+- [ ] Write down the sensor model numbers (for example H5054 or H5058)
+- [ ] Write down the gateway model (for example H5040 or H5043)
+- [ ] Record them in `docs/common/devices.md`
+- [ ] Decide how many sensors and where they will go
+'@
+  }
+  @{
+    Title = 'Water sensors: choose the Home Assistant route'
+    Labels = 'phase-2,smart-home,decision'
+    Body = @'
+Options in `docs/phase_2/water-sensors.md`.
+
+- [ ] A: community cloud integration (easiest, uses Govee's cloud)
+- [ ] B: local rtl_433 radio dongle with MQTT (local, more setup, 433 MHz models)
+- [ ] C: official Govee Bluetooth integration (check the supported list)
+- [ ] D: Zigbee or Z-Wave leak sensors instead (fully local)
+- [ ] Verify the route against the current documentation for your exact model before buying
+'@
+  }
+  @{
+    Title = 'Water sensors: place, test and set up layered alerts'
+    Labels = 'phase-2,smart-home,waiting-on-hardware'
+    Body = @'
+- [ ] Place sensors by the water heater, washer, dishwasher, sinks and lowest point of the basement
+- [ ] Test each with a wet finger
+- [ ] Keep the gateway's own alerts as one layer
+- [ ] Add a Home Assistant automation as a second layer
+- [ ] Add a local audible alarm
+- [ ] Reserve an address for the gateway
+- [ ] Record the battery type and replacement date
+'@
+  }
+  @{
+    Title = 'Buy the displays last'
+    Labels = 'phase-2,hardware,smart-home,waiting-on-hardware'
+    Body = @'
+Only after Home Assistant is running and the sensors are paired.
+
+- [ ] Control tablet (check the Marketplace checklist in the plan)
+- [ ] Information display (e-ink, ESP32 panel or a read-only tablet)
+'@
+  }
+  @{
+    Title = 'Identify the spare Ubiquiti gear and decide about phase 2'
+    Labels = 'phase-2,network,hardware,decision'
     Body = @'
 Found a Ubiquiti EdgeRouter X, a round access point and a PoE injector (2026-12-08). Not part of the first build.
 
@@ -337,7 +405,106 @@ Found a Ubiquiti EdgeRouter X, a round access point and a PoE injector (2026-12-
 - [ ] Before connecting anything: factory reset and update the firmware
 - [ ] Decide whether to use it later (replace the eero, VLANs, per-device Pi-hole stats)
 
-Do not plug the wrong adapter into a device. See `docs/network-plan.md` and `docs/devices.md`.
+Do not plug the wrong adapter into a device. See `docs/phase_1/network-plan.md` and `docs/common/devices.md`.
+'@
+  }
+  @{
+    Title = 'Smart mirror: decide the wall spot, size and orientation'
+    Labels = 'phase-2,decision,smart-home,moving'
+    Body = @'
+- [ ] Pick the spot and measure width, height and depth (after the move)
+- [ ] Choose portrait or landscape (probably portrait)
+- [ ] Confirm a power outlet and a route for a network cable
+
+See `docs/phase_2/smart-mirror.md`.
+'@
+  }
+  @{
+    Title = 'Smart mirror: reuse or buy the display'
+    Labels = 'phase-2,hardware,smart-home'
+    Body = @'
+- [ ] Check for a spare monitor or TV
+- [ ] Check brightness in the spec sheet (300 nits or more)
+- [ ] Check for dead pixels and an HDMI input
+
+See `docs/phase_2/smart-mirror-shopping-list.md`.
+'@
+  }
+  @{
+    Title = 'Smart mirror: buy the mirror material'
+    Labels = 'phase-2,hardware,smart-home'
+    Body = @'
+- [ ] Choose film, acrylic, glass or glass smart mirror
+- [ ] Order to the visible screen area plus 2 cm on each side
+- [ ] Do not join two pieces
+- [ ] If using a thrift store frame, remember a regular mirror is opaque, so replace the glass
+'@
+  }
+  @{
+    Title = 'Smart mirror: buy the Raspberry Pi kit'
+    Labels = 'phase-2,hardware,smart-home'
+    Body = @'
+- [ ] Raspberry Pi 5 (1 GB) at about $45, or Pi 4 (2 GB) at about $67.50
+- [ ] Official power supply
+- [ ] 32 GB or larger microSD card
+- [ ] Case with heat sink
+- [ ] micro-HDMI to HDMI cable
+- [ ] Ethernet cable
+
+Check current prices, because Pi prices have risen in 2026.
+'@
+  }
+  @{
+    Title = 'Smart mirror: buy the frame, backing and mounting hardware'
+    Labels = 'phase-2,hardware,smart-home'
+    Body = @'
+- [ ] Frame deep enough for the display and airflow
+- [ ] Matte black backing
+- [ ] Spacers or foam tape
+- [ ] Heavy-duty wall anchors rated well above the weight, and a French cleat or brackets
+- [ ] Cable cover or clips
+'@
+  }
+  @{
+    Title = 'Smart mirror: deploy the MagicMirror container'
+    Labels = 'phase-2,software,smart-home,waiting-on-hardware'
+    Body = @'
+- [ ] Create the `magicmirror` container with a fixed address
+- [ ] Check the page from a PC on the home network
+- [ ] Commit a `config.example.js` to git, with no secrets
+'@
+  }
+  @{
+    Title = 'Smart mirror: set up the web data'
+    Labels = 'phase-2,software,smart-home,waiting-on-hardware'
+    Body = @'
+- [ ] Private calendar link (iCal). Keep it secret
+- [ ] Weather module, and an API key if the provider needs one
+- [ ] A few news feeds
+- [ ] Store the link and keys in the password manager, never in git
+'@
+  }
+  @{
+    Title = 'Smart mirror: kiosk browser, screen schedule and tests'
+    Labels = 'phase-2,software,smart-home,waiting-on-hardware'
+    Body = @'
+- [ ] Pi starts a fullscreen browser pointed at the server page at boot
+- [ ] Screen turns off at night
+- [ ] Test the server-off case
+- [ ] Test the internet-down case
+- [ ] Mount and tidy the cables
+'@
+  }
+  @{
+    Title = 'Remote access with Tailscale (optional)'
+    Labels = 'phase-2,security,decision'
+    Body = @'
+Only after the system has run at home for a few weeks. See the remote access section of `docs/phase_2/phase-2-checklist.md`.
+
+- [ ] Decide what you want to reach while away (Home Assistant, photos, music)
+- [ ] Create a Tailscale account with two-factor
+- [ ] Keep every router port closed
+- [ ] Update the security notes and `docs/common/architecture.md` (D8)
 '@
   }
 )

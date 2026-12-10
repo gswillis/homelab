@@ -1,8 +1,10 @@
 # Offline library (Wikipedia and maps)
 
+**Phase 2.** Part of the phase 2 docs. See `docs/README.md` for the full layout.
+
 Last updated: 2026-12-06
 
-Plan for keeping Wikipedia and maps on your own hardware, so they work with no internet. Wikipedia and maps are replaceable, because they can be downloaded again. Your photos and purchased music are not, so they come first in the backup plan. See D17 in `docs/architecture.md`.
+Plan for keeping Wikipedia and maps on your own hardware, so they work with no internet. Wikipedia and maps are replaceable, because they can be downloaded again. Your photos and purchased music are not, so they come first in the backup plan. See D17 in `docs/common/architecture.md`.
 
 ## Goal
 
@@ -108,7 +110,7 @@ SSD prices jumped in 2026 because of an AI-driven flash memory shortage, and rel
 
 ### Recommendation
 
-The second 2 TB SSD is poor value, because Wikipedia and maps are replaceable and fit on the 4 TB data drive. Spend on a cold external hard drive instead, which gives a real offline copy for much less. Buy for what you will use in the next two years, and decide against live prices on the day you buy. This is an open decision in `docs/architecture.md`.
+The second 2 TB SSD is poor value, because Wikipedia and maps are replaceable and fit on the 4 TB data drive. Spend on a cold external hard drive instead, which gives a real offline copy for much less. Buy for what you will use in the next two years, and decide against live prices on the day you buy. This is an open decision in `docs/common/architecture.md`.
 
 ## Deterioration and cold storage
 

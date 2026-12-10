@@ -1,8 +1,10 @@
 # Media library (Jellyfin)
 
+**Phase 2.** Part of the phase 2 docs. See `docs/README.md` for the full layout.
+
 Last updated: 2026-12-04
 
-Plan for the Jellyfin server: where media lives, how to name it, how to grow it, and what to back up. Jellyfin replaced Plex in the plan on 2026-11-25. See D14 and D15 in `docs/architecture.md`.
+Plan for the Jellyfin server: where media lives, how to name it, how to grow it, and what to back up. Jellyfin replaced Plex in the plan on 2026-11-25. See D14 and D15 in `docs/common/architecture.md`.
 
 ## Where this stands
 
@@ -73,7 +75,7 @@ Rough file sizes, to estimate if you do not know:
 | Music album, lossless | about 0.3 GB |
 | Music album, MP3 | about 0.1 GB |
 
-If the library grows past what one extra drive can hold, revisit the NAS option (Option B) in `docs/architecture.md`.
+If the library grows past what one extra drive can hold, revisit the NAS option (Option B) in `docs/common/architecture.md`.
 
 ## Folder layout
 

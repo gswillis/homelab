@@ -1,30 +1,42 @@
 # Homelab plan for beginners
 
-Prepared November 24, 2026. Prices are ballpark US figures, so check current listings before buying.
+Prepared November 24, 2026, updated November 25, 2026. Prices are ballpark US figures, so check current listings before buying.
+
+## How this plan maps to the phases
+
+The docs in the repo are split by phase (see `docs/README.md`).
+
+- **Phase 1: basic server functionality.** The mini PC, Proxmox, Pi-hole, Home Assistant, Immich, Forgejo, backups, the UPS and the radio sticks. This is what the shopping table below covers.
+- **Phase 2: adding functionality.** Jellyfin and music, the offline library (Wikipedia and maps), displays, the smart mirror, Govee water leak sensors, remote access and the spare Ubiquiti gear.
+- **Common:** accounts, naming, security, source control and the move.
+
+The sections below are labeled where they belong to phase 2.
 
 ## The plan in short
 
-One small, quiet computer does everything. Proxmox is the operating system on it. It lets you carve the machine into separate virtual machines and containers, one each for Pi-hole, Home Assistant and the photo app. If you break one while learning, the others keep running.
+One small, quiet computer does everything. Proxmox is the operating system on it. It lets you carve the machine into separate virtual machines and containers, one each for Pi-hole, Home Assistant, the photo app and the media server. If you break one while learning, the others keep running.
 
 ### Software choices
 
 - **Pi-hole** runs in a lightweight container (LXC). It is tiny.
 - **Home Assistant** runs as a full VM using the official HAOS image. This is the easiest and best-supported route.
 - **Immich** is the best Google Photos replacement. It has phone apps with auto-upload, face and object search, and shared albums. It runs in a Docker container inside a small VM.
-- **No remote access, by design: nothing here is reachable from outside your hom**e, so you never open ports on your router.
+- **Jellyfin** serves movies, shows and music to your TVs and phones. It is free, open source and needs no account. It replaces the earlier Plex idea. See the Media server section.
+- **Forgejo** is your own git server, with a private GitHub repo as the offsite mirror. See the Source control section.
+- **No remote access, by design:** nothing here is reachable from outside your home, so you never open ports on your router.
 
 ### Three things worth knowing up front
 
 1. **RAID or mirrored drives are not a backup.** Follow the 3-2-1 idea: the live copy, a second copy on an external drive, and an encrypted cloud copy (Backblaze B2 costs a few dollars a month for a typical library). Your family photos are the one thing here you cannot replace.
-2. **Pi-hole is a single point of failure.** If the server reboots, your whole house loses DNS and the internet seems down. Set a fallback DNS in your router, and do not experiment on the box while others are streaming.
+2. **Pi-hole is a single point of failure.** If the server reboots, your whole house loses DNS and the internet seems down. Set a fallback DNS in your router, and do not experiment on the box while others are streaming. After the switch, open each streaming app on your TV to check it still works.
 3. **Wire the server with Ethernet.** Wi-Fi works badly for servers.
 
 ## How it connects
 
 - Internet → ISP modem → router and Wi-Fi. The router hands out Pi-hole as the DNS server.
 - Router → Ethernet cable → the Proxmox server (one mini PC).
-- Inside the server: Pi-hole (ad blocking), Home Assistant (smart home hub), Immich (photos and video) and room for extras like Jellyfin or Vaultwarden later.
-- Hardware inside the server: an NVMe SSD for Proxmox and the VMs, a hard drive for the photo and video library, and a Zigbee stick and a Z-Wave stick as the smart home radios.
+- Inside the server: Pi-hole (ad blocking), Home Assistant (smart home hub), Immich (photos and video), Jellyfin (movies, shows and music), Forgejo (git) and room for extras like Vaultwarden later.
+- Hardware inside the server: an NVMe SSD for Proxmox and the VMs, a hard drive for the photo and video library, a second drive for media once you have a library, and a Zigbee stick and a Z-Wave stick as the smart home radios.
 - Backups: the hard drive is copied to an external USB drive (local copy) and to an encrypted cloud backup (offsite copy).
 - Your devices (phones, TVs, PCs) connect through the router.
 
@@ -42,10 +54,11 @@ One small, quiet computer does everything. Proxmox is the operating system on it
 | 4. Smart home radios | USB extension cables (2) | Keeps the sticks away from the server's USB 3 ports, which can interfere with the radios | $5–10 each |
 | 5. Displays, buy last | Control display | Tablet, or a Raspberry Pi with a touchscreen. See the Displays section | $50–100 |
 | 5. Displays, buy last | Info display | E-ink panel, ESP32 touch panel or a second read-only tablet. See the Displays section | $50–150 |
+| 6. When a library exists | Media drive | A second 3.5" drive or an external USB drive, sized to your library plus about 50% growth. Not needed until you have files | $90–250 |
 | Optional | 8-port gigabit switch | Only if your router is out of ports | about $20 |
 | Optional | Cloud backup | Encrypted offsite copy, e.g. Backblaze B2 | a few dollars a month |
 
-Steps 1–3 come to about $505–760. With the two radio sticks and the optional items the build lands near $600–900. Adding both displays brings it to roughly $650–1,150, which is under your $1,200 ceiling but close at the top end, so go lean on the info display if you want a buffer. Zigbee and Z-Wave are different radios, so you need one stick for each, and you can add the second later. Do not move your photos off Google until the backup drive is set up, because one drive can fail.
+Steps 1–3 come to about $505–760. With the two radio sticks and the optional items the build lands near $600–900. Adding both displays brings it to roughly $650–1,150, which is under your $1,200 ceiling but close at the top end, so go lean on the info display if you want a buffer. The video drive is deferred until a video library exists. Adding it later brings the high end to roughly $1,400, so size it to what you own and revisit a NAS if the library gets large. SSD prices jumped in 2026, so a 4 TB SSD now costs far more than the old 4 TB hard drive estimate. See the Offline library section. Zigbee and Z-Wave are different radios, so you need one stick for each, and you can add the second later. Do not move your photos off Google until the backup drive is set up, because one drive can fail.
 
 You can start with your existing ISP router. A managed switch, VLANs and a dedicated firewall like OPNsense or UniFi can come later, once you are comfortable.
 
@@ -54,7 +67,7 @@ You can start with your existing ISP router. A managed switch, VLANs and a dedic
 Not needing remote access removes most homelab risk, because the common problems come from exposing things to the internet.
 
 - **Never forward ports on your router.** Turn off UPnP too, since it can open ports without you knowing.
-- **Skip remote-access tools.** No Tailscale and no Home Assistant paid cloud link, so the server is not reachable from outside your home.
+- **No remote access for now.** The server is not reachable from outside your home. If you add remote access later, your preference is Tailscale, which needs no port forwarding. That would reverse the earlier "no remote-access tools" rule, so update this checklist then.
 - **Use unique passwords.** Give Proxmox, Pi-hole, Home Assistant and Immich each a strong password from a password manager. Anyone on your Wi-Fi can reach those login pages.
 - **Lock down your Wi-Fi.** Use WPA2 or WPA3 with a strong password, and put visitors on a guest network.
 - **Keep it updated.** Proxmox, Home Assistant and Immich all ship security fixes, so check for updates about once a month.
@@ -294,6 +307,101 @@ The window closing quickly does not always mean failure. Work through these in o
 
 Once the server runs, install Forgejo in its own container or VM and create a private repo there. Add it as a second remote with `git remote add forgejo ADDRESS`, then push to it. Keep GitHub as the offsite mirror. Your history moves with the repo.
 
+## Media server (Jellyfin)
+
+Jellyfin will serve movies, shows, music and other media to your TVs and phones. You have no library yet, so nothing needs to be bought for it today.
+
+### Why Jellyfin
+
+- It is free and open source, with no paid tiers and no required account. Users and passwords live on your server.
+- Hardware transcoding is free. Plex charges for it, and Plex also requires an online account.
+- It fits the local-first goal. Forward no ports, and keep Jellyfin's automatic port mapping (UPnP) off, along with UPnP on the eero.
+- The trade-off is fewer polished apps than Plex. Your one TV is a Samsung Smart TV. Jellyfin has an official app in Samsung's Tizen store for models from 2021 or later, though it launched in a limited set of markets first. Older Samsung TVs can sideload it. Check your TV's model year and search the store for Jellyfin before relying on it. A small streaming device is the fallback.
+
+### What it needs
+
+- **A CPU with integrated graphics.** Choose one without an "F" suffix (for example i5-8500, not i5-8400F). Direct play needs very little CPU, and the integrated GPU handles transcoding.
+- **Its own container or VM** named `jellyfin`, with a fixed address. Its web port is 8096 on your home network.
+- **Storage:** music fits on the data SSD. Video, if it ever grows, goes on an external drive, kept off the photo storage.
+
+### Music first
+
+You have about 150 GB of music, and that is where Jellyfin starts.
+
+- **Where it lives:** its own folder on the data SSD, separate from the photos. It is small enough that no extra drive is needed.
+- **Space:** photos (about 1 TB) plus thumbnails plus music (about 150 GB) is roughly 1.5 TB. A 4 TB data SSD is comfortable. A 2 TB drive works but stays near full.
+- **Tags matter.** Check artist, album, year, track number and cover art before importing. A free tagging tool such as MusicBrainz Picard can fix messy files.
+- **Folder layout:** `Artist / Album / 01 - Track.flac`.
+- **Listening:** Jellyfin's web page and phone apps play it at home. There is no remote access, so download albums to your phone over home Wi-Fi to listen elsewhere.
+- **Backups:** include the music in the external drive backup. Buying it again costs money, and a cloud copy is cheap at this size.
+- **Spotify stays separate.** Spotify content cannot be added to Jellyfin.
+
+### Streaming services stay separate
+
+Netflix, Hulu, HBO Max, Prime Video, Disney+, YouTube, YouTube TV and Paramount lock their content to their own apps. None of it can go into Jellyfin, and Jellyfin does not replace them. Keep using those apps on your TV. Once Pi-hole is the network's DNS, open each one and check it still works. If one breaks, allowlist the domain it needs in Pi-hole, or turn Custom DNS off in the eero app.
+
+### Growing the library
+
+- **Discs you own,** ripped to files. Check the rules where you live, because copying discs can be restricted.
+- **DRM-free purchases,** such as music from stores that sell plain files.
+- **Home videos** and your own recordings.
+- **Public-domain and Creative Commons** material.
+- **Not possible:** purchases locked inside a streaming service's own app.
+- **Folder layout:** one folder per movie, one per show with a folder per season, and artist and album folders for music. The repo's `docs/phase_2/media-library.md` has the patterns.
+
+### Backups for media
+
+Photos are irreplaceable and media mostly is not, so they get different treatment. Photos get three copies. Jellyfin's database and settings go in the Proxmox VM backups. Media files get no cloud copy. Keep your original discs or purchase records, and copy to the external drive only if there is space.
+
+## Offline library (Wikipedia and maps)
+
+You want English Wikipedia and offline maps kept on your own hardware.
+
+- **Wikipedia:** Kiwix serves ZIM files. English Wikipedia is about 127 GB with pictures, 52.7 GB without, and 14.4 GB introductions only (measured September 2026). The plan is the full version on the server and the no-pictures version on a phone.
+- **Maps:** OpenStreetMap data through offline apps such as CoMaps, Organic Maps and OsmAnd. The United States and Canada are required, and the whole world if affordable.
+- **Where it lives:** a small `kiwix` container on the server, with the files in `offline/` folders on the data SSD.
+- **Cold storage:** keep a copy on an external hard drive, not an unpowered SSD. Keep a SHA-256 manifest in git, check the drive every 6 to 12 months, keep two copies, and replace drives about every 5 years. Do not use FAT32.
+- **Replaceable:** these files can be downloaded again, so they rank below photos and music for backups.
+- **Issues:** check your internet plan for data caps before downloading, and refresh the files about once a year.
+
+### SSD prices and your 4 TB plus 2 TB idea
+
+You want a 4 TB and a 2 TB SSD to be future proof. SSD prices jumped in 2026 because of an AI-driven flash shortage (December 2026, approximate, varies widely): 2 TB NVMe $210 to $450, 4 TB NVMe $550 to $1,000, 4 TB SATA about $330, 1 TB NVMe roughly $100 to $240, and a 4 TB hard drive about $80 to $110. The two NVMe drives could cost $760 to $1,450, which strains the $1,200 ceiling. The offline library fits on the 4 TB drive, so a second 2 TB SSD is poor value. A cheaper mix is a 4 TB SATA SSD plus a 1 TB NVMe for the system, and a cold hard drive for the offline copy. Decide against live prices. See `docs/phase_2/offline-library.md`.
+
+**Decision (December 6, 2026):** one 4 TB SSD for data plus one hard drive for backups and the cold copy. Proxmox goes on the SSD that comes with the mini PC, if it has one. The second 2 TB SSD is dropped for now. Choose SATA or NVMe by the mini PC's slots and live prices.
+
+## Spare network gear (EdgeRouter X and access point)
+
+You found a Ubiquiti EdgeRouter X, a round Ubiquiti access point and a PoE injector on December 8, 2026. They are not part of the first build.
+
+- **What they could do:** replace the rented eero and save the rental fee, give Pi-hole per-device stats by handing it to devices directly, and support separate networks (VLANs) for smart devices.
+- **Why wait:** a misconfigured router takes the whole house offline. The access point needs Ubiquiti's controller software, and older models may not work with current software. One access point may cover less than the eero mesh.
+- **Safety:** Ubiquiti uses different PoE types (24 V and 48 V). Read each label and match adapters to devices before plugging anything in. Factory reset and update the firmware before connecting to the internet.
+- **Decision:** keep the eero for now. Revisit after the server and UPS are running. Identify the access point model and the injector voltage in the meantime.
+
+## Phase two: smart mirror
+
+A mirror with a screen behind it, showing the time, your calendar, the weather and news. The data comes from the web, not from sensors. You own none of the hardware yet.
+
+- **How it works:** MagicMirror² runs in a container on the server and builds the page. A Raspberry Pi behind the mirror runs a fullscreen browser pointed at it. If the Pi breaks, you swap a cheap Pi.
+- **Data:** a private calendar link, a weather module, and a few news feeds. Keep the calendar link and any API keys in the password manager, never in git.
+- **Display:** brightness matters most, because only a fraction of the light passes through the mirror. Look for 300 nits or more. A monitor is simpler than a TV.
+- **Mirror:** film (cheapest, about $10 to $30), acrylic, glass or glass smart mirror. Order to the visible screen area plus 2 cm on each side.
+- **Pi:** a Raspberry Pi 5 (1 GB) is about $45 and a Pi 4 (2 GB) about $67.50 as of late 2026. Pi prices have risen this year.
+- **Budget:** extra to the $1,200 ceiling, roughly $135 to $510. Only the Pi prices were checked.
+- **When:** after the core system runs.
+- **Details:** `docs/phase_2/smart-mirror.md` and `docs/phase_2/smart-mirror-shopping-list.md` in the repo.
+
+## Phase two: water leak sensors (Govee)
+
+Reserved space for Govee water leak sensors. Models and counts are not known yet.
+
+- **How they work:** Govee leak sensors talk to a Wi-Fi gateway that sends app alerts through Govee's cloud. The sensors work on their own with the Govee app, even before the server exists.
+- **Routes into Home Assistant:** a community cloud integration, a local rtl_433 dongle with MQTT (for 433 MHz models such as the H5054), the official Govee Bluetooth integration (check its supported list), or Zigbee and Z-Wave leak sensors instead.
+- **Design rule:** leak sensors are safety devices. Keep the gateway's own alerts as one layer, Home Assistant as a second, and add a local audible alarm.
+- **Local-first note:** the gateway depends on Govee's cloud.
+- **Details:** `docs/phase_2/water-sensors.md` in the repo.
+
 ## Suggested build order
 
 1. Install Proxmox and give the server a fixed IP address.
@@ -301,6 +409,7 @@ Once the server runs, install Forgejo in its own container or VM and create a pr
 3. Add Home Assistant, then your Zigbee stick and devices.
 4. Add Immich, test with one phone, then import your Google Takeout.
 5. Set up backups and work through the security checklist before you trust it with everything.
+6. Add Jellyfin once you have a few media files, and test playback on a TV.
 
 ## Decisions and open questions
 
@@ -309,3 +418,15 @@ Once the server runs, install Forgejo in its own container or VM and create a pr
 - Smart home radios: your devices use both Zigbee and Z-Wave, so the plan includes one stick for each.
 - Displays: one for controlling things and one for information. You have no spare tablet, so you plan to look on Marketplace.
 - Source control: Forgejo on the server, with a private GitHub repo as the starting home and later the offsite mirror.
+- Photo storage: Option A, one box. You settled on a ready-made mini PC with SSDs (no 3.5" hard drive) on November 27, 2026. Decided November 25, 2026. A separate NAS stays an option if the media library grows large.
+- Media server: Jellyfin, chosen November 25, 2026. Plex is out of the plan.
+- TV: one Samsung Smart TV. Its model year decides whether the Jellyfin app is in the store or needs sideloading.
+- Streaming services stay separate from Jellyfin. Test them after the Pi-hole switch.
+- Media library: about 150 GB of music to start, stored on the data SSD. No video yet. A video drive is deferred until a library exists.
+- Remote access: none for now. If added later, Tailscale is your preference (noted December 4, 2026).
+- Offline library: English Wikipedia with Kiwix, and maps for the United States and Canada (world if affordable), with a cold hard drive copy.
+- SSD plan: one 4 TB SSD plus a hard drive for backups and the cold copy, decided December 6, 2026. The second 2 TB SSD is dropped for now.
+- Spare gear: a Ubiquiti EdgeRouter X, round access point and PoE injector, noted December 8, 2026. A phase-two option. The eero stays for now.
+- Phase two: smart mirror with MagicMirror on the server and a Raspberry Pi display, web data only. No hardware yet. Added December 8, 2026.
+- Water leak sensors: Govee, reserved as phase 2. Models and the Home Assistant route are open. Added December 9, 2026.
+- Docs are split into common, phase 1 and phase 2. Added December 9, 2026.

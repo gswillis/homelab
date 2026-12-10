@@ -25,6 +25,7 @@ Check current pricing and plan limits on each vendor's site before signing up.
 - GitHub login and recovery codes
 - Jellyfin admin login
 - Tailscale account login, if you add it later
+- Govee account login (for the water sensors) and the smart mirror's calendar link and weather API key, never in git
 - SSH key passphrase
 - Z-Wave PINs, QR codes and DSK labels (attach photos), including the Wave Plug US PIN
 - Cloud backup login and encryption key

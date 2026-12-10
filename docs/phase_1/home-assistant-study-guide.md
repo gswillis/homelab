@@ -1,5 +1,7 @@
 # Home Assistant study guide
 
+**Phase 1.** Part of the phase 1 docs. See `docs/README.md` for the full layout.
+
 You can learn the main ideas before the server exists. Each idea below uses your own two devices as the example.
 
 ## The five ideas
@@ -38,12 +40,13 @@ actions:
       entity_id: switch.kitchen_plug_01
 ```
 
-Only use the plug for loads it supports, such as a tablet charger or a lamp. Never use it with an EV charger (see `docs/devices.md`).
+Only use the plug for loads it supports, such as a tablet charger or a lamp. Never use it with an EV charger (see `docs/common/devices.md`).
 
-Home Assistant's YAML syntax changes between versions, so check the documentation for your version before you copy an example. The entity names above are placeholders that follow `docs/naming-scheme.md`.
+Home Assistant's YAML syntax changes between versions, so check the documentation for your version before you copy an example. The entity names above are placeholders that follow `docs/common/naming-scheme.md`.
 
 ## Other things you will meet
 
+- **Leak alerts (phase 2):** once the Govee water sensors are set up, a leak sensor is just another entity, usually a binary sensor that is on when wet. See `docs/phase_2/water-sensors.md`.
 - **Dashboards:** screens made of cards that show entities and buttons. Your control tablet will show one.
 - **Helpers:** extra switches, numbers and timers you create yourself, such as a "guest mode" toggle.
 - **Notifications:** messages sent to your phone or a dashboard. Keep them local, to match your no-outside-access goal.

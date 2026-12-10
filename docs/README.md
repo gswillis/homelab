@@ -1,0 +1,50 @@
+# Docs
+
+The docs are split by phase.
+
+- **common:** applies to every phase. The architecture, the diagrams, the device inventory, naming, accounts and tools, the plan, the household guide, the issues list and the moving plan.
+- **phase_1:** implementing basic server functionality: the network, the server, Pi-hole, Home Assistant, Immich, Forgejo, backups and power.
+- **phase_2:** adding functionality: Jellyfin, the offline library, the smart mirror, water leak sensors, displays, remote access and spare gear.
+
+Phase 2 starts only after the phase 1 checks pass.
+
+## common
+
+| File | What it is |
+|---|---|
+| `common/architecture.md` | Design options, decisions D1 to D19, failure walkthrough, runbooks, drills, open decisions |
+| `common/flow-diagrams.md` | Today's flow and the full plan as diagrams, with phase 2 items marked |
+| `common/devices.md` | Inventory of sensors and other devices |
+| `common/naming-scheme.md` | How to name rooms, devices, containers and VMs |
+| `common/password-manager.md` | Password manager options and what to store |
+| `common/ssh-setup.md` | SSH key setup on Windows |
+| `common/plan.md` | The plan for beginners |
+| `common/household-guide.md` | A plain-language guide for the rest of the household |
+| `common/github-issues.md` | Labels and issues, by phase |
+| `common/moving-plan.md` | What to do now and later, around the move |
+
+## phase_1
+
+| File | What it is |
+|---|---|
+| `phase_1/network-plan.md` | Router facts, eero notes, address plan, DNS design, rules |
+| `phase_1/server-day-checklist.md` | Step-by-step checklist for the core server |
+| `phase_1/marketplace-shopping.md` | What to buy used, what to check, how to set alerts |
+| `phase_1/home-assistant-study-guide.md` | Concepts, examples and a quiz |
+
+## phase_2
+
+| File | What it is |
+|---|---|
+| `phase_2/phase-2-checklist.md` | Checklist for everything in phase 2 |
+| `phase_2/media-library.md` | Jellyfin: music first, folders, backup tiers, the Samsung TV |
+| `phase_2/offline-library.md` | Wikipedia and maps, drive plan, cold storage, checksums |
+| `phase_2/smart-mirror.md` | Smart mirror design, parts, build and failure modes |
+| `phase_2/smart-mirror-shopping-list.md` | Everything to buy for the mirror |
+| `phase_2/water-sensors.md` | Govee water leak sensors: routes, rules, checklist |
+
+## Rules for new docs
+
+- Put a new doc in the phase it belongs to. Put cross-cutting docs in `common`.
+- Refer to other docs by their full path, for example `docs/phase_2/water-sensors.md`.
+- Never commit secrets, PINs, QR codes or API keys.

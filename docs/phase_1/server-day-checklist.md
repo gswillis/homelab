@@ -1,10 +1,12 @@
 # Server day checklist
 
+**Phase 1.** Part of the phase 1 docs. See `docs/README.md` for the full layout.
+
 Work top to bottom. Change one thing at a time and test after each step. Take a Proxmox snapshot before risky changes.
 
 ## Before you start
 
-- [ ] `docs/network-plan.md` is filled in, and the router can reserve addresses and set DNS
+- [ ] `docs/phase_1/network-plan.md` is filled in, and the router can reserve addresses and set DNS
 - [ ] A second computer, an 8 GB or larger USB stick and balenaEtcher (or similar) are ready
 - [ ] The Proxmox installer is on the USB stick
 - [ ] The server is placed near the router, with airflow, plugged into the UPS
@@ -43,7 +45,7 @@ Work top to bottom. Change one thing at a time and test after each step. Take a 
 - [ ] Pair the Shelly Wave Plug US over Z-Wave, using SmartStart or the 5-digit PIN from its DSK label (photo in the password manager)
 - [ ] Place the plug in a central spot, because it repeats the Z-Wave signal
 - [ ] Check that the plug reports power (W) and energy (kWh)
-- [ ] Name the devices and areas using `docs/naming-scheme.md`
+- [ ] Name the devices and areas using `docs/common/naming-scheme.md`
 - [ ] Commit the configuration to git (not `secrets.yaml`)
 
 ## 5. Immich
@@ -54,53 +56,27 @@ Work top to bottom. Change one thing at a time and test after each step. Take a 
 - [ ] Install the phone app and test auto-upload on home Wi-Fi
 - [ ] Do the Google Takeout import only after the backup drive exists
 
-## 6. Jellyfin
-
-- [ ] Create the `jellyfin` container or VM and give it a fixed address
-- [ ] Create a music folder on the data SSD, follow the layout in `docs/media-library.md`, and copy a small batch first
-- [ ] Pass the Intel integrated graphics through to Jellyfin if you need hardware transcoding (it is free)
-- [ ] Keep Jellyfin's automatic port mapping (UPnP) off
-- [ ] Add the libraries and test direct play from the Samsung TV
-- [ ] Install the Jellyfin app on the TV (store first, sideload if the TV is too old)
-
-## 7. Forgejo
+## 6. Forgejo
 
 - [ ] Create the `forgejo` container
 - [ ] Create a private `homelab` repo there and add it as a second remote
 - [ ] Set up a push mirror to the private GitHub repo
 
-## Offline library (optional)
-
-- [ ] Create the `kiwix` container and give it a fixed address
-- [ ] Create `offline/wikipedia` and `offline/maps` folders on the data SSD
-- [ ] Copy the ZIM and map files in, and check them against the checksum manifest
-- [ ] Test reading Wikipedia from a phone and a PC on the home network
-- [ ] Copy the folders to the cold hard drive and store it safely
-- [ ] Commit the checksum manifest to git
-
-## 8. Backups and power
+## 7. Backups and power
 
 - [ ] Schedule Proxmox backups of the VMs to the external USB drive
 - [ ] Back up the photo library to the external drive
-- [ ] Include the Jellyfin VM in the Proxmox backups, and copy the music folder to the external drive (the media files themselves are optional)
 - [ ] Restore one small backup to prove it works
 - [ ] Set up an encrypted cloud copy, if you decide to use one
 - [ ] Connect the UPS by USB and set up NUT for automatic shutdown
 - [ ] Plug the router and modem into the UPS
 
-## 9. Final checks
+## 8. Final checks
 
 - [ ] No port forwarding, and UPnP is off on the router
 - [ ] Every service has a unique password in the password manager
 - [ ] The household guide is updated with the real names and who to ask
 
-## 10. Later, optional: remote access
+## After phase 1
 
-Only do this after the system has run at home for a few weeks. The preference is Tailscale. Follow Tailscale's current documentation for the exact steps.
-
-- [ ] Decide what you want to reach while away (Home Assistant, photos, music)
-- [ ] Create a Tailscale account, and turn on two-factor authentication for the sign-in you use
-- [ ] Install Tailscale on the server side, and on each phone or laptop that needs access
-- [ ] Keep every router port closed. Tailscale needs no port forwarding
-- [ ] Update the security checklist and `docs/architecture.md` (D8) to match
-- [ ] Test Immich uploads and music playback from away
+When every box above is ticked and the drills pass, move on to `docs/phase_2/phase-2-checklist.md`.

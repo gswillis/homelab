@@ -1,6 +1,6 @@
 # Homelab flow diagrams
 
-Two diagrams: what you have working today, and how it fits into the full homelab plan. Green boxes in the second diagram are things you already have.
+Two diagrams: what you have working today, and how it fits into the full homelab plan. Green boxes in the second diagram are things you already have. Purple boxes are phase 2 additions. Everything else is phase 1.
 
 ## 1. Your flow today
 
@@ -58,6 +58,7 @@ flowchart TB
             FORGEJO["Forgejo - git server"]
             JELLYFIN["Jellyfin - movies, shows, music"]
             KIWIX["Kiwix - Wikipedia and maps"]
+            MAGIC["MagicMirror - calendar, weather, news"]
             SSD["NVMe SSD - Proxmox and VMs"]
             DATA["Data SSD 2 to 4 TB - photos and music"]
             MEDIA["External drive - video, added later if needed"]
@@ -71,6 +72,8 @@ flowchart TB
         SENSORS["Zigbee and Z-Wave sensors"]
         TABLET["Control tablet"]
         TV["Samsung Smart TV"]
+        MIRROR["Smart mirror - display and Pi"]
+        LEAK["Govee leak sensors and gateway"]
         INFO["Info display"]
     end
 
@@ -86,6 +89,9 @@ flowchart TB
     IMMICH --> DATA
     JELLYFIN -->|"music"| DATA
     KIWIX -->|"serves Wikipedia and maps"| DATA
+    MIRROR -->|"shows the page"| MAGIC
+    MAGIC -.->|"fetches web data"| NET
+    LEAK -.->|"route to be decided"| HA
     DATA -.->|"offline library copy"| BACKUP
     TV -->|"stream over home network only"| JELLYFIN
     JELLYFIN --> MEDIA
@@ -108,6 +114,8 @@ flowchart TB
 
     classDef have fill:#E1F5EE,stroke:#0F6E56,color:#04342C
     class PC,GH have
+    classDef phase2 fill:#EEEDFE,stroke:#534AB7,color:#26215C
+    class JELLYFIN,KIWIX,MAGIC,MIRROR,LEAK,MEDIA,TABLET,INFO phase2
 ```
 
 Legend:
@@ -116,6 +124,7 @@ Legend:
 - Thick arrow: the git push you can already do today.
 - Dotted arrow: radio links, power and optional copies.
 - Green boxes: things you already have set up.
+- Purple boxes: phase 2 additions.
 
 ## 3. What changes when the server arrives
 
@@ -125,6 +134,8 @@ Legend:
 | GitHub's role | Primary copy | Offsite mirror |
 | Photos | Google Photos | Immich on a data SSD in the mini PC, with a backup drive |
 | Network gear | Rented eero | The eero stays. A spare EdgeRouter X and access point are a phase-two option |
+| Smart mirror | None | Phase 2. MagicMirror on the server, a Raspberry Pi and display behind a two-way mirror, data from the web |
+| Water leak sensors | None | Phase 2. Govee sensors and gateway. Route into Home Assistant to be decided |
 | Remote access | None | None by design. If added later, Tailscale (no open ports) |
 | Offline library | None | Kiwix on the server (English Wikipedia, maps for the US, Canada and ideally the world), with the offline copy on the external hard drive |
 | Streaming services | Netflix, Hulu, HBO Max, Prime, Disney+, YouTube, YouTube TV, Paramount in their own apps | Unchanged. They stay separate from Jellyfin. Test them after the Pi-hole switch |

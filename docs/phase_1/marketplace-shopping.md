@@ -1,5 +1,7 @@
 # Marketplace shopping guide
 
+**Phase 1.** Part of the phase 1 docs. See `docs/README.md` for the full layout.
+
 Target: a used small-form-factor desktop to run Proxmox. Budget about $150 to $350 for the unit, ideally with RAM and an SSD included. Prices vary by region, so compare several listings.
 
 ## Search terms
@@ -56,7 +58,7 @@ You settled on a ready-made mini PC with SSD storage. A mini PC has no 3.5" bay,
 - [ ] Power adapter included
 - [ ] Includes a system SSD of 500 GB or more, so you only buy the 4 TB data SSD
 - [ ] Has a free 2.5" SATA bay, so a cheaper 4 TB SATA SSD fits (otherwise you need a 4 TB NVMe, which costs far more)
-- [ ] Data SSD: 4 TB is comfortable for photos, music and the offline library, and 2 TB runs close to full. SSD prices are very high in late 2026, so see `docs/offline-library.md` for the options
+- [ ] Data SSD: 4 TB is comfortable for photos, music and the offline library, and 2 TB runs close to full. SSD prices are very high in late 2026, so see `docs/phase_2/offline-library.md` for the options
 - [ ] Check current SSD prices, because they have swung a lot
 
 ## Setting up alerts
