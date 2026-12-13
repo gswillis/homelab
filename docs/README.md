@@ -5,8 +5,9 @@ The docs are split by phase.
 - **common:** applies to every phase. The architecture, the diagrams, the device inventory, naming, accounts and tools, the plan, the household guide, the issues list and the moving plan.
 - **phase_1:** implementing basic server functionality: the network, the server, Pi-hole, Home Assistant, Immich, Forgejo, backups and power.
 - **phase_2:** adding functionality: Jellyfin, the offline library, the smart mirror, water leak sensors, displays, remote access and spare gear.
+- **phase_3:** seasonal and fun automation: the Christmas tree and exterior lights.
 
-Phase 2 starts only after the phase 1 checks pass.
+Phase 2 starts only after the phase 1 checks pass. Phase 3 builds on a working phase 1.
 
 ## common
 
@@ -42,6 +43,13 @@ Phase 2 starts only after the phase 1 checks pass.
 | `phase_2/smart-mirror.md` | Smart mirror design, parts, build and failure modes |
 | `phase_2/smart-mirror-shopping-list.md` | Everything to buy for the mirror |
 | `phase_2/water-sensors.md` | Govee water leak sensors: routes, rules, checklist |
+
+## phase_3
+
+| File | What it is |
+|---|---|
+| `phase_3/christmas-tree.md` | Automating a dumb Christmas tree: options, parts, safety, automations, checklist |
+| `phase_3/exterior-lights.md` | Strings of exterior lights: outdoor plugs, cold ratings, load, GFCI, zones, automations |
 
 ## Rules for new docs
 

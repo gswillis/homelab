@@ -4,6 +4,7 @@ Plans, configs and notes for my home server. No outside access, local first.
 
 - **Phase 1:** basic server functionality (Proxmox, Pi-hole, Home Assistant, Immich, Forgejo, backups and power).
 - **Phase 2:** adding functionality (Jellyfin, offline library, smart mirror, water leak sensors, displays, remote access).
+- **Phase 3:** seasonal and fun automation (the Christmas tree and exterior lights).
 
 Last updated: 2026-12-09
 
@@ -38,6 +39,9 @@ homelab/
       smart-mirror.md                smart mirror design, parts, build
       smart-mirror-shopping-list.md  everything to buy for the mirror
       water-sensors.md               Govee water leak sensors
+    phase_3/                         seasonal and fun automation
+      christmas-tree.md              automating a dumb Christmas tree
+      exterior-lights.md             strings of exterior lights
   scripts/
     create-issues.ps1                creates the GitHub labels and issues (run once)
   homeassistant/
@@ -119,6 +123,16 @@ Start only after the phase 1 checks pass. See `docs/phase_2/phase-2-checklist.md
 - [ ] Smart mirror: wall spot, frame, display, Pi, mirror sheet, MagicMirror (`docs/phase_2/smart-mirror.md`)
 - [ ] Spare Ubiquiti gear: identify the access point and injector voltage, then decide
 - [ ] Remote access with Tailscale, optional
+
+### Phase 3: seasonal and fun automation
+
+Builds on a working phase 1. See `docs/phase_3/christmas-tree.md`.
+
+- [ ] Check the tree's lights: type, total watts and controller behavior
+- [ ] Choose smart plug, WLED lights or ready-made smart lights
+- [ ] Pair the plug and add the on-at-dusk and off-at-bedtime automations
+- [ ] Optional this season: a basic outlet timer
+- [ ] Exterior lights (`docs/phase_3/exterior-lights.md`): list strings and watts, check outlets and the winter low against each plug's rated range, choose the plug type after the move
 
 ## Related docs
 

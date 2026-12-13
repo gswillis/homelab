@@ -11,6 +11,7 @@ gh auth status | Out-Null
 $labels = @(
   @{ Name = 'phase-1'; Color = '1D76DB'; Description = 'Phase 1: basic server functionality' }
   @{ Name = 'phase-2'; Color = '534AB7'; Description = 'Phase 2: adding functionality' }
+  @{ Name = 'phase-3'; Color = 'BA7517'; Description = 'Phase 3: seasonal and fun automation' }
   @{ Name = 'common'; Color = '6E7781'; Description = 'Applies to every phase' }
   @{ Name = 'hardware'; Color = '0E8A16'; Description = 'Buying or installing hardware' }
   @{ Name = 'network'; Color = '0075CA'; Description = 'Router, DNS and addresses' }
@@ -505,6 +506,108 @@ Only after the system has run at home for a few weeks. See the remote access sec
 - [ ] Create a Tailscale account with two-factor
 - [ ] Keep every router port closed
 - [ ] Update the security notes and `docs/common/architecture.md` (D8)
+'@
+  }
+  @{
+    Title = 'Tree: check the tree''s lights and controller'
+    Labels = 'phase-3,smart-home,decision'
+    Body = @'
+See `docs/phase_3/christmas-tree.md`.
+
+- [ ] Add up the watts on the light strings or the tree's label
+- [ ] Check whether a pre-lit tree's controller comes back on by itself when power returns
+- [ ] Check that the cords and plugs are in good condition and indoor rated
+'@
+  }
+  @{
+    Title = 'Tree: choose smart plug, WLED or ready-made smart lights'
+    Labels = 'phase-3,smart-home,decision'
+    Body = @'
+Options in `docs/phase_3/christmas-tree.md`.
+
+- [ ] A: smart plug (recommended start)
+- [ ] B: WLED lights (colors, effects, more work)
+- [ ] C: ready-made smart lights (check Home Assistant support and any cloud dependency)
+'@
+  }
+  @{
+    Title = 'Tree: buy or reuse a smart plug'
+    Labels = 'phase-3,hardware,smart-home'
+    Body = @'
+- [ ] Decide whether to reuse the Shelly Wave Plug US or buy another Z-Wave or Zigbee plug
+- [ ] Prefer a plug with power metering
+- [ ] Check the plug rating against the tree's total watts
+'@
+  }
+  @{
+    Title = 'Tree: set up the on-at-dusk and off-at-bedtime automations'
+    Labels = 'phase-3,smart-home,waiting-on-hardware'
+    Body = @'
+After phase 1 works.
+
+- [ ] Pair the plug and name it with the naming scheme
+- [ ] Add the two automations (examples in `docs/phase_3/christmas-tree.md`)
+- [ ] Add a dashboard card
+- [ ] Test the off-time automation
+'@
+  }
+  @{
+    Title = 'Tree: basic outlet timer for this season (optional)'
+    Labels = 'phase-3,hardware'
+    Body = @'
+This season, before the server exists.
+
+- [ ] Buy a basic outlet timer
+- [ ] Set dusk and bedtime times
+- [ ] Keep watering a real tree daily
+'@
+  }
+  @{
+    Title = 'Exterior lights: list the strings, watts and zones'
+    Labels = 'phase-3,smart-home'
+    Body = @'
+See `docs/phase_3/exterior-lights.md`.
+
+- [ ] List each string and its watts
+- [ ] Group them into zones (porch, roofline, trees, walkway)
+- [ ] Check the total watts per zone
+'@
+  }
+  @{
+    Title = 'Exterior lights: check the outlets and the winter low'
+    Labels = 'phase-3,hardware,moving'
+    Body = @'
+Do this after the move.
+
+- [ ] Outlets are GFCI protected and have in-use covers
+- [ ] Check what else shares each outlet's circuit
+- [ ] Compare the winter low temperature with each plug's rated range (the Zooz outdoor plugs list 32 to 104 degrees F)
+'@
+  }
+  @{
+    Title = 'Exterior lights: choose the plug type'
+    Labels = 'phase-3,hardware,decision,moving'
+    Body = @'
+Options in `docs/phase_3/exterior-lights.md`.
+
+- [ ] A: outdoor Z-Wave plug (local, 32 degrees F minimum for the Zooz plugs)
+- [ ] B: outdoor Wi-Fi plug with a wide range, such as the Leviton Matter plug (-20 degrees F)
+- [ ] C: Lutron Caseta outdoor plug with its bridge
+- [ ] D: in-wall switch controlling an exterior outlet (electrician)
+- [ ] E: protected plug in a garage feeding an outdoor cord
+- [ ] Do not use the Wave Plug US outdoors
+'@
+  }
+  @{
+    Title = 'Exterior lights: pair the plugs and add the holiday mode automations'
+    Labels = 'phase-3,smart-home,waiting-on-hardware'
+    Body = @'
+After phase 1 works.
+
+- [ ] Pair and name the plugs
+- [ ] Create a holiday mode helper
+- [ ] Add on-at-dusk and off-at-night automations (examples in `docs/phase_3/exterior-lights.md`)
+- [ ] Test the power-outage behavior and the off-time automation
 '@
   }
 )

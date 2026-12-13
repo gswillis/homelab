@@ -1,3 +1,39 @@
+# Secrets: never commit these
 secrets.yaml
+**/secrets.yaml
 .env
+*.env
 *.key
+*.pem
+*.pfx
+id_*
+!*.pub
+
+# Backups and big binaries stay on the backup drive, not in git
+*.bak
+*.tar
+*.tar.gz
+*.zip
+*.vma
+*.vma.zst
+*.img
+*.iso
+
+# Home Assistant runtime files (only config belongs in git)
+.storage/
+.cloud/
+home-assistant.log*
+home-assistant_v2.db*
+*.db
+*.db-shm
+*.db-wal
+
+# ESPHome build output
+.esphome/
+
+# OS and editor junk
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
