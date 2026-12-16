@@ -6,8 +6,9 @@ Prepared November 24, 2026, updated November 25, 2026. Prices are ballpark US fi
 
 The docs in the repo are split by phase (see `docs/README.md`).
 
-- **Phase 1: basic server functionality.** The mini PC, Proxmox, Pi-hole, Home Assistant, Immich, Forgejo, backups, the UPS and the radio sticks. This is what the shopping table below covers.
-- **Phase 2: adding functionality.** Jellyfin and music, the offline library (Wikipedia and maps), displays, the smart mirror, Govee water leak sensors, remote access and the spare Ubiquiti gear.
+- **Phase 1: basic server functionality.** The mini PC, Proxmox, Pi-hole, Home Assistant, Immich, Forgejo, backups, the UPS and the radio sticks. This is what the shopping table below covers. It now also includes operations and monitoring (see `docs/phase_1/operations.md`).
+- **Phase 2: adding functionality.** Extra services (`docs/phase_2/extra-services.md`), network performance (`docs/phase_2/network-performance.md`), Jellyfin and music, the offline library (Wikipedia and maps), displays, the smart mirror, Govee water leak sensors, remote access and the spare Ubiquiti gear.
+- **Phase 3: seasonal and fun automation.** Automating a dumb Christmas tree with a smart plug.
 - **Common:** accounts, naming, security, source control and the move.
 
 The sections below are labeled where they belong to phase 2.
@@ -402,6 +403,52 @@ Reserved space for Govee water leak sensors. Models and counts are not known yet
 - **Local-first note:** the gateway depends on Govee's cloud.
 - **Details:** `docs/phase_2/water-sensors.md` in the repo.
 
+## Phase three: Christmas tree
+
+Automate a dumb Christmas tree with a smart plug that Home Assistant switches on a schedule. It builds on a working phase 1, and you own no hardware for it yet.
+
+- **Plan:** start with a Z-Wave or Zigbee plug (possibly the Wave Plug US you own). Turn the tree on at dusk and off at bedtime, and add a dashboard card.
+- **Check first:** the tree's total watts against the plug rating, and whether a pre-lit tree's controller comes back on by itself after power returns.
+- **Later options:** WLED lights for colors and effects, or ready-made smart lights (check each one's Home Assistant support).
+- **Safety:** schedule an off-time, keep the plug visible, and water a real tree daily.
+- **This season:** a basic outlet timer covers the schedule with no setup.
+- **Exterior lights:** strings of outdoor lights need outdoor-rated plugs, GFCI outlets, a check of each plug's rated temperature range against winter lows, and a load check. Your Wave Plug US is indoor only. Choose the hardware after the move.
+- **Details:** `docs/phase_3/christmas-tree.md` and `docs/phase_3/exterior-lights.md` in the repo.
+
+## Phase one additions: operations and monitoring
+
+Added December 11, 2026. Details in `docs/phase_1/operations.md`.
+
+- Uptime monitoring (Uptime Kuma) and alert routing, with more than one path for important alerts.
+- A hardening baseline: two-factor on Proxmox, SSH keys, the firewall and automatic updates.
+- Drive, temperature and UPS health alerts.
+- Backup retention, verification, a quarterly restore test and a printed recovery kit.
+- A nightly export of non-secret configs to git.
+- A file share and automatic backup of your Windows PC.
+- Local DNS names and a household start page.
+- A Home Assistant basics pack: presence, low-battery alerts, an energy dashboard from the Wave Plug and two scenes. Choose the Zigbee channel before pairing.
+- Immich family setup.
+- A baseline network speed test.
+
+## Phase two additions: extra services and network performance
+
+Added December 11, 2026. Details in `docs/phase_2/extra-services.md` and `docs/phase_2/network-performance.md`.
+
+- Paperless-ngx document archive, backed up like photos.
+- Energy monitoring with a panel monitor installed by an electrician after the move.
+- Home safety alerts: freeze, open doors and reporting alarms. Certified standalone alarms stay.
+- Local HTTPS names with a reverse proxy, late and optional.
+- Audiobooks, ebooks and podcasts for DRM-free files.
+- Household apps (recipes, shopping list, inventory) and a household wiki.
+- A private calendar and contacts server, best after remote access.
+- Network and Wi-Fi performance: baseline, find the bottleneck, tune, and re-test every quarter.
+- **Parked, not in the plan:** local camera recording (Frigate) and a local voice assistant.
+
+## Sensors and capacity
+
+- **Sensor counts:** `docs/common/sensor-plan.md` is a per-room template. A typical three-bedroom home works out to about 9 temperature sensors, 8 door contacts, 5 motion sensors, 9 leak sensors and 10 plugs, before subtracting what you own. Fill it in from the new floor plan.
+- **RAM:** with the added services, prefer a mini PC with 32 GB of RAM or one that can be upgraded to it.
+
 ## Suggested build order
 
 1. Install Proxmox and give the server a fixed IP address.
@@ -430,3 +477,5 @@ Reserved space for Govee water leak sensors. Models and counts are not known yet
 - Phase two: smart mirror with MagicMirror on the server and a Raspberry Pi display, web data only. No hardware yet. Added December 8, 2026.
 - Water leak sensors: Govee, reserved as phase 2. Models and the Home Assistant route are open. Added December 9, 2026.
 - Docs are split into common, phase 1 and phase 2. Added December 9, 2026.
+- Phase 3: automate a dumb Christmas tree with a smart plug. Added December 10, 2026.
+- Added December 11, 2026: ten operations ideas to phase 1, eight extra services and a network performance item to phase 2, and a per-room sensor plan. Local cameras and a local voice assistant are parked.

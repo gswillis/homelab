@@ -48,6 +48,8 @@ Status values: Not paired, Paired, Retired.
 | Device | Model and year | Connection | Notes |
 |---|---|---|---|
 | Samsung Smart TV | | Prefer Ethernet | The only Jellyfin client. Check the model year for the Jellyfin app. Also runs the streaming apps (Netflix, Hulu, HBO Max, Prime, Disney+, YouTube, YouTube TV, Paramount) |
+| Exterior holiday lights (phase 3) | Strings, watts and plug type not decided. Outdoor plug needed, not the Wave Plug US | Mains, outdoor rated | Planned. See `docs/phase_3/exterior-lights.md` |
+| Christmas tree lights (phase 3) | Type, watts and controller behavior not checked yet | Mains, on a smart plug | Planned. See `docs/phase_3/christmas-tree.md` |
 | Ubiquiti EdgeRouter X | Found in the basement 2026-12-08. Label reads EdgeRouter X | Wired, five ports | Spare. A phase 2 option, see `docs/phase_1/network-plan.md` |
 | Ubiquiti round access point | Model unknown. Read the label on the underside | Wi-Fi, powered by a PoE injector | Spare. Needs Ubiquiti controller software. Check the requirements for the exact model |
 | PoE injector and power adapters | Voltage unknown. Read the label on each | Mains | Check the voltage before connecting anything |

@@ -96,6 +96,28 @@ You are moving soon and do not know where yet. See `docs/common/moving-plan.md`.
 '@
   }
   @{
+    Title = 'Sensor plan: fill in the worksheet from the new floor plan'
+    Labels = 'common,smart-home,moving'
+    Body = @'
+See `docs/common/sensor-plan.md`.
+
+- [ ] Get or draw a floor plan of the new place
+- [ ] Fill in the worksheet room by room (the template totals about 9 temperature sensors, 8 door contacts, 5 motion sensors, 9 leak sensors and 10 plugs for a typical home)
+- [ ] Mark the water leak spots first
+- [ ] Subtract what you already own (one temperature sensor, one plug)
+- [ ] Add the planned devices to `docs/common/devices.md`
+'@
+  }
+  @{
+    Title = 'Capacity check: RAM for the mini PC and the added services'
+    Labels = 'common,hardware,decision'
+    Body = @'
+- [ ] Prefer a mini PC with 32 GB of RAM, or one that lets you upgrade to it
+- [ ] After phase 1, check Proxmox's memory use
+- [ ] Check again after each phase 2 service (`docs/phase_2/extra-services.md`)
+'@
+  }
+  @{
     Title = 'Photograph sensor labels into the password manager'
     Labels = 'phase-1,smart-home,security'
     Body = @'
@@ -285,6 +307,147 @@ Only after the backup drive exists.
 - [ ] Import the rest from Google Takeout
 - [ ] Confirm the photos are on the data SSD and the backup drive
 - [ ] Delete from Google last
+'@
+  }
+  @{
+    Title = 'Operations: set up uptime monitoring'
+    Labels = 'phase-1,software,waiting-on-hardware'
+    Body = @'
+See `docs/phase_1/operations.md`, section 1.
+
+- [ ] Create the `uptimekuma` container
+- [ ] Add checks for Pi-hole, Home Assistant, Immich, Proxmox and the internet
+- [ ] Send alerts through the plan from the alert routing issue
+'@
+  }
+  @{
+    Title = 'Operations: decide and test alert routing'
+    Labels = 'phase-1,software,decision'
+    Body = @'
+See `docs/phase_1/operations.md`, section 2.
+
+- [ ] Choose paths for each alert type (Home Assistant app, email, ntfy)
+- [ ] Use two paths for the important ones
+- [ ] Send a test alert down every path
+'@
+  }
+  @{
+    Title = 'Operations: hardening baseline'
+    Labels = 'phase-1,security,waiting-on-hardware'
+    Body = @'
+See `docs/phase_1/operations.md`, section 3.
+
+- [ ] Two-factor on the Proxmox web page
+- [ ] SSH keys, with password login off
+- [ ] A non-root admin user
+- [ ] Proxmox firewall, with a snapshot first
+- [ ] Automatic security updates for the guests
+'@
+  }
+  @{
+    Title = 'Operations: drive, temperature and UPS health alerts'
+    Labels = 'phase-1,backup,waiting-on-hardware'
+    Body = @'
+See `docs/phase_1/operations.md`, section 4.
+
+- [ ] SMART health alerts for the SSDs and the hard drive
+- [ ] Temperature thresholds
+- [ ] UPS events from NUT sent to the alert paths
+'@
+  }
+  @{
+    Title = 'Operations: backup retention, verification and the recovery kit'
+    Labels = 'phase-1,backup,waiting-on-hardware'
+    Body = @'
+See `docs/phase_1/operations.md`, section 5.
+
+- [ ] Scheduled backups with a retention rule
+- [ ] Verification and failure alerts
+- [ ] A quarterly restore test on the calendar
+- [ ] A printed recovery sheet, an installer USB stick and a copy of the repo on the backup drive
+- [ ] Tell one trusted person where the kit is
+'@
+  }
+  @{
+    Title = 'Operations: export configs to git'
+    Labels = 'phase-1,software,waiting-on-hardware'
+    Body = @'
+See `docs/phase_1/operations.md`, section 6.
+
+- [ ] A script that exports only non-secret configs
+- [ ] Review the diff for secrets before the first commit
+- [ ] Schedule it nightly
+'@
+  }
+  @{
+    Title = 'Operations: file share and PC backup'
+    Labels = 'phase-1,software,backup,waiting-on-hardware'
+    Body = @'
+See `docs/phase_1/operations.md`, section 7.
+
+- [ ] Create the `fileshare` container and a share
+- [ ] Map it on the PC
+- [ ] Turn on automatic PC backups and restore a test file
+'@
+  }
+  @{
+    Title = 'Operations: local DNS names and the household start page'
+    Labels = 'phase-1,software,waiting-on-hardware'
+    Body = @'
+See `docs/phase_1/operations.md`, section 8.
+
+- [ ] Add a local DNS entry for each service under `home.arpa`
+- [ ] Create the start page and set it as the household browser home page
+- [ ] Update the household guide with the start page address
+'@
+  }
+  @{
+    Title = 'Home Assistant basics pack'
+    Labels = 'phase-1,smart-home,waiting-on-hardware'
+    Body = @'
+See `docs/phase_1/operations.md`, section 9.
+
+- [ ] Presence detection with the app on each phone
+- [ ] Low-battery alerts for every battery sensor
+- [ ] An energy dashboard from the Wave Plug's metering
+- [ ] A leaving scene and a goodnight scene
+'@
+  }
+  @{
+    Title = 'Choose the Zigbee channel before pairing'
+    Labels = 'phase-1,smart-home,network'
+    Body = @'
+See `docs/phase_2/network-performance.md`.
+
+- [ ] Check which Wi-Fi channels your eero and your neighbors use on 2.4 GHz
+- [ ] Choose Zigbee channel 15, 20 or 25 (Home Assistant's guidance)
+- [ ] Set it before pairing any Zigbee device, because changing it later means re-pairing
+- [ ] Keep the Zigbee stick on an extension cable, away from USB 3 ports
+'@
+  }
+  @{
+    Title = 'Immich family setup'
+    Labels = 'phase-1,photos,waiting-on-hardware'
+    Body = @'
+See `docs/phase_1/operations.md`, section 10.
+
+- [ ] An account for each person
+- [ ] Partner sharing and shared albums where wanted
+- [ ] Wi-Fi-only upload on each phone
+- [ ] Agree a deletion rule first
+- [ ] Write the Takeout import steps, and import only after the backup drive exists
+'@
+  }
+  @{
+    Title = 'Network baseline: measure wired and Wi-Fi speeds'
+    Labels = 'phase-1,network,moving'
+    Body = @'
+Do this after the move and the server day. See `docs/phase_2/network-performance.md`.
+
+- [ ] Wired speed test from the PC at the router
+- [ ] `iperf3` between the PC and the server
+- [ ] Wi-Fi speed tests in several rooms
+- [ ] Record the results in the table
 '@
   }
   @{
@@ -506,6 +669,118 @@ Only after the system has run at home for a few weeks. See the remote access sec
 - [ ] Create a Tailscale account with two-factor
 - [ ] Keep every router port closed
 - [ ] Update the security notes and `docs/common/architecture.md` (D8)
+'@
+  }
+  @{
+    Title = 'Extra services: Paperless-ngx document archive'
+    Labels = 'phase-2,software,waiting-on-hardware'
+    Body = @'
+See `docs/phase_2/extra-services.md`, section 1.
+
+- [ ] Create the `paperless` container and the consume, media and export folders
+- [ ] Connect a scanner or a phone scanning app
+- [ ] Run a test scan
+- [ ] Add the exporter to the backups
+'@
+  }
+  @{
+    Title = 'Extra services: energy monitoring'
+    Labels = 'phase-2,hardware,smart-home,decision,moving'
+    Body = @'
+See `docs/phase_2/extra-services.md`, section 2. After the move.
+
+- [ ] Look at the new panel and choose a monitor (Shelly EM has a local integration, check Emporia's local or cloud behavior)
+- [ ] Hire an electrician. Do not do panel work yourself
+- [ ] Add it to Home Assistant's energy dashboard
+'@
+  }
+  @{
+    Title = 'Extra services: home safety alerts'
+    Labels = 'phase-2,smart-home,waiting-on-hardware'
+    Body = @'
+See `docs/phase_2/extra-services.md`, section 3.
+
+- [ ] Freeze alerts for the basement and garage
+- [ ] Door-open and garage-open alerts
+- [ ] Decide whether to add reporting alarms (never replace certified alarms)
+'@
+  }
+  @{
+    Title = 'Extra services: local HTTPS names with a reverse proxy'
+    Labels = 'phase-2,software,decision,waiting-on-hardware'
+    Body = @'
+See `docs/phase_2/extra-services.md`, section 4. Late, after the basics are stable.
+
+- [ ] Decide whether to buy a domain (a small yearly cost)
+- [ ] Set up the `proxy` container and DNS-based certificates
+- [ ] Move services behind it one at a time
+'@
+  }
+  @{
+    Title = 'Extra services: audiobooks, ebooks and podcasts'
+    Labels = 'phase-2,media,waiting-on-hardware'
+    Body = @'
+See `docs/phase_2/extra-services.md`, section 5.
+
+- [ ] Create the `audiobookshelf` container, and Kavita or Calibre-Web if wanted
+- [ ] Add DRM-free files and test on the phone
+- [ ] Add the folders to the backups
+'@
+  }
+  @{
+    Title = 'Extra services: household apps (recipes, shopping list, inventory)'
+    Labels = 'phase-2,software,waiting-on-hardware'
+    Body = @'
+See `docs/phase_2/extra-services.md`, section 6.
+
+- [ ] Create the `mealie` and `homebox` containers
+- [ ] Enter the inventory room by room, with serial numbers and receipts
+- [ ] Add them to the backups
+'@
+  }
+  @{
+    Title = 'Extra services: household wiki'
+    Labels = 'phase-2,software,docs,waiting-on-hardware'
+    Body = @'
+See `docs/phase_2/extra-services.md`, section 7.
+
+- [ ] Create the `wiki` container
+- [ ] Move the household guide in and add emergency steps
+- [ ] Decide the master copy of the guide
+'@
+  }
+  @{
+    Title = 'Extra services: private calendar and contacts'
+    Labels = 'phase-2,software,decision,waiting-on-hardware'
+    Body = @'
+See `docs/phase_2/extra-services.md`, section 8. Works best after remote access.
+
+- [ ] Add Tailscale first, if you want away-from-home sync
+- [ ] Create the `radicale` container and a sync app on each phone
+- [ ] Import the data, and keep Google as a backup until it is proven
+'@
+  }
+  @{
+    Title = 'Network performance: tune placement, backhaul, cabling and channels'
+    Labels = 'phase-2,network'
+    Body = @'
+See `docs/phase_2/network-performance.md`.
+
+- [ ] Fix the worst bottleneck from the baseline first
+- [ ] Try router or node positions, and wired backhaul for extra nodes
+- [ ] Replace any cable that links at 100 Mbps
+- [ ] Set 2.4 GHz Wi-Fi to 20 MHz if the app allows
+'@
+  }
+  @{
+    Title = 'Network performance: iperf3 and optional Speedtest Tracker'
+    Labels = 'phase-2,network,software,waiting-on-hardware'
+    Body = @'
+See `docs/phase_2/network-performance.md`.
+
+- [ ] Create the `iperf3` container
+- [ ] Optionally add a Speedtest Tracker to log internet tests
+- [ ] Re-test every quarter and after any change
 '@
   }
   @{

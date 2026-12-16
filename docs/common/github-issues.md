@@ -4,7 +4,7 @@ Last updated: 2026-12-09
 
 This turns the open items into GitHub issues, grouped by phase. No issues have been created yet. Use GitHub Issues and a Projects board for tracking. Both are free on GitHub Free, so no Jira is needed.
 
-Labels `phase-1`, `phase-2` and `common` show which phase an issue belongs to. Phase 2 starts after the phase 1 checks pass.
+Labels `phase-1`, `phase-2`, `phase-3` and `common` show which phase an issue belongs to. Phase 2 starts after the phase 1 checks pass.
 
 ## Create them automatically
 
@@ -26,6 +26,7 @@ On GitHub, open the repo, then Projects, then New project, and choose Board. Add
 |---|---|---|
 | `phase-1` | `#1D76DB` | Phase 1: basic server functionality |
 | `phase-2` | `#534AB7` | Phase 2: adding functionality |
+| `phase-3` | `#BA7517` | Phase 3: seasonal and fun automation |
 | `common` | `#6E7781` | Applies to every phase |
 | `hardware` | `#0E8A16` | Buying or installing hardware |
 | `network` | `#0075CA` | Router, DNS and addresses |
@@ -102,9 +103,29 @@ You are moving soon and do not know where yet. See `docs/common/moving-plan.md`.
 - [ ] After the move: internet first, then the server, then the sensors
 - [ ] If moving outside North America, check the Z-Wave region
 
+### 6. Sensor plan: fill in the worksheet from the new floor plan
+
+Labels: `common`, `smart-home`, `moving`
+
+See `docs/common/sensor-plan.md`.
+
+- [ ] Get or draw a floor plan of the new place
+- [ ] Fill in the worksheet room by room (the template totals about 9 temperature sensors, 8 door contacts, 5 motion sensors, 9 leak sensors and 10 plugs for a typical home)
+- [ ] Mark the water leak spots first
+- [ ] Subtract what you already own (one temperature sensor, one plug)
+- [ ] Add the planned devices to `docs/common/devices.md`
+
+### 7. Capacity check: RAM for the mini PC and the added services
+
+Labels: `common`, `hardware`, `decision`
+
+- [ ] Prefer a mini PC with 32 GB of RAM, or one that lets you upgrade to it
+- [ ] After phase 1, check Proxmox's memory use
+- [ ] Check again after each phase 2 service (`docs/phase_2/extra-services.md`)
+
 ## Phase 1: basic server functionality
 
-### 6. Photograph sensor labels into the password manager
+### 8. Photograph sensor labels into the password manager
 
 Labels: `phase-1`, `smart-home`, `security`
 
@@ -116,7 +137,7 @@ Do this before pairing anything.
 - [ ] Do not pair either device to anything else yet
 - [ ] Remember: never use the Wave Plug with an EV charger
 
-### 7. Record the eero model, subnet and DHCP range
+### 9. Record the eero model, subnet and DHCP range
 
 Labels: `phase-1`, `network`, `docs`, `moving`
 
@@ -127,7 +148,7 @@ Fill in the router facts in `docs/phase_1/network-plan.md`. The subnet will prob
 - [ ] DHCP range
 - [ ] Confirm the modem is modem-only, with no router or Wi-Fi of its own
 
-### 8. Find the eero rental fee and decide about buying
+### 10. Find the eero rental fee and decide about buying
 
 Labels: `phase-1`, `network`, `decision`
 
@@ -139,7 +160,7 @@ Owning is a cost question, not a technical one.
 
 See `docs/phase_1/network-plan.md`, section Rented gear.
 
-### 9. Fill in device rooms and agree the naming scheme
+### 11. Fill in device rooms and agree the naming scheme
 
 Labels: `phase-1`, `docs`, `smart-home`
 
@@ -147,7 +168,7 @@ Labels: `phase-1`, `docs`, `smart-home`
 - [ ] Review the room and device names in `docs/common/naming-scheme.md`
 - [ ] Commit the changes
 
-### 10. Plan address reservations
+### 12. Plan address reservations
 
 Labels: `phase-1`, `network`, `docs`, `moving`
 
@@ -156,14 +177,14 @@ Do this after the eero details are recorded, at the new place.
 - [ ] Fill in the address table in `docs/phase_1/network-plan.md`
 - [ ] Reserve addresses in the eero app after each device has connected once
 
-### 11. Read the Home Assistant study guide and take the quiz
+### 13. Read the Home Assistant study guide and take the quiz
 
 Labels: `phase-1`, `learning`
 
 - [ ] Read `docs/phase_1/home-assistant-study-guide.md`
 - [ ] Answer the six quiz questions without looking
 
-### 12. Set up Marketplace and eBay alerts
+### 14. Set up Marketplace and eBay alerts
 
 Labels: `phase-1`, `hardware`, `moving`
 
@@ -173,7 +194,7 @@ Follow `docs/phase_1/marketplace-shopping.md`. Listings are local, so set the al
 - [ ] Turn on notifications in Facebook and eBay
 - [ ] Open the app every day or two, because Facebook alerts are not always immediate
 
-### 13. Check the photo library size and clean up
+### 15. Check the photo library size and clean up
 
 Labels: `phase-1`, `photos`
 
@@ -181,7 +202,7 @@ Labels: `phase-1`, `photos`
 - [ ] Delete obvious junk and duplicates
 - [ ] Do not start a full Takeout until the data SSD and backup drive exist
 
-### 14. Choose the mini PC
+### 16. Choose the mini PC
 
 Labels: `phase-1`, `hardware`, `decision`
 
@@ -196,7 +217,7 @@ Check each candidate against this list (`docs/phase_1/marketplace-shopping.md`, 
 - [ ] Power adapter included
 - [ ] Price fits the $1,200 ceiling together with the drives, UPS and sticks
 
-### 15. Buy the 4 TB data SSD and the hard drive
+### 17. Buy the 4 TB data SSD and the hard drive
 
 Labels: `phase-1`, `hardware`, `backup`, `decision`
 
@@ -208,7 +229,7 @@ Decide against live prices. SSD prices are very high in late 2026.
 
 See `docs/phase_2/offline-library.md`.
 
-### 16. Buy a UPS
+### 18. Buy a UPS
 
 Labels: `phase-1`, `hardware`
 
@@ -216,7 +237,7 @@ Labels: `phase-1`, `hardware`
 - [ ] Plug in the server, eero and modem
 - [ ] Set up NUT for automatic shutdown after the server is running
 
-### 17. Buy the Zigbee and Z-Wave sticks and extension cables
+### 19. Buy the Zigbee and Z-Wave sticks and extension cables
 
 Labels: `phase-1`, `hardware`, `smart-home`
 
@@ -224,7 +245,7 @@ Labels: `phase-1`, `hardware`, `smart-home`
 - [ ] Z-Wave stick, US version (Home Assistant Connect ZWA-2 or similar)
 - [ ] Two short USB extension cables, to keep the sticks away from USB 3 ports
 
-### 18. Server day: install Proxmox and the core services
+### 20. Server day: install Proxmox and the core services
 
 Labels: `phase-1`, `software`, `waiting-on-hardware`
 
@@ -239,7 +260,7 @@ Follow `docs/phase_1/server-day-checklist.md` from the top, one step at a time.
 - [ ] Backups and power
 - [ ] Final checks
 
-### 19. Pair the two Shelly devices
+### 21. Pair the two Shelly devices
 
 Labels: `phase-1`, `smart-home`, `waiting-on-hardware`
 
@@ -248,7 +269,7 @@ Labels: `phase-1`, `smart-home`, `waiting-on-hardware`
 - [ ] Name the devices and areas with `docs/common/naming-scheme.md`
 - [ ] Download a backup of each radio network
 
-### 20. Switch the eero DNS to Pi-hole and test the streaming apps
+### 22. Switch the eero DNS to Pi-hole and test the streaming apps
 
 Labels: `phase-1`, `network`, `waiting-on-hardware`
 
@@ -257,7 +278,7 @@ Labels: `phase-1`, `network`, `waiting-on-hardware`
 - [ ] Open each streaming app on the TV and check it works
 - [ ] Allowlist any blocked domain, or turn Custom DNS off to go back
 
-### 21. Set up backups and run the restore drills
+### 23. Set up backups and run the restore drills
 
 Labels: `phase-1`, `backup`, `waiting-on-hardware`
 
@@ -267,7 +288,7 @@ Labels: `phase-1`, `backup`, `waiting-on-hardware`
 - [ ] Restore a few sample photos
 - [ ] Run the power, eero reboot and DNS fallback drills (`docs/common/architecture.md`)
 
-### 22. Move photos from Google Photos to Immich
+### 24. Move photos from Google Photos to Immich
 
 Labels: `phase-1`, `photos`, `waiting-on-hardware`
 
@@ -279,9 +300,138 @@ Only after the backup drive exists.
 - [ ] Confirm the photos are on the data SSD and the backup drive
 - [ ] Delete from Google last
 
+### 25. Operations: set up uptime monitoring
+
+Labels: `phase-1`, `software`, `waiting-on-hardware`
+
+See `docs/phase_1/operations.md`, section 1.
+
+- [ ] Create the `uptimekuma` container
+- [ ] Add checks for Pi-hole, Home Assistant, Immich, Proxmox and the internet
+- [ ] Send alerts through the plan from the alert routing issue
+
+### 26. Operations: decide and test alert routing
+
+Labels: `phase-1`, `software`, `decision`
+
+See `docs/phase_1/operations.md`, section 2.
+
+- [ ] Choose paths for each alert type (Home Assistant app, email, ntfy)
+- [ ] Use two paths for the important ones
+- [ ] Send a test alert down every path
+
+### 27. Operations: hardening baseline
+
+Labels: `phase-1`, `security`, `waiting-on-hardware`
+
+See `docs/phase_1/operations.md`, section 3.
+
+- [ ] Two-factor on the Proxmox web page
+- [ ] SSH keys, with password login off
+- [ ] A non-root admin user
+- [ ] Proxmox firewall, with a snapshot first
+- [ ] Automatic security updates for the guests
+
+### 28. Operations: drive, temperature and UPS health alerts
+
+Labels: `phase-1`, `backup`, `waiting-on-hardware`
+
+See `docs/phase_1/operations.md`, section 4.
+
+- [ ] SMART health alerts for the SSDs and the hard drive
+- [ ] Temperature thresholds
+- [ ] UPS events from NUT sent to the alert paths
+
+### 29. Operations: backup retention, verification and the recovery kit
+
+Labels: `phase-1`, `backup`, `waiting-on-hardware`
+
+See `docs/phase_1/operations.md`, section 5.
+
+- [ ] Scheduled backups with a retention rule
+- [ ] Verification and failure alerts
+- [ ] A quarterly restore test on the calendar
+- [ ] A printed recovery sheet, an installer USB stick and a copy of the repo on the backup drive
+- [ ] Tell one trusted person where the kit is
+
+### 30. Operations: export configs to git
+
+Labels: `phase-1`, `software`, `waiting-on-hardware`
+
+See `docs/phase_1/operations.md`, section 6.
+
+- [ ] A script that exports only non-secret configs
+- [ ] Review the diff for secrets before the first commit
+- [ ] Schedule it nightly
+
+### 31. Operations: file share and PC backup
+
+Labels: `phase-1`, `software`, `backup`, `waiting-on-hardware`
+
+See `docs/phase_1/operations.md`, section 7.
+
+- [ ] Create the `fileshare` container and a share
+- [ ] Map it on the PC
+- [ ] Turn on automatic PC backups and restore a test file
+
+### 32. Operations: local DNS names and the household start page
+
+Labels: `phase-1`, `software`, `waiting-on-hardware`
+
+See `docs/phase_1/operations.md`, section 8.
+
+- [ ] Add a local DNS entry for each service under `home.arpa`
+- [ ] Create the start page and set it as the household browser home page
+- [ ] Update the household guide with the start page address
+
+### 33. Home Assistant basics pack
+
+Labels: `phase-1`, `smart-home`, `waiting-on-hardware`
+
+See `docs/phase_1/operations.md`, section 9.
+
+- [ ] Presence detection with the app on each phone
+- [ ] Low-battery alerts for every battery sensor
+- [ ] An energy dashboard from the Wave Plug's metering
+- [ ] A leaving scene and a goodnight scene
+
+### 34. Choose the Zigbee channel before pairing
+
+Labels: `phase-1`, `smart-home`, `network`
+
+See `docs/phase_2/network-performance.md`.
+
+- [ ] Check which Wi-Fi channels your eero and your neighbors use on 2.4 GHz
+- [ ] Choose Zigbee channel 15, 20 or 25 (Home Assistant's guidance)
+- [ ] Set it before pairing any Zigbee device, because changing it later means re-pairing
+- [ ] Keep the Zigbee stick on an extension cable, away from USB 3 ports
+
+### 35. Immich family setup
+
+Labels: `phase-1`, `photos`, `waiting-on-hardware`
+
+See `docs/phase_1/operations.md`, section 10.
+
+- [ ] An account for each person
+- [ ] Partner sharing and shared albums where wanted
+- [ ] Wi-Fi-only upload on each phone
+- [ ] Agree a deletion rule first
+- [ ] Write the Takeout import steps, and import only after the backup drive exists
+
+### 36. Network baseline: measure wired and Wi-Fi speeds
+
+Labels: `phase-1`, `network`, `moving`
+
+Do this after the move and the server day. See `docs/phase_2/network-performance.md`.
+
+- [ ] Wired speed test from the PC at the router
+- [ ] `iperf3` between the PC and the server
+- [ ] Wi-Fi speed tests in several rooms
+- [ ] Record the results in the table
+
 ## Phase 2: adding functionality
 
-### 23. Check the music: size, formats, tags and folders
+### 37. Check the music: size, formats, tags and folders
 
 Labels: `phase-2`, `media`
 
@@ -293,7 +443,7 @@ About 150 GB of music is the starting Jellyfin library.
 
 See `docs/phase_2/media-library.md`.
 
-### 24. Find the Samsung TV model year and check for the Jellyfin app
+### 38. Find the Samsung TV model year and check for the Jellyfin app
 
 Labels: `phase-2`, `media`
 
@@ -303,7 +453,7 @@ Labels: `phase-2`, `media`
 
 See `docs/phase_2/media-library.md`.
 
-### 25. Check the internet plan for data caps
+### 39. Check the internet plan for data caps
 
 Labels: `phase-2`, `network`, `media`
 
@@ -312,7 +462,7 @@ Large downloads are coming: English Wikipedia is about 127 GB, plus maps.
 - [ ] Check whether the plan has a monthly cap
 - [ ] If it does, plan the downloads across months
 
-### 26. Set up Jellyfin with the music library
+### 40. Set up Jellyfin with the music library
 
 Labels: `phase-2`, `media`, `waiting-on-hardware`
 
@@ -323,7 +473,7 @@ Follow the Jellyfin section of `docs/phase_2/phase-2-checklist.md`.
 - [ ] Keep automatic port mapping (UPnP) off
 - [ ] Include the Jellyfin VM and the music in the backups
 
-### 27. Download Wikipedia and maps, record checksums, make the cold copy
+### 41. Download Wikipedia and maps, record checksums, make the cold copy
 
 Labels: `phase-2`, `media`, `backup`, `waiting-on-hardware`
 
@@ -335,7 +485,7 @@ Follow `docs/phase_2/offline-library.md`.
 - [ ] Copy everything to the hard drive and store it safely
 - [ ] Set reminders: refresh yearly, check the drive every 6 to 12 months
 
-### 28. Water sensors: identify the Govee models you own or plan to buy
+### 42. Water sensors: identify the Govee models you own or plan to buy
 
 Labels: `phase-2`, `smart-home`, `decision`
 
@@ -346,7 +496,7 @@ Reserved space. See `docs/phase_2/water-sensors.md`.
 - [ ] Record them in `docs/common/devices.md`
 - [ ] Decide how many sensors and where they will go
 
-### 29. Water sensors: choose the Home Assistant route
+### 43. Water sensors: choose the Home Assistant route
 
 Labels: `phase-2`, `smart-home`, `decision`
 
@@ -358,7 +508,7 @@ Options in `docs/phase_2/water-sensors.md`.
 - [ ] D: Zigbee or Z-Wave leak sensors instead (fully local)
 - [ ] Verify the route against the current documentation for your exact model before buying
 
-### 30. Water sensors: place, test and set up layered alerts
+### 44. Water sensors: place, test and set up layered alerts
 
 Labels: `phase-2`, `smart-home`, `waiting-on-hardware`
 
@@ -370,7 +520,7 @@ Labels: `phase-2`, `smart-home`, `waiting-on-hardware`
 - [ ] Reserve an address for the gateway
 - [ ] Record the battery type and replacement date
 
-### 31. Buy the displays last
+### 45. Buy the displays last
 
 Labels: `phase-2`, `hardware`, `smart-home`, `waiting-on-hardware`
 
@@ -379,7 +529,7 @@ Only after Home Assistant is running and the sensors are paired.
 - [ ] Control tablet (check the Marketplace checklist in the plan)
 - [ ] Information display (e-ink, ESP32 panel or a read-only tablet)
 
-### 32. Identify the spare Ubiquiti gear and decide about phase 2
+### 46. Identify the spare Ubiquiti gear and decide about phase 2
 
 Labels: `phase-2`, `network`, `hardware`, `decision`
 
@@ -393,7 +543,7 @@ Found a Ubiquiti EdgeRouter X, a round access point and a PoE injector (2026-12-
 
 Do not plug the wrong adapter into a device. See `docs/phase_1/network-plan.md` and `docs/common/devices.md`.
 
-### 33. Smart mirror: decide the wall spot, size and orientation
+### 47. Smart mirror: decide the wall spot, size and orientation
 
 Labels: `phase-2`, `decision`, `smart-home`, `moving`
 
@@ -403,7 +553,7 @@ Labels: `phase-2`, `decision`, `smart-home`, `moving`
 
 See `docs/phase_2/smart-mirror.md`.
 
-### 34. Smart mirror: reuse or buy the display
+### 48. Smart mirror: reuse or buy the display
 
 Labels: `phase-2`, `hardware`, `smart-home`
 
@@ -413,7 +563,7 @@ Labels: `phase-2`, `hardware`, `smart-home`
 
 See `docs/phase_2/smart-mirror-shopping-list.md`.
 
-### 35. Smart mirror: buy the mirror material
+### 49. Smart mirror: buy the mirror material
 
 Labels: `phase-2`, `hardware`, `smart-home`
 
@@ -422,7 +572,7 @@ Labels: `phase-2`, `hardware`, `smart-home`
 - [ ] Do not join two pieces
 - [ ] If using a thrift store frame, remember a regular mirror is opaque, so replace the glass
 
-### 36. Smart mirror: buy the Raspberry Pi kit
+### 50. Smart mirror: buy the Raspberry Pi kit
 
 Labels: `phase-2`, `hardware`, `smart-home`
 
@@ -435,7 +585,7 @@ Labels: `phase-2`, `hardware`, `smart-home`
 
 Check current prices, because Pi prices have risen in 2026.
 
-### 37. Smart mirror: buy the frame, backing and mounting hardware
+### 51. Smart mirror: buy the frame, backing and mounting hardware
 
 Labels: `phase-2`, `hardware`, `smart-home`
 
@@ -445,7 +595,7 @@ Labels: `phase-2`, `hardware`, `smart-home`
 - [ ] Heavy-duty wall anchors rated well above the weight, and a French cleat or brackets
 - [ ] Cable cover or clips
 
-### 38. Smart mirror: deploy the MagicMirror container
+### 52. Smart mirror: deploy the MagicMirror container
 
 Labels: `phase-2`, `software`, `smart-home`, `waiting-on-hardware`
 
@@ -453,7 +603,7 @@ Labels: `phase-2`, `software`, `smart-home`, `waiting-on-hardware`
 - [ ] Check the page from a PC on the home network
 - [ ] Commit a `config.example.js` to git, with no secrets
 
-### 39. Smart mirror: set up the web data
+### 53. Smart mirror: set up the web data
 
 Labels: `phase-2`, `software`, `smart-home`, `waiting-on-hardware`
 
@@ -462,7 +612,7 @@ Labels: `phase-2`, `software`, `smart-home`, `waiting-on-hardware`
 - [ ] A few news feeds
 - [ ] Store the link and keys in the password manager, never in git
 
-### 40. Smart mirror: kiosk browser, screen schedule and tests
+### 54. Smart mirror: kiosk browser, screen schedule and tests
 
 Labels: `phase-2`, `software`, `smart-home`, `waiting-on-hardware`
 
@@ -472,7 +622,7 @@ Labels: `phase-2`, `software`, `smart-home`, `waiting-on-hardware`
 - [ ] Test the internet-down case
 - [ ] Mount and tidy the cables
 
-### 41. Remote access with Tailscale (optional)
+### 55. Remote access with Tailscale (optional)
 
 Labels: `phase-2`, `security`, `decision`
 
@@ -482,3 +632,200 @@ Only after the system has run at home for a few weeks. See the remote access sec
 - [ ] Create a Tailscale account with two-factor
 - [ ] Keep every router port closed
 - [ ] Update the security notes and `docs/common/architecture.md` (D8)
+
+### 56. Extra services: Paperless-ngx document archive
+
+Labels: `phase-2`, `software`, `waiting-on-hardware`
+
+See `docs/phase_2/extra-services.md`, section 1.
+
+- [ ] Create the `paperless` container and the consume, media and export folders
+- [ ] Connect a scanner or a phone scanning app
+- [ ] Run a test scan
+- [ ] Add the exporter to the backups
+
+### 57. Extra services: energy monitoring
+
+Labels: `phase-2`, `hardware`, `smart-home`, `decision`, `moving`
+
+See `docs/phase_2/extra-services.md`, section 2. After the move.
+
+- [ ] Look at the new panel and choose a monitor (Shelly EM has a local integration, check Emporia's local or cloud behavior)
+- [ ] Hire an electrician. Do not do panel work yourself
+- [ ] Add it to Home Assistant's energy dashboard
+
+### 58. Extra services: home safety alerts
+
+Labels: `phase-2`, `smart-home`, `waiting-on-hardware`
+
+See `docs/phase_2/extra-services.md`, section 3.
+
+- [ ] Freeze alerts for the basement and garage
+- [ ] Door-open and garage-open alerts
+- [ ] Decide whether to add reporting alarms (never replace certified alarms)
+
+### 59. Extra services: local HTTPS names with a reverse proxy
+
+Labels: `phase-2`, `software`, `decision`, `waiting-on-hardware`
+
+See `docs/phase_2/extra-services.md`, section 4. Late, after the basics are stable.
+
+- [ ] Decide whether to buy a domain (a small yearly cost)
+- [ ] Set up the `proxy` container and DNS-based certificates
+- [ ] Move services behind it one at a time
+
+### 60. Extra services: audiobooks, ebooks and podcasts
+
+Labels: `phase-2`, `media`, `waiting-on-hardware`
+
+See `docs/phase_2/extra-services.md`, section 5.
+
+- [ ] Create the `audiobookshelf` container, and Kavita or Calibre-Web if wanted
+- [ ] Add DRM-free files and test on the phone
+- [ ] Add the folders to the backups
+
+### 61. Extra services: household apps (recipes, shopping list, inventory)
+
+Labels: `phase-2`, `software`, `waiting-on-hardware`
+
+See `docs/phase_2/extra-services.md`, section 6.
+
+- [ ] Create the `mealie` and `homebox` containers
+- [ ] Enter the inventory room by room, with serial numbers and receipts
+- [ ] Add them to the backups
+
+### 62. Extra services: household wiki
+
+Labels: `phase-2`, `software`, `docs`, `waiting-on-hardware`
+
+See `docs/phase_2/extra-services.md`, section 7.
+
+- [ ] Create the `wiki` container
+- [ ] Move the household guide in and add emergency steps
+- [ ] Decide the master copy of the guide
+
+### 63. Extra services: private calendar and contacts
+
+Labels: `phase-2`, `software`, `decision`, `waiting-on-hardware`
+
+See `docs/phase_2/extra-services.md`, section 8. Works best after remote access.
+
+- [ ] Add Tailscale first, if you want away-from-home sync
+- [ ] Create the `radicale` container and a sync app on each phone
+- [ ] Import the data, and keep Google as a backup until it is proven
+
+### 64. Network performance: tune placement, backhaul, cabling and channels
+
+Labels: `phase-2`, `network`
+
+See `docs/phase_2/network-performance.md`.
+
+- [ ] Fix the worst bottleneck from the baseline first
+- [ ] Try router or node positions, and wired backhaul for extra nodes
+- [ ] Replace any cable that links at 100 Mbps
+- [ ] Set 2.4 GHz Wi-Fi to 20 MHz if the app allows
+
+### 65. Network performance: iperf3 and optional Speedtest Tracker
+
+Labels: `phase-2`, `network`, `software`, `waiting-on-hardware`
+
+See `docs/phase_2/network-performance.md`.
+
+- [ ] Create the `iperf3` container
+- [ ] Optionally add a Speedtest Tracker to log internet tests
+- [ ] Re-test every quarter and after any change
+
+## Phase 3: seasonal and fun automation
+
+### 66. Tree: check the tree's lights and controller
+
+Labels: `phase-3`, `smart-home`, `decision`
+
+See `docs/phase_3/christmas-tree.md`.
+
+- [ ] Add up the watts on the light strings or the tree's label
+- [ ] Check whether a pre-lit tree's controller comes back on by itself when power returns
+- [ ] Check that the cords and plugs are in good condition and indoor rated
+
+### 67. Tree: choose smart plug, WLED or ready-made smart lights
+
+Labels: `phase-3`, `smart-home`, `decision`
+
+Options in `docs/phase_3/christmas-tree.md`.
+
+- [ ] A: smart plug (recommended start)
+- [ ] B: WLED lights (colors, effects, more work)
+- [ ] C: ready-made smart lights (check Home Assistant support and any cloud dependency)
+
+### 68. Tree: buy or reuse a smart plug
+
+Labels: `phase-3`, `hardware`, `smart-home`
+
+- [ ] Decide whether to reuse the Shelly Wave Plug US or buy another Z-Wave or Zigbee plug
+- [ ] Prefer a plug with power metering
+- [ ] Check the plug rating against the tree's total watts
+
+### 69. Tree: set up the on-at-dusk and off-at-bedtime automations
+
+Labels: `phase-3`, `smart-home`, `waiting-on-hardware`
+
+After phase 1 works.
+
+- [ ] Pair the plug and name it with the naming scheme
+- [ ] Add the two automations (examples in `docs/phase_3/christmas-tree.md`)
+- [ ] Add a dashboard card
+- [ ] Test the off-time automation
+
+### 70. Tree: basic outlet timer for this season (optional)
+
+Labels: `phase-3`, `hardware`
+
+This season, before the server exists.
+
+- [ ] Buy a basic outlet timer
+- [ ] Set dusk and bedtime times
+- [ ] Keep watering a real tree daily
+
+### 71. Exterior lights: list the strings, watts and zones
+
+Labels: `phase-3`, `smart-home`
+
+See `docs/phase_3/exterior-lights.md`.
+
+- [ ] List each string and its watts
+- [ ] Group them into zones (porch, roofline, trees, walkway)
+- [ ] Check the total watts per zone
+
+### 72. Exterior lights: check the outlets and the winter low
+
+Labels: `phase-3`, `hardware`, `moving`
+
+Do this after the move.
+
+- [ ] Outlets are GFCI protected and have in-use covers
+- [ ] Check what else shares each outlet's circuit
+- [ ] Compare the winter low temperature with each plug's rated range (the Zooz outdoor plugs list 32 to 104 degrees F)
+
+### 73. Exterior lights: choose the plug type
+
+Labels: `phase-3`, `hardware`, `decision`, `moving`
+
+Options in `docs/phase_3/exterior-lights.md`.
+
+- [ ] A: outdoor Z-Wave plug (local, 32 degrees F minimum for the Zooz plugs)
+- [ ] B: outdoor Wi-Fi plug with a wide range, such as the Leviton Matter plug (-20 degrees F)
+- [ ] C: Lutron Caseta outdoor plug with its bridge
+- [ ] D: in-wall switch controlling an exterior outlet (electrician)
+- [ ] E: protected plug in a garage feeding an outdoor cord
+- [ ] Do not use the Wave Plug US outdoors
+
+### 74. Exterior lights: pair the plugs and add the holiday mode automations
+
+Labels: `phase-3`, `smart-home`, `waiting-on-hardware`
+
+After phase 1 works.
+
+- [ ] Pair and name the plugs
+- [ ] Create a holiday mode helper
+- [ ] Add on-at-dusk and off-at-night automations (examples in `docs/phase_3/exterior-lights.md`)
+- [ ] Test the power-outage behavior and the off-time automation

@@ -23,6 +23,8 @@ Phase 2 starts only after the phase 1 checks pass. Phase 3 builds on a working p
 | `common/household-guide.md` | A plain-language guide for the rest of the household |
 | `common/github-issues.md` | Labels and issues, by phase |
 | `common/moving-plan.md` | What to do now and later, around the move |
+| `common/ideas.md` | Ten more ideas each for phase 1 and phase 2, waiting for your decision |
+| `common/sensor-plan.md` | How many sensors and plugs per room, with a worksheet |
 
 ## phase_1
 
@@ -32,6 +34,7 @@ Phase 2 starts only after the phase 1 checks pass. Phase 3 builds on a working p
 | `phase_1/server-day-checklist.md` | Step-by-step checklist for the core server |
 | `phase_1/marketplace-shopping.md` | What to buy used, what to check, how to set alerts |
 | `phase_1/home-assistant-study-guide.md` | Concepts, examples and a quiz |
+| `phase_1/operations.md` | Monitoring, alerts, hardening, backups, config export, file share, start page |
 
 ## phase_2
 
@@ -43,6 +46,8 @@ Phase 2 starts only after the phase 1 checks pass. Phase 3 builds on a working p
 | `phase_2/smart-mirror.md` | Smart mirror design, parts, build and failure modes |
 | `phase_2/smart-mirror-shopping-list.md` | Everything to buy for the mirror |
 | `phase_2/water-sensors.md` | Govee water leak sensors: routes, rules, checklist |
+| `phase_2/extra-services.md` | Paperless, energy, safety alerts, HTTPS, books, household apps, wiki, calendar |
+| `phase_2/network-performance.md` | Speed baseline, tuning, Zigbee and Wi-Fi channels |
 
 ## phase_3
 

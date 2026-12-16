@@ -28,6 +28,7 @@ These depend on the address, the wall or the network:
 - Where the server sits, and the UPS placement.
 - Marketplace alerts, because listings are local. Set them after the move, around the new location.
 - Pairing and placing the sensors. The Zigbee and Z-Wave layout depends on the floor plan.
+- Wi-Fi tuning, the network baseline test and the sensor counts per room. They depend on the new floor plan and the new router.
 - The Govee water sensors and their gateway. They need the new Wi-Fi, and the placement depends on where the water heater, washer and sinks are.
 
 ## Buying before or after the move
@@ -64,6 +65,8 @@ These depend on the address, the wall or the network:
 - [ ] Update the reserved addresses in the router to match the new subnet
 - [ ] Update the Pi-hole address in the router's DNS setting
 - [ ] Check Home Assistant, then re-place the sensors and check each one reports
+- [ ] Fill in `docs/common/sensor-plan.md` from the new floor plan
+- [ ] Run the network baseline test (`docs/phase_2/network-performance.md`)
 - [ ] Run the power, DNS and backup drills from `docs/common/architecture.md`
 
 ## Region check

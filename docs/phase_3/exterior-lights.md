@@ -4,6 +4,21 @@ Last updated: 2026-12-10
 
 **Phase 3.** Strings of outdoor lights switched by Home Assistant, alongside the tree (`docs/phase_3/christmas-tree.md`). You own no hardware for it yet, and you are moving, so the realistic target is next season. Plug prices come from retailer listings in December 2026 and vary by store.
 
+## Current setup
+
+- One set of roofline lights, with the strings joined in series (end to end), on a single plug that is **not** smart.
+- The number of strings, their watts and the maximum number the maker allows to be joined are not known yet.
+- Other zones (porch, trees, walkway) are undecided.
+
+**Starting point:** one single-outlet outdoor smart plug for the roofline. Leave room to add zones later (a double plug, or more plugs). A plug-in smart plug moves with you when you move, unlike an in-wall switch.
+
+Read the label on the strings before buying anything:
+
+- [ ] Watts per string, and the total for the whole joined run
+- [ ] The maximum number of strings the maker allows to be joined end to end
+- [ ] Whether the plug sits on a GFCI outlet and under an in-use cover
+- [ ] What else shares that outlet's circuit
+
 ## What it would look like
 
 - One or more outdoor zones (for example the porch, the roofline and a tree or shrubs), each on its own plug or outlet.
@@ -44,7 +59,7 @@ Notes from the Home Assistant community: Zooz outdoor Z-Wave plugs are a common 
 | Zone | Outlet or plug | Watts | Notes |
 |---|---|---|---|
 | Front porch | | | |
-| Roofline | | | |
+| Roofline | Existing plug (not smart), strings in series | To check on the labels | Joined run, check the maker's limit |
 | Trees and shrubs | | | |
 | Walkway | | | |
 

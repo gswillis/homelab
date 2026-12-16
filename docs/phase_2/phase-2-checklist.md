@@ -48,6 +48,31 @@ Only after the core system runs. See `docs/phase_2/smart-mirror.md`.
 - [ ] Set up the Pi kiosk browser pointed at the page, and the nightly screen schedule
 - [ ] Test the server-off and internet-down cases
 
+## Extra services
+
+See `docs/phase_2/extra-services.md`. One at a time, and check Proxmox's memory after each.
+
+- [ ] Paperless-ngx document archive
+- [ ] Energy monitoring (an electrician installs the panel monitor)
+- [ ] Home safety alerts (freeze, open doors, reporting alarms)
+- [ ] Local HTTPS names with a reverse proxy
+- [ ] Audiobooks, ebooks and podcasts
+- [ ] Household apps (recipes, shopping list, inventory)
+- [ ] Household wiki
+- [ ] Private calendar and contacts (after remote access)
+
+## Network performance
+
+See `docs/phase_2/network-performance.md`.
+
+- [ ] Tune placement, backhaul, cabling and channels after the baseline
+- [ ] Set up the `iperf3` container, and optionally Speedtest Tracker
+- [ ] Re-test every quarter and after any change
+
+## Sensors
+
+- [ ] Fill in the per-room worksheet in `docs/common/sensor-plan.md`, then buy and place the sensors
+
 ## Remote access (optional)
 
 Only after the system has run at home for a few weeks. The preference is Tailscale. Follow Tailscale's current documentation for the exact steps.

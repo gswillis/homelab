@@ -1,16 +1,17 @@
 # Architecture
 
-Last updated: 2026-12-09 (docs split into phases; smart mirror, Govee water sensors and the move added)
+Last updated: 2026-12-11 (operations, extra services, sensor plan and network performance added)
 
 This is the design reference to check before spending any money. Each decision is recorded with the choice, the reasons, the cost if it turns out wrong, and what would change it. Update it whenever a decision changes.
 
 ## Phases
 
-- **Phase 1: basic server functionality.** Network, the mini PC, Proxmox, Pi-hole, Home Assistant, Immich, Forgejo, backups and power. Checklist: `docs/phase_1/server-day-checklist.md`.
-- **Phase 2: adding functionality.** Jellyfin, the offline library, displays, the smart mirror, Govee water sensors, remote access and spare gear. Checklist: `docs/phase_2/phase-2-checklist.md`.
-- **Common:** decisions and notes that apply to both.
+- **Phase 1: basic server functionality.** Network, the mini PC, Proxmox, Pi-hole, Home Assistant, Immich, Forgejo, backups and power, plus operations and monitoring (`docs/phase_1/operations.md`). Checklist: `docs/phase_1/server-day-checklist.md`.
+- **Phase 2: adding functionality.** Jellyfin, the offline library, displays, the smart mirror, Govee water sensors, remote access, spare gear, extra services (`docs/phase_2/extra-services.md`) and network performance (`docs/phase_2/network-performance.md`). Checklist: `docs/phase_2/phase-2-checklist.md`.
+- **Phase 3: seasonal and fun automation.** Automating a dumb Christmas tree. See `docs/phase_3/christmas-tree.md`.
+- **Common:** decisions and notes that apply to every phase.
 
-Each decision below has a **Phase** line. Phase 2 starts only after the phase 1 checks pass.
+Each decision below has a **Phase** line. Phase 2 starts only after the phase 1 checks pass, and phase 3 builds on a working phase 1.
 
 ## Goals and constraints
 
@@ -161,7 +162,7 @@ Status values: Decided, Open.
 ### D2. Hardware class
 
 - **Phase:** Phase 1
-- **Choice (Option A):** a ready-made mini PC (or small prebuilt) with 16 to 32 GB RAM, Ethernet, at least 4 USB ports, and either two M.2 slots or one M.2 slot plus a 2.5" SATA bay, so the system and the data can sit on separate SSDs. Pick a CPU **without an "F" suffix** if it is a desktop-class Intel chip, so it has integrated graphics for free Jellyfin hardware transcoding.
+- **Choice (Option A):** a ready-made mini PC (or small prebuilt) with 16 to 32 GB RAM, Ethernet, at least 4 USB ports, and either two M.2 slots or one M.2 slot plus a 2.5" SATA bay, so the system and the data can sit on separate SSDs. Pick a CPU **without an "F" suffix** if it is a desktop-class Intel chip, so it has integrated graphics for free Jellyfin hardware transcoding. With the added services, 32 GB of RAM is safer than 16 GB, so prefer a model that allows upgrading.
 - **Choice (Option B):** a used tiny or micro PC is enough, because the photo drive lives in the NAS.
 - **Why:** a ready-made mini PC is compact, quiet and needs no building. SSDs replace the 3.5" drive, so a drive bay is not required.
 - **Cost if wrong:** high. The case, bays and RAM ceiling are fixed.
@@ -348,6 +349,143 @@ Status values: Decided, Open.
 - **Cost if wrong:** low to medium. Sensors are cheap, but a missed leak is not.
 - **Status:** Open. Identify the models and choose the route.
 
+### D20. Christmas tree and exterior lights automation
+
+- **Phase:** Phase 3
+- **Choice:** switch the tree's existing lights with a smart plug controlled by Home Assistant. Start with a Z-Wave or Zigbee plug, possibly the Wave Plug US you already own. WLED lights or ready-made smart lights are later options.
+- **Why:** it keeps the tree dumb, uses the stick and Home Assistant you already plan to have, and stays local.
+- **Checks first:** total watts against the plug rating, and whether a pre-lit tree's controller restarts by itself when power returns.
+- **Safety:** schedule an off-time, keep the plug visible, and do not rely on a schedule for a real tree's watering.
+- **Exterior lights:** strings of outdoor lights need outdoor-rated plugs (IP65 or better), GFCI outlets, a check of the plug's rated temperature range against winter lows, and a load check. Plug options and the cold-rating catch are in `docs/phase_3/exterior-lights.md`. Choose the hardware after the move. Your indoor Wave Plug US must not be used outdoors.
+- **Details:** see `docs/phase_3/christmas-tree.md` and `docs/phase_3/exterior-lights.md`.
+- **Cost if wrong:** low. It is a plug and two automations.
+- **Status:** Decided to do it, later. A basic outlet timer covers this season.
+
+### D21. Alerts and monitoring
+
+- **Phase:** Phase 1
+- **Choice:** Uptime Kuma (container `uptimekuma`) checks the services and the internet. Alerts go through more than one path (the Home Assistant app, email, and optionally a self-hosted ntfy container). SMART, temperature and UPS events are routed to the same paths.
+- **Why:** the server is a single point of failure, and a failing drive or backup should not be a surprise.
+- **Limit:** monitoring on the server cannot report that the server itself is off. Phone push notifications are not fully local.
+- **Details:** `docs/phase_1/operations.md` (sections 1, 2 and 4).
+- **Status:** Decided 2026-12-11. Alert paths are open.
+
+### D22. Hardening baseline
+
+- **Phase:** Phase 1
+- **Choice:** two-factor on the Proxmox web page, SSH keys with password login off, a non-root admin user, the Proxmox firewall, and automatic security updates for the guests.
+- **Why:** no outside access covers the internet. This covers a bad device or someone on your Wi-Fi.
+- **Details:** `docs/phase_1/operations.md` (section 3).
+- **Status:** Decided 2026-12-11.
+
+### D23. Backup operations and config export
+
+- **Phase:** Phase 1
+- **Choice:** scheduled backups with retention, verification, failure alerts, a quarterly restore test and a printed recovery kit. A nightly export of non-secret configs into the repo.
+- **Risk:** secrets leaking into git, so export only what is safe and review the diff.
+- **Details:** `docs/phase_1/operations.md` (sections 5 and 6).
+- **Status:** Decided 2026-12-11.
+
+### D24. File share and PC backup
+
+- **Phase:** Phase 1
+- **Choice:** a Samba container (`fileshare`) for a network folder, plus automatic backup of the Windows PC. It is also the scanner target for the document archive.
+- **Details:** `docs/phase_1/operations.md` (section 7).
+- **Status:** Decided 2026-12-11.
+
+### D25. Local names and a household start page
+
+- **Phase:** Phase 1
+- **Choice:** Pi-hole local DNS names under `home.arpa`, and a start page (`homepage`) with links to every service.
+- **Details:** `docs/phase_1/operations.md` (section 8).
+- **Status:** Decided 2026-12-11.
+
+### D26. Home Assistant basics pack
+
+- **Phase:** Phase 1
+- **Choice:** phone presence, low-battery alerts, an energy dashboard from the Wave Plug's metering, and two scenes. Pick the Zigbee channel (15, 20 or 25) before pairing, because changing it later means re-pairing.
+- **Details:** `docs/phase_1/operations.md` (section 9) and `docs/phase_2/network-performance.md`.
+- **Status:** Decided 2026-12-11.
+
+### D27. Immich family setup
+
+- **Phase:** Phase 1
+- **Choice:** an account per person, sharing, Wi-Fi-only uploads, and a deletion rule agreed first.
+- **Details:** `docs/phase_1/operations.md` (section 10).
+- **Status:** Decided 2026-12-11.
+
+### D28. Document archive (Paperless-ngx)
+
+- **Phase:** Phase 2
+- **Choice:** Paperless-ngx in a container (`paperless`), fed from a scanner or a phone scanning app, with its own exporter included in the backups.
+- **Note:** treat the documents like photos for backups.
+- **Details:** `docs/phase_2/extra-services.md` (section 1).
+- **Status:** Decided 2026-12-11.
+
+### D29. Energy monitoring
+
+- **Phase:** Phase 2
+- **Choice:** a clamp-on panel monitor feeding Home Assistant's energy dashboard, possibly including the EV charging circuit. Installed by an electrician after the move.
+- **Note:** sources disagree on whether some monitors are local or cloud, so check before buying.
+- **Details:** `docs/phase_2/extra-services.md` (section 2).
+- **Status:** Decided 2026-12-11. Hardware is open.
+
+### D30. Home safety alerts
+
+- **Phase:** Phase 2
+- **Choice:** freeze, open-door and reporting-alarm alerts in Home Assistant. Home Assistant only listens, and certified standalone alarms stay.
+- **Details:** `docs/phase_2/extra-services.md` (section 3).
+- **Status:** Decided 2026-12-11.
+
+### D31. Local HTTPS names
+
+- **Phase:** Phase 2
+- **Choice:** a reverse proxy (`proxy`) with DNS-based certificates and a domain you own, so each service has an `https://` address at home, with no ports opened.
+- **Details:** `docs/phase_2/extra-services.md` (section 4).
+- **Status:** Decided 2026-12-11. Do it late, after the basics are stable.
+
+### D32. Reading and listening library
+
+- **Phase:** Phase 2
+- **Choice:** Audiobookshelf (`audiobookshelf`) for audiobooks and podcasts, and Kavita or Calibre-Web for ebooks, for DRM-free files only.
+- **Details:** `docs/phase_2/extra-services.md` (section 5).
+- **Status:** Decided 2026-12-11.
+
+### D33. Household apps and wiki
+
+- **Phase:** Phase 2
+- **Choice:** Mealie (`mealie`), Homebox (`homebox`) and a household wiki such as BookStack (`wiki`). Pick one master copy of the household guide.
+- **Details:** `docs/phase_2/extra-services.md` (sections 6 and 7).
+- **Status:** Decided 2026-12-11.
+
+### D34. Private calendar and contacts
+
+- **Phase:** Phase 2
+- **Choice:** a small server such as Radicale (`radicale`). Away-from-home sync needs remote access, so it works best after Tailscale.
+- **Details:** `docs/phase_2/extra-services.md` (section 8).
+- **Status:** Decided 2026-12-11. Do it after remote access.
+
+### D35. Network and Wi-Fi performance
+
+- **Phase:** Phase 2, with the baseline in Phase 1
+- **Choice:** measure a wired and Wi-Fi baseline, find the bottleneck, tune placement, backhaul, cabling and channels, pick the Zigbee channel before pairing, and re-test every quarter. An optional `iperf3` and Speedtest Tracker container logs results.
+- **Note:** the eero chooses Wi-Fi channels automatically, so you may not be able to set them.
+- **Details:** `docs/phase_2/network-performance.md`.
+- **Status:** Decided 2026-12-11. Redo after the move.
+
+### D36. Sensor plan
+
+- **Phase:** Common
+- **Choice:** a per-room template of sensor and plug counts, filled in from the new floor plan after the move. A typical three-bedroom, two-bath home with a basement and garage works out to about 9 temperature sensors, 8 door contacts, 5 motion sensors, 9 leak sensors and 10 plugs, before subtracting what you own.
+- **Details:** `docs/common/sensor-plan.md`.
+- **Status:** Open. Waiting on the floor plan.
+
+### D37. Parked ideas
+
+- **Phase:** Not in the plan
+- **Choice:** local camera recording (Frigate) and a local voice assistant were considered and left out for now. They stay in `docs/common/ideas.md`.
+- **Status:** Parked 2026-12-11.
+
 ## Failure walkthrough
 
 For each scenario: the planned answer, what you need to build so the answer is true, and a box to tick once you have proved it. You do not have these answers yet. This table is how you get them.
@@ -373,7 +511,14 @@ For each scenario: the planned answer, what you need to build so the answer is t
 | Server off while the mirror is on | The mirror goes blank or shows an error | Wait for the server. The mirror recovers when it returns | [ ] |
 | Internet down | Mirror calendar, weather and news stop updating and the clock keeps running | Wait for the internet | [ ] |
 | Govee gateway offline | Leak alerts to the app stop, and Home Assistant may stop seeing wet or dry changes (depends on the route) | Keep sensors on a gateway with its own alerts, test monthly, add a local audible alarm | [ ] |
+| Outdoor plug fails in the cold or a GFCI trips | The exterior lights go out or stay on | Choose a plug rated for your winter lows, keep covers on, and know where the GFCI reset is | [ ] |
+| Tree plug or Home Assistant fails | The tree stays on or off at the wrong time | Know where the plug is, and keep the off-time automation. A real tree still needs daily watering | [ ] |
 | Leak sensor battery dies | The sensor stops reporting. A leak may go unnoticed | Record the battery type and date, check every few months, test with a wet finger | [ ] |
+| Alert path fails | An alert never reaches you | Use two paths for important alerts, and send a test down every path | [ ] |
+| A backup fails silently | You find out when you need it | Verification and a failure alert, plus a quarterly restore test | [ ] |
+| A config export leaks a secret | A password or key reaches git | Review the diff, keep `secrets.yaml` ignored, and rotate anything that leaked | [ ] |
+| Wi-Fi or internet slower than the plan | Streams buffer and pages crawl | Baseline test, find the bottleneck, fix placement, backhaul or cabling | [ ] |
+| A new service uses too much memory | Other containers slow or stop | Check memory after each service, and plan 32 GB of RAM | [ ] |
 | A streaming app breaks after the Pi-hole switch | Netflix, Hulu or another app stops loading | Allowlist the blocked domain in Pi-hole, or turn Custom DNS off in the eero app to go back | [ ] |
 
 ### What changes with a NAS (Option B)
@@ -448,6 +593,8 @@ Do these before trusting the system with the only copy of anything.
 | Streaming apps | After switching DNS, open each streaming app on the TV | Each one loads and plays | After Pi-hole is set up |
 | Offline library check | Plug in the cold drive and compare checksums with the manifest | Every file matches | Every 6 to 12 months |
 | Leak sensor test | Touch the sensor contacts with a wet finger | The alert reaches you, with the server off too | Monthly, after setup |
+| Alert test | Send a test alert down every path | Each one arrives | After setup, and every quarter |
+| Network baseline | Run wired, Wi-Fi and iperf3 tests | Wired is near the plan speed, and Wi-Fi meets your targets | After the move, and every quarter |
 
 Repeat the restore drills about every three months.
 
@@ -465,10 +612,17 @@ Repeat the restore drills about every three months.
 - [x] Media server: Jellyfin, chosen 2026-11-25. Plex is out of the plan.
 - [x] Remote access: none for now. If added later, Tailscale (your preference, noted 2026-12-04).
 - [x] SSD plan: one 4 TB SSD plus a hard drive, decided 2026-12-06. Pick SATA or NVMe by the mini PC's slots and live prices.
+- [ ] Christmas tree (phase 3): check the tree's lights and controller, then choose a plug or WLED.
+- [ ] Exterior lights (phase 3): list the strings, check outlets and the winter low against each plug's rated range, then choose the plug type after the move.
 - [ ] Spare Ubiquiti gear: identify the access point model and the injector voltage, then decide whether to use it in phase two.
 - [ ] Moving soon, location unknown: hold location-dependent decisions (see `docs/common/moving-plan.md`).
 - [ ] Smart mirror: wall spot, size, orientation, display (reuse or buy) and mirror material (see `docs/phase_2/smart-mirror.md`).
 - [ ] Govee water sensors: identify the models and choose the Home Assistant route (see `docs/phase_2/water-sensors.md`).
+- [ ] Sensor plan: fill in the per-room worksheet from the floor plan (see `docs/common/sensor-plan.md`).
+- [ ] RAM: confirm 32 GB or an upgradable mini PC for the added services.
+- [ ] Alert paths: decide the routes for each alert type (see `docs/phase_1/operations.md`).
+- [ ] Energy monitor model and electrician, after the move.
+- [ ] Domain name for local HTTPS, if you go ahead.
 - [ ] Confirm the mini PC's slots (2.5" SATA bay or a second M.2) and whether it includes a system SSD.
 - [ ] Map sizes for the United States, Canada and the world, once downloaded.
 - [ ] Samsung TV model year, and whether the Jellyfin app is available for it (sideload or a streaming device if not).

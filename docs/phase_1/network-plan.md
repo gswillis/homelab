@@ -107,6 +107,15 @@ Reserve a block outside the router's automatic range for infrastructure. Write t
 | MagicMirror (`magicmirror`) | | Fixed. Phase 2. Web page, default port 8080, home network only |
 | Mirror Raspberry Pi | | Reserved. Phase 2. Wired if possible |
 | Govee Wi-Fi gateway | | Reserved. Phase 2. Needs Wi-Fi and talks to Govee's cloud |
+| Uptime Kuma (`uptimekuma`) | | Fixed. Phase 1 |
+| ntfy (`ntfy`) | | Fixed. Phase 1, optional |
+| Start page (`homepage`) | | Fixed. Phase 1 |
+| File share (`fileshare`) | | Fixed. Phase 1 |
+| Paperless-ngx (`paperless`) | | Fixed. Phase 2 |
+| Reverse proxy (`proxy`) | | Fixed. Phase 2 |
+| Audiobookshelf (`audiobookshelf`) | | Fixed. Phase 2 |
+| Mealie (`mealie`), Homebox (`homebox`), wiki (`wiki`), Radicale (`radicale`) | | Fixed. Phase 2 |
+| iperf3 (`iperf3`) | | Fixed. Phase 2 |
 
 ## DNS design
 

@@ -41,12 +41,14 @@ Work top to bottom. Change one thing at a time and test after each step. Take a 
 - [ ] Plug the Zigbee and Z-Wave sticks into USB 2.0 ports or extension cables
 - [ ] Pass each stick through to the VM
 - [ ] Set up the ZHA (Zigbee) and Z-Wave integrations
+- [ ] Choose the Zigbee channel (15, 20 or 25) before pairing anything, because changing it later means re-pairing
 - [ ] Pair the Shelly BLU H&T ZB sensor over Zigbee (check Shelly's manual for the button sequence)
 - [ ] Pair the Shelly Wave Plug US over Z-Wave, using SmartStart or the 5-digit PIN from its DSK label (photo in the password manager)
 - [ ] Place the plug in a central spot, because it repeats the Z-Wave signal
 - [ ] Check that the plug reports power (W) and energy (kWh)
 - [ ] Name the devices and areas using `docs/common/naming-scheme.md`
 - [ ] Commit the configuration to git (not `secrets.yaml`)
+- [ ] Add the Home Assistant basics pack (`docs/phase_1/operations.md`, section 9)
 
 ## 5. Immich
 
@@ -55,6 +57,7 @@ Work top to bottom. Change one thing at a time and test after each step. Take a 
 - [ ] Import a small batch of test photos first
 - [ ] Install the phone app and test auto-upload on home Wi-Fi
 - [ ] Do the Google Takeout import only after the backup drive exists
+- [ ] Set up the family accounts and sharing rules (`docs/phase_1/operations.md`, section 10)
 
 ## 6. Forgejo
 
@@ -71,7 +74,29 @@ Work top to bottom. Change one thing at a time and test after each step. Take a 
 - [ ] Connect the UPS by USB and set up NUT for automatic shutdown
 - [ ] Plug the router and modem into the UPS
 
-## 8. Final checks
+## 8. Operations and monitoring
+
+See `docs/phase_1/operations.md` for the details of each.
+
+- [ ] Uptime monitoring (`uptimekuma`)
+- [ ] Alert routing, with a test down every path
+- [ ] Hardening baseline (Proxmox two-factor, SSH keys, firewall, automatic updates)
+- [ ] Drive, temperature and UPS health alerts
+- [ ] Backup retention, verification, a restore test and the recovery kit
+- [ ] Config export to git
+- [ ] File share and PC backup
+- [ ] Local DNS names and the household start page
+
+## 9. Baseline network test
+
+See `docs/phase_2/network-performance.md`.
+
+- [ ] Wired speed test from the PC at the router
+- [ ] `iperf3` between the PC and the server
+- [ ] Wi-Fi speed tests in several rooms
+- [ ] Record the results in the table
+
+## 10. Final checks
 
 - [ ] No port forwarding, and UPnP is off on the router
 - [ ] Every service has a unique password in the password manager

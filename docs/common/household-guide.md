@@ -15,7 +15,7 @@ Everything stays inside our home. Nothing here can be reached from outside, so s
 - **Phase 1 is the basics:** ad blocking, photo storage and smart sensors. This comes first.
 - **Phase 2 adds more:** our music, an offline copy of Wikipedia and maps, a smart mirror, and water leak sensors.
 
-Anything marked "later" in this guide is phase 2.
+Anything marked "later" in this guide is phase 2. Phase 3 is seasonal fun, like making the Christmas tree lights switch on and off by themselves.
 
 ## What the box does
 
@@ -26,6 +26,7 @@ Anything marked "later" in this guide is phase 2.
 | Smart sensors | Lets our door, window and motion sensors talk to one place | Sensors work together, even if the internet is down |
 | Music (later) | Plays our own music files on the TV and phones | Our music at home, without a subscription |
 | Water leak sensors (later) | Warn us if water starts leaking | An alert on our phones |
+| Christmas tree and outdoor lights (later) | Switch the tree and outdoor lights on at dusk and off at night | The lights come on by themselves. You can still use the plugs manually |
 
 ## What is inside and around the box
 
@@ -56,6 +57,10 @@ Programs are the jobs the box does. Each job has a name. You might hear these na
 | Jellyfin (later) | Our own streaming service for our music, and movies and shows if we get any |
 | Kiwix (later) | Our own offline copy of Wikipedia and maps, which we can read at home without the internet |
 | MagicMirror (later) | Builds the page for our smart mirror, which will show the time, calendar, weather and news |
+| Start page | One page with links to everything on the box |
+| Monitoring | Watches the box and tells the person in charge if something stops |
+| Paperless (later) | Keeps our scanned papers so we can search them |
+| Household wiki (later) | One place for manuals, emergency steps and this guide |
 
 The system is kept up to date by the person in charge, about once a month. You do not need to do anything.
 

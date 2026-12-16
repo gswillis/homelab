@@ -24,6 +24,8 @@ Pick names once and keep them. Renaming entities later breaks dashboards and aut
 | Light | `light` | `living_room_light_01` |
 | Tablet or display | `tablet`, `display` | `kitchen_tablet_01` |
 | Water leak sensor | `leak` | `basement_leak_01` |
+| Seasonal lights (the tree plug) | `tree` | `living_room_tree_01` |
+| Exterior light zones | `lights` | `outside_lights_01` |
 | Smart mirror | `mirror` | `hallway_mirror_01` |
 
 ## Home Assistant
@@ -44,6 +46,18 @@ Pick names once and keep them. Renaming entities later breaks dashboards and aut
 | Jellyfin container or VM | `jellyfin` |
 | Kiwix container | `kiwix` |
 | MagicMirror container | `magicmirror` |
+| Uptime Kuma container | `uptimekuma` |
+| ntfy container | `ntfy` |
+| Start page container | `homepage` |
+| File share container | `fileshare` |
+| Paperless-ngx container | `paperless` |
+| Reverse proxy container | `proxy` |
+| Audiobookshelf container | `audiobookshelf` |
+| Mealie container | `mealie` |
+| Homebox container | `homebox` |
+| Household wiki container | `wiki` |
+| Radicale container | `radicale` |
+| iperf3 and speed test container | `iperf3` |
 | Test VM | `test-` plus a short label |
 
 Proxmox IDs: 100s for infrastructure, 200s for apps, 900s for tests.

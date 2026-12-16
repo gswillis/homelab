@@ -27,11 +27,14 @@ homelab/
       household-guide.md             plain-language guide for the household
       github-issues.md               labels and issues, by phase
       moving-plan.md                 what to do now and later, around the move
+      sensor-plan.md                 how many sensors and plugs per room
+      ideas.md                       ten more ideas each for phase 1 and phase 2, to decide
     phase_1/                         basic server functionality
       network-plan.md                router facts, eero notes, address plan, DNS
       server-day-checklist.md        step-by-step checklist for the core server
       marketplace-shopping.md        what to buy used, and how to set alerts
       home-assistant-study-guide.md  concepts, examples and a quiz
+      operations.md                  monitoring, alerts, hardening, backups, start page
     phase_2/                         adding functionality
       phase-2-checklist.md           checklist for everything in phase 2
       media-library.md               Jellyfin: music first, folders, backup tiers
@@ -39,6 +42,8 @@ homelab/
       smart-mirror.md                smart mirror design, parts, build
       smart-mirror-shopping-list.md  everything to buy for the mirror
       water-sensors.md               Govee water leak sensors
+      extra-services.md              Paperless, energy, safety alerts, HTTPS, books, apps, wiki, calendar
+      network-performance.md         speed baseline, tuning, Zigbee and Wi-Fi channels
     phase_3/                         seasonal and fun automation
       christmas-tree.md              automating a dumb Christmas tree
       exterior-lights.md             strings of exterior lights
@@ -75,6 +80,8 @@ Status key: `[x]` done, `[ ]` to do, `[-]` skipped on purpose.
 - [ ] Generate an SSH key and add it to GitHub (`docs/common/ssh-setup.md`)
 - [ ] Review the open decisions in `docs/common/architecture.md`
 - [ ] Moving soon, new place unknown: do the location-free tasks now and hold the rest (`docs/common/moving-plan.md`)
+- [ ] Sensor plan: fill in the per-room worksheet from the new floor plan (`docs/common/sensor-plan.md`)
+- [ ] Capacity: aim for 32 GB of RAM or an upgradable mini PC, for the added services
 
 ### Phase 1: basic server functionality
 
@@ -111,6 +118,18 @@ Build
 - [ ] Backups and restore drills
 - [ ] Move photos from Google Photos to Immich
 
+Operations and monitoring (`docs/phase_1/operations.md`)
+- [ ] Uptime monitoring and alert routing
+- [ ] Hardening baseline
+- [ ] Drive, temperature and UPS health alerts
+- [ ] Backup retention, verification, restore test and recovery kit
+- [ ] Config export to git
+- [ ] File share and PC backup
+- [ ] Local DNS names and the household start page
+- [ ] Home Assistant basics pack, with the Zigbee channel chosen before pairing
+- [ ] Immich family setup
+- [ ] Baseline network test (`docs/phase_2/network-performance.md`)
+
 ### Phase 2: adding functionality
 
 Start only after the phase 1 checks pass. See `docs/phase_2/phase-2-checklist.md`.
@@ -123,6 +142,9 @@ Start only after the phase 1 checks pass. See `docs/phase_2/phase-2-checklist.md
 - [ ] Smart mirror: wall spot, frame, display, Pi, mirror sheet, MagicMirror (`docs/phase_2/smart-mirror.md`)
 - [ ] Spare Ubiquiti gear: identify the access point and injector voltage, then decide
 - [ ] Remote access with Tailscale, optional
+- [ ] Extra services (`docs/phase_2/extra-services.md`): Paperless-ngx, energy monitoring, home safety alerts, local HTTPS, audiobooks and ebooks, household apps, household wiki, private calendar
+- [ ] Network performance: tune placement, backhaul, cabling and channels, then re-test every quarter (`docs/phase_2/network-performance.md`)
+- Parked, not in the plan: local cameras (Frigate) and a local voice assistant (`docs/common/ideas.md`)
 
 ### Phase 3: seasonal and fun automation
 
