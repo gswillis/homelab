@@ -8,7 +8,7 @@ This is the design reference to check before spending any money. Each decision i
 
 - **Phase 1: basic server functionality.** Network, the mini PC, Proxmox, Pi-hole, Home Assistant, Immich, Forgejo, backups and power, plus operations and monitoring (`docs/phase_1/operations.md`). Checklist: `docs/phase_1/server-day-checklist.md`.
 - **Phase 2: adding functionality.** Jellyfin, the offline library, displays, the smart mirror, Govee water sensors, remote access, spare gear, extra services (`docs/phase_2/extra-services.md`) and network performance (`docs/phase_2/network-performance.md`). Checklist: `docs/phase_2/phase-2-checklist.md`.
-- **Phase 3: seasonal and fun automation.** Automating a dumb Christmas tree. See `docs/phase_3/christmas-tree.md`.
+- **Phase 3: seasonal and fun automation.** The Christmas tree and exterior lights (`docs/phase_3/christmas-tree.md`), a live info dashboard (`docs/phase_3/info-dashboard.md`) and soil and garden sensors (`docs/phase_3/garden-sensors.md`).
 - **Common:** decisions and notes that apply to every phase.
 
 Each decision below has a **Phase** line. Phase 2 starts only after the phase 1 checks pass, and phase 3 builds on a working phase 1.
@@ -123,7 +123,7 @@ Rejected. USB drives can sleep or disconnect, and passing them to a VM adds frag
 | Upgrade path | Add a NAS later | Add a bigger NAS or more bays later |
 | Biggest risk | One box holds everything | Cost and complexity |
 
-Cost notes: Option A is the server ($250 to $400), a photo drive ($90 to $120), a backup drive ($90 to $110), a UPS ($70 to $120), radio sticks and cables ($80 to $135) and displays ($100 to $250). Option B swaps the server for a smaller one ($150 to $300) and adds a 2-bay NAS ($255 to $390 diskless), a second photo drive and a bigger UPS. Retail reviews in autumn 2026 put 2-bay NAS boxes in that range, with the UGREEN DXP2800 listing near $390 but often selling for less. Prices move, so confirm before buying.
+Cost notes: Option A is the server ($250 to $400), a 4 TB data SSD ($320 to $1,000, see D3), a backup drive ($80 to $110), a UPS ($70 to $120), radio sticks and cables ($80 to $135) and displays ($100 to $250). Option B swaps the server for a smaller one ($150 to $300) and adds a 2-bay NAS ($255 to $390 diskless), a second photo drive and a bigger UPS. Retail reviews in autumn 2026 put 2-bay NAS boxes in that range, with the UGREEN DXP2800 listing near $390 but often selling for less. Prices move, so confirm before buying.
 
 ### Recommendation
 
@@ -251,7 +251,7 @@ Status values: Decided, Open.
 ### D12. Photos software
 
 - **Phase:** Phase 1
-- **Choice:** Immich in Docker, with the library on the photo drive (inside the server in Option A, in the NAS in Option B).
+- **Choice:** Immich in Docker, with the library on the data SSD (inside the server in Option A, in the NAS in Option B).
 - **Why:** Immich has phone apps with auto-upload and search.
 - **Notes:** the first import is the heaviest load. Import a small batch first, and do the Google Takeout import only after backups exist. Keep Immich's database on fast local storage, and check its documentation for current backup guidance, since both the library and the database need backing up.
 - **Status:** Decided.
@@ -486,6 +486,24 @@ Status values: Decided, Open.
 - **Choice:** local camera recording (Frigate) and a local voice assistant were considered and left out for now. They stay in `docs/common/ideas.md`.
 - **Status:** Parked 2026-12-11.
 
+### D38. Live info dashboard
+
+- **Phase:** Phase 3
+- **Choice:** a parameters file in the repo lists teams, topics, feeds and keywords. Home Assistant (TeamTracker, a community integration using ESPN's unofficial scoreboard endpoints) and a feed reader container (`freshrss`) collect the data. The smart mirror, the information display or a tablet shows it.
+- **Risks:** unofficial endpoints can break, and too many feeds make an unreadable screen.
+- **Rules:** prefer RSS and official APIs, respect each source's terms and rate limits, and keep keys out of git.
+- **Details:** `docs/phase_3/info-dashboard.md`.
+- **Status:** Decided to do it, later. Interests and the display are open.
+
+### D39. Soil moisture and garden sensors
+
+- **Phase:** Phase 3
+- **Choice:** capacitive soil sensors for indoor and outdoor plants, reporting to Home Assistant. Options are Zigbee sensors, Ecowitt sensors with a gateway, Bluetooth Mi Flora sensors and ESPHome builds.
+- **Facts:** soil sensors are indicative, not precise, and readings vary widely between brands and soils, so calibrate. Few Zigbee sensors are rated for outdoors.
+- **Rules:** require a reading to stay low for a while before alerting, and add a failsafe to any automatic watering.
+- **Details:** `docs/phase_3/garden-sensors.md`.
+- **Status:** Decided to do it, later. Hold purchases until after the move.
+
 ## Failure walkthrough
 
 For each scenario: the planned answer, what you need to build so the answer is true, and a box to tick once you have proved it. You do not have these answers yet. This table is how you get them.
@@ -494,9 +512,9 @@ For each scenario: the planned answer, what you need to build so the answer is t
 |---|---|---|---|
 | Server off or rebooting | The internet keeps working through the public second DNS. Home Assistant, Immich and Forgejo are unavailable until it boots. Phone photo uploads wait | Set the second DNS server in the eero. Set the BIOS to power on after power loss | [ ] |
 | Power cut | The UPS holds the server, eero and modem, then NUT shuts the server down cleanly. The server powers back on when power returns | Buy a UPS with a USB data port. Set up NUT. Set the BIOS power setting | [ ] |
-| Photo drive fails | The live library is gone. Immich is empty until you restore | Keep the external backup drive current. Keep the cloud copy. Write the restore steps below | [ ] |
+| Data SSD fails | The live library is gone. Immich is empty until you restore | Keep the external backup drive current. Keep the cloud copy. Write the restore steps below | [ ] |
 | Boot SSD fails | Proxmox and all VMs are gone, but the photos are safe on the other drive | Schedule Proxmox VM backups to the external drive. Keep the install notes in git | [ ] |
-| Server dies completely | Everything stops. You rebuild on replacement hardware | Keep VM backups on the external drive, the repo on GitHub, and the radio sticks and photo drive safe | [ ] |
+| Server dies completely | Everything stops. You rebuild on replacement hardware | Keep VM backups on the external drive, the repo on GitHub, and the radio sticks and data SSD safe | [ ] |
 | eero reboots | A short outage, then it recovers on its own. Reserved addresses persist | Reserve addresses in the eero app and test one reboot | [ ] |
 | Internet is down | The home network and local services keep working. The GitHub mirror lags | Nothing to build | [ ] |
 | Zigbee or Z-Wave stick fails | Devices on that radio go offline until the stick is replaced and its data restored | Download a backup of each radio network after pairing, and store it with the other backups | [ ] |
@@ -512,6 +530,8 @@ For each scenario: the planned answer, what you need to build so the answer is t
 | Internet down | Mirror calendar, weather and news stop updating and the clock keeps running | Wait for the internet | [ ] |
 | Govee gateway offline | Leak alerts to the app stop, and Home Assistant may stop seeing wet or dry changes (depends on the route) | Keep sensors on a gateway with its own alerts, test monthly, add a local audible alarm | [ ] |
 | Outdoor plug fails in the cold or a GFCI trips | The exterior lights go out or stay on | Choose a plug rated for your winter lows, keep covers on, and know where the GFCI reset is | [ ] |
+| An info dashboard source breaks | A score or feed goes blank or stale | Check the source, keep a fallback feed, and expect unofficial endpoints to change | [ ] |
+| A soil sensor reads wrong or dies | A plant gets overwatered or dies | Calibrate, require a low reading to persist, set low-battery alerts, and protect outdoor sensors in winter | [ ] |
 | Tree plug or Home Assistant fails | The tree stays on or off at the wrong time | Know where the plug is, and keep the off-time automation. A real tree still needs daily watering | [ ] |
 | Leak sensor battery dies | The sensor stops reporting. A leak may go unnoticed | Record the battery type and date, check every few months, test with a wet finger | [ ] |
 | Alert path fails | An alert never reaches you | Use two paths for important alerts, and send a test down every path | [ ] |
@@ -541,7 +561,7 @@ Short procedures to write the real details into once the system exists. The aim 
 2. If the internet is still down, check the eero and the modem.
 3. If the server will not start, it is safe to turn off the eero's Custom DNS to return to the provider's DNS.
 
-### Photo drive fails
+### Data SSD fails
 
 1. Stop using Immich. Do not write anything new to a failing drive.
 2. Replace the drive.
@@ -552,13 +572,13 @@ Short procedures to write the real details into once the system exists. The aim 
 ### Boot SSD fails
 
 1. Replace the SSD and reinstall Proxmox using the notes in git.
-2. Reconnect the photo drive and the external backup drive.
+2. Reconnect the data SSD and the external backup drive.
 3. Restore each VM from its Proxmox backup, starting with Pi-hole and Home Assistant.
 4. Move the radio sticks back in and confirm the devices reconnect.
 
 ### Server dies completely
 
-1. Put the photo drive, external drive and radio sticks in a replacement machine.
+1. Put the data SSD, external drive and radio sticks in a replacement machine.
 2. Install Proxmox and restore the VMs from the external drive.
 3. Clone the repo from GitHub to get the configs and notes.
 4. Re-pair any devices that did not come back, using the radio backups first.
@@ -613,8 +633,10 @@ Repeat the restore drills about every three months.
 - [x] Remote access: none for now. If added later, Tailscale (your preference, noted 2026-12-04).
 - [x] SSD plan: one 4 TB SSD plus a hard drive, decided 2026-12-06. Pick SATA or NVMe by the mini PC's slots and live prices.
 - [ ] Christmas tree (phase 3): check the tree's lights and controller, then choose a plug or WLED.
+- [ ] Info dashboard (phase 3): list your interests, and choose the display.
+- [ ] Garden sensors (phase 3): list the plants and zones, and choose a sensor type after the move.
 - [ ] Exterior lights (phase 3): list the strings, check outlets and the winter low against each plug's rated range, then choose the plug type after the move.
-- [ ] Spare Ubiquiti gear: identify the access point model and the injector voltage, then decide whether to use it in phase two.
+- [ ] Spare Ubiquiti gear: identify the access point model and the injector voltage, then decide whether to use it in phase 2.
 - [ ] Moving soon, location unknown: hold location-dependent decisions (see `docs/common/moving-plan.md`).
 - [ ] Smart mirror: wall spot, size, orientation, display (reuse or buy) and mirror material (see `docs/phase_2/smart-mirror.md`).
 - [ ] Govee water sensors: identify the models and choose the Home Assistant route (see `docs/phase_2/water-sensors.md`).

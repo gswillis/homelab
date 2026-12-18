@@ -116,6 +116,8 @@ Reserve a block outside the router's automatic range for infrastructure. Write t
 | Audiobookshelf (`audiobookshelf`) | | Fixed. Phase 2 |
 | Mealie (`mealie`), Homebox (`homebox`), wiki (`wiki`), Radicale (`radicale`) | | Fixed. Phase 2 |
 | iperf3 (`iperf3`) | | Fixed. Phase 2 |
+| FreshRSS (`freshrss`) | | Fixed. Phase 3 |
+| Ecowitt gateway | | Reserved. Phase 3, only if you choose Ecowitt soil sensors |
 
 ## DNS design
 

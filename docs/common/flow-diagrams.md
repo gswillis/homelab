@@ -16,7 +16,7 @@ flowchart LR
 
     GH["GitHub - private homelab repo"]
     CLAUDE["Claude chat - free plan"]
-    DOCS["Two Claude Docs - plan and household guide"]
+    DOCS["Claude Docs - plan, household guide and more"]
     PHONE["Your phone"]
     GP["Google Photos - today's photo storage"]
 
@@ -64,6 +64,7 @@ flowchart TB
             KIWIX["Kiwix - Wikipedia and maps"]
             MAGIC["MagicMirror - calendar, weather, news"]
             PAPERLESS["Paperless-ngx - documents"]
+            DASH["Info dashboard - sports, news, feeds"]
             PROXY["Reverse proxy - local HTTPS"]
             READING["Audiobooks and ebooks"]
             HOUSEHOLD["Household apps - wiki, recipes, inventory, calendar"]
@@ -84,6 +85,7 @@ flowchart TB
         LEAK["Govee leak sensors and gateway"]
         TREE["Christmas tree lights on a smart plug"]
         EXT["Exterior lights on outdoor plugs"]
+        SOIL["Soil moisture sensors"]
         INFO["Info display"]
     end
 
@@ -104,6 +106,9 @@ flowchart TB
     LEAK -.->|"route to be decided"| HA
     HA -.->|"switches the plug on a schedule"| TREE
     HA -.->|"outdoor plugs, schedule"| EXT
+    SOIL -.->|"radio, route to be decided"| HA
+    DASH -.->|"data from the web"| NET
+    MIRROR -.->|"can show"| DASH
     UPTIME -.->|"alerts"| NTFY
     NTFY -.->|"push and email"| PHONE
     PC -->|"backs up to"| FILES
@@ -137,7 +142,7 @@ flowchart TB
     classDef phase2 fill:#EEEDFE,stroke:#534AB7,color:#26215C
     class JELLYFIN,KIWIX,MAGIC,MIRROR,LEAK,MEDIA,TABLET,INFO,PAPERLESS,PROXY,READING,HOUSEHOLD phase2
     classDef phase3 fill:#FAEEDA,stroke:#854F0B,color:#412402
-    class TREE,EXT phase3
+    class TREE,EXT,SOIL,DASH phase3
 ```
 
 Legend:
@@ -156,12 +161,14 @@ Legend:
 | Main git home | GitHub | Forgejo on the server |
 | GitHub's role | Primary copy | Offsite mirror |
 | Photos | Google Photos | Immich on a data SSD in the mini PC, with a backup drive |
-| Network gear | Rented eero | The eero stays. A spare EdgeRouter X and access point are a phase-two option |
+| Network gear | Rented eero | The eero stays. A spare EdgeRouter X and access point are a phase 2 option |
 | Smart mirror | None | Phase 2. MagicMirror on the server, a Raspberry Pi and display behind a two-way mirror, data from the web |
 | Water leak sensors | None | Phase 2. Govee sensors and gateway. Route into Home Assistant to be decided |
 | Monitoring and alerts | None | Phase 1. Uptime Kuma, health alerts and a start page |
 | Documents | Paper | Phase 2. Paperless-ngx, backed up like photos |
 | Network speed | Not measured | Baseline in phase 1, tuning and re-tests in phase 2 |
+| Info dashboard | None | Phase 3. Sports, news and interests from a parameters file, shown on the mirror or a tablet |
+| Garden sensors | None | Phase 3. Soil moisture sensors for indoor and outdoor plants |
 | Exterior lights | None | Phase 3. Outdoor-rated plugs switched by Home Assistant, hardware chosen after the move |
 | Christmas tree | A plain plug and a manual switch | Phase 3. A smart plug switched by Home Assistant on a schedule |
 | Remote access | None | None by design. If added later, Tailscale (no open ports) |

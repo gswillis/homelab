@@ -29,6 +29,7 @@ These depend on the address, the wall or the network:
 - Marketplace alerts, because listings are local. Set them after the move, around the new location.
 - Pairing and placing the sensors. The Zigbee and Z-Wave layout depends on the floor plan.
 - Wi-Fi tuning, the network baseline test and the sensor counts per room. They depend on the new floor plan and the new router.
+- Garden and plant sensors, which depend on the plants and the garden at the new place.
 - The Govee water sensors and their gateway. They need the new Wi-Fi, and the placement depends on where the water heater, washer and sinks are.
 
 ## Buying before or after the move

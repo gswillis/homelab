@@ -1,4 +1,4 @@
-# Phase two shopping list: smart mirror
+# Phase 2 shopping list: smart mirror
 
 **Phase 2.** Part of the phase 2 docs. See `docs/README.md` for the full layout.
 

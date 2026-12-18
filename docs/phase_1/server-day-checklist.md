@@ -24,7 +24,7 @@ Work top to bottom. Change one thing at a time and test after each step. Take a 
 - [ ] Install Proxmox on the NVMe SSD
 - [ ] Use a fixed address that matches the reservation in the router
 - [ ] Log in to the web interface and store the login in the password manager
-- [ ] Add the photo hard drive as storage
+- [ ] Add the data SSD as storage, and the external backup drive when it is plugged in
 - [ ] Add a monthly reminder to check drive health (SMART) and updates
 
 ## 3. Pi-hole

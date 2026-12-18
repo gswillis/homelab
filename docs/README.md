@@ -5,7 +5,7 @@ The docs are split by phase.
 - **common:** applies to every phase. The architecture, the diagrams, the device inventory, naming, accounts and tools, the plan, the household guide, the issues list and the moving plan.
 - **phase_1:** implementing basic server functionality: the network, the server, Pi-hole, Home Assistant, Immich, Forgejo, backups and power.
 - **phase_2:** adding functionality: Jellyfin, the offline library, the smart mirror, water leak sensors, displays, remote access and spare gear.
-- **phase_3:** seasonal and fun automation: the Christmas tree and exterior lights.
+- **phase_3:** seasonal and fun automation: the Christmas tree and exterior lights, a live info dashboard, and soil and garden sensors.
 
 Phase 2 starts only after the phase 1 checks pass. Phase 3 builds on a working phase 1.
 
@@ -13,7 +13,7 @@ Phase 2 starts only after the phase 1 checks pass. Phase 3 builds on a working p
 
 | File | What it is |
 |---|---|
-| `common/architecture.md` | Design options, decisions D1 to D19, failure walkthrough, runbooks, drills, open decisions |
+| `common/architecture.md` | Design options, decisions D1 to D39, failure walkthrough, runbooks, drills, open decisions |
 | `common/flow-diagrams.md` | Today's flow and the full plan as diagrams, with phase 2 items marked |
 | `common/devices.md` | Inventory of sensors and other devices |
 | `common/naming-scheme.md` | How to name rooms, devices, containers and VMs |
@@ -54,6 +54,8 @@ Phase 2 starts only after the phase 1 checks pass. Phase 3 builds on a working p
 | File | What it is |
 |---|---|
 | `phase_3/christmas-tree.md` | Automating a dumb Christmas tree: options, parts, safety, automations, checklist |
+| `phase_3/info-dashboard.md` | Live sports, news and interests, driven by a parameters file |
+| `phase_3/garden-sensors.md` | Soil moisture and garden sensors for indoor and outdoor plants |
 | `phase_3/exterior-lights.md` | Strings of exterior lights: outdoor plugs, cold ratings, load, GFCI, zones, automations |
 
 ## Rules for new docs

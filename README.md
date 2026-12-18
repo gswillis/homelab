@@ -4,7 +4,7 @@ Plans, configs and notes for my home server. No outside access, local first.
 
 - **Phase 1:** basic server functionality (Proxmox, Pi-hole, Home Assistant, Immich, Forgejo, backups and power).
 - **Phase 2:** adding functionality (Jellyfin, offline library, smart mirror, water leak sensors, displays, remote access).
-- **Phase 3:** seasonal and fun automation (the Christmas tree and exterior lights).
+- **Phase 3:** seasonal and fun automation (the Christmas tree, exterior lights, a live info dashboard and garden sensors).
 
 Last updated: 2026-12-09
 
@@ -17,7 +17,7 @@ homelab/
   docs/
     README.md                        index of the docs by phase
     common/                          applies to every phase
-      architecture.md                design options, decisions D1 to D19, failure walkthrough, drills
+      architecture.md                design options, decisions D1 to D39, failure walkthrough, drills
       flow-diagrams.md               diagrams, with phase 2 items marked
       devices.md                     inventory of sensors and other devices
       naming-scheme.md               how to name rooms, devices, containers and VMs
@@ -47,6 +47,8 @@ homelab/
     phase_3/                         seasonal and fun automation
       christmas-tree.md              automating a dumb Christmas tree
       exterior-lights.md             strings of exterior lights
+      info-dashboard.md              live sports, news and interests dashboard
+      garden-sensors.md              soil moisture and garden sensors
   scripts/
     create-issues.ps1                creates the GitHub labels and issues (run once)
   homeassistant/
@@ -154,6 +156,8 @@ Builds on a working phase 1. See `docs/phase_3/christmas-tree.md`.
 - [ ] Choose smart plug, WLED lights or ready-made smart lights
 - [ ] Pair the plug and add the on-at-dusk and off-at-bedtime automations
 - [ ] Optional this season: a basic outlet timer
+- [ ] Info dashboard (`docs/phase_3/info-dashboard.md`): list your interests, then set up TeamTracker and a feed reader
+- [ ] Garden sensors (`docs/phase_3/garden-sensors.md`): list plants and zones, choose a sensor type after the move
 - [ ] Exterior lights (`docs/phase_3/exterior-lights.md`): list strings and watts, check outlets and the winter low against each plug's rated range, choose the plug type after the move
 
 ## Related docs

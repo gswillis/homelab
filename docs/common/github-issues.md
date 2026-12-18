@@ -829,3 +829,67 @@ After phase 1 works.
 - [ ] Create a holiday mode helper
 - [ ] Add on-at-dusk and off-at-night automations (examples in `docs/phase_3/exterior-lights.md`)
 - [ ] Test the power-outage behavior and the off-time automation
+
+### 75. Info dashboard: list your interests and parameters
+
+Labels: `phase-3`, `smart-home`
+
+See `docs/phase_3/info-dashboard.md`.
+
+- [ ] Teams, leagues, news topics, outlets and keywords
+- [ ] Refresh rules (slow normally, fast during games) and quiet hours
+- [ ] A profile for each person if wanted
+
+### 76. Info dashboard: set up the data sources
+
+Labels: `phase-3`, `software`, `waiting-on-hardware`
+
+- [ ] Install the TeamTracker integration through HACS and add the teams (it uses ESPN's unofficial endpoints, so expect occasional breakage)
+- [ ] Create the `freshrss` container and add the feeds and keyword filters
+- [ ] Keep any API keys in the password manager, not git
+
+### 77. Info dashboard: choose the display and build the layout
+
+Labels: `phase-3`, `smart-home`, `decision`
+
+- [ ] Choose the smart mirror, the information display or a tablet
+- [ ] Build the layout with a few items first
+- [ ] Add game day mode and test what happens if a source fails
+
+### 78. Garden sensors: list the plants and zones
+
+Labels: `phase-3`, `smart-home`, `moving`
+
+See `docs/phase_3/garden-sensors.md`. After the move.
+
+- [ ] List indoor plants and pots
+- [ ] List outdoor pots, beds and garden zones
+- [ ] Count sensors (one per plant type or watering zone)
+
+### 79. Garden sensors: choose the sensor type
+
+Labels: `phase-3`, `hardware`, `decision`
+
+- [ ] A: Zigbee soil sensors (local, few outdoor-rated)
+- [ ] B: Ecowitt WH51 or WH52 with a gateway (proven outdoors, needs the gateway and the right frequency for your region)
+- [ ] C: Xiaomi Mi Flora over Bluetooth (mediocre battery life)
+- [ ] D: ESPHome DIY or Apollo PLT-1
+- [ ] Check the outdoor ingress rating and the battery's temperature range
+
+### 80. Garden sensors: buy a few, calibrate and place them
+
+Labels: `phase-3`, `hardware`, `smart-home`, `waiting-on-hardware`
+
+- [ ] Buy a few first and test before buying many
+- [ ] Record dry and wet readings and calibrate each sensor
+- [ ] Use one brand per area
+- [ ] Protect or remove outdoor sensors before hard freezes
+
+### 81. Garden sensors: alerts, dashboard and optional watering
+
+Labels: `phase-3`, `smart-home`, `waiting-on-hardware`
+
+- [ ] A dashboard with every plant's moisture
+- [ ] A dry alert that waits for the reading to stay low, and a daily summary
+- [ ] Low-battery alerts
+- [ ] Optional automatic watering, with a maximum run time and a leak or flow failsafe

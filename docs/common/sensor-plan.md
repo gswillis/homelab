@@ -52,6 +52,14 @@ This example assumes a three-bedroom, two-bathroom house with a basement and an 
 - **Plugs:** lamps, the tree, exterior lights, fans. Do not use them for heaters or an EV charger.
 - **Smoke and CO:** follow your local code and keep the certified standalone alarms. Reporting alarms are optional.
 
+## Plants and garden (phase 3)
+
+Soil moisture sensors are counted separately, because they depend on your plants and garden. See `docs/phase_3/garden-sensors.md`.
+
+| Plant or zone | Indoor or outdoor | Sensors | Notes |
+|---|---|---|---|
+| | | | One per plant type or watering zone |
+
 ## Radio planning
 
 - Battery sensors do not repeat the radio signal. Mains-powered devices such as plugs do.

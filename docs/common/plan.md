@@ -8,7 +8,7 @@ The docs in the repo are split by phase (see `docs/README.md`).
 
 - **Phase 1: basic server functionality.** The mini PC, Proxmox, Pi-hole, Home Assistant, Immich, Forgejo, backups, the UPS and the radio sticks. This is what the shopping table below covers. It now also includes operations and monitoring (see `docs/phase_1/operations.md`).
 - **Phase 2: adding functionality.** Extra services (`docs/phase_2/extra-services.md`), network performance (`docs/phase_2/network-performance.md`), Jellyfin and music, the offline library (Wikipedia and maps), displays, the smart mirror, Govee water leak sensors, remote access and the spare Ubiquiti gear.
-- **Phase 3: seasonal and fun automation.** Automating a dumb Christmas tree with a smart plug.
+- **Phase 3: seasonal and fun automation.** The Christmas tree and exterior lights, a live info dashboard (sports, news and interests), and soil and garden sensors.
 - **Common:** accounts, naming, security, source control and the move.
 
 The sections below are labeled where they belong to phase 2.
@@ -37,7 +37,7 @@ One small, quiet computer does everything. Proxmox is the operating system on it
 - Internet → ISP modem → router and Wi-Fi. The router hands out Pi-hole as the DNS server.
 - Router → Ethernet cable → the Proxmox server (one mini PC).
 - Inside the server: Pi-hole (ad blocking), Home Assistant (smart home hub), Immich (photos and video), Jellyfin (movies, shows and music), Forgejo (git) and room for extras like Vaultwarden later.
-- Hardware inside the server: an NVMe SSD for Proxmox and the VMs, a hard drive for the photo and video library, a second drive for media once you have a library, and a Zigbee stick and a Z-Wave stick as the smart home radios.
+- Hardware inside the server: a system SSD for Proxmox and the VMs, a 4 TB data SSD for photos, music and the offline library, and a Zigbee stick and a Z-Wave stick as the smart home radios.
 - Backups: the hard drive is copied to an external USB drive (local copy) and to an encrypted cloud backup (offsite copy).
 - Your devices (phones, TVs, PCs) connect through the router.
 
@@ -45,21 +45,21 @@ One small, quiet computer does everything. Proxmox is the operating system on it
 
 | Step | Item | What to look for | Approx. cost |
 | --- | --- | --- | --- |
-| 1. Required | Server | Used small-form-factor desktop (HP EliteDesk or ProDesk, Dell OptiPlex, 8th-gen Intel i5 or newer) or an Intel N100/N305 mini PC, with 16 GB RAM and a 500 GB NVMe SSD. If RAM or SSD is not included, add them | $250–400 |
+| 1. Required | Server | A ready-made mini PC (or small prebuilt) with 16 GB RAM (32 GB preferred, or upgradable), Ethernet, at least 4 USB ports, Intel integrated graphics and a system SSD of 500 GB or more. A used small-form-factor desktop is an alternative | $250–400 |
 | 1. Required | Ethernet cable | Cat6, long enough to reach the router | $5–10 |
-| 2. Before moving photos | Photo drive | 4 TB NAS-rated HDD (WD Red Plus or Seagate IronWolf). Your 1 TB library fits with room to grow. The case needs a 3.5" bay | $90–120 |
-| 2. Before moving photos | Backup drive | External USB HDD, 4 TB or larger, unplugged between backups | $90–110 |
+| 2. Before moving photos | Data SSD | 4 TB SSD for photos, music and the offline library. SATA is about $320–330 and NVMe $550–1,000, so check the mini PC's slots and live prices | $320–1,000 |
+| 2. Before moving photos | Backup and cold drive | External USB hard drive, 4 TB or larger, unplugged between backups. Also holds the offline copy | $80–110 |
 | 3. Before trusting it | UPS | Line-interactive, 600–850 VA, pure sine wave, with a USB data port. See the UPS section | $70–120 |
 | 4. Smart home radios | Zigbee stick | Home Assistant Connect ZBT-2 or similar, for your Zigbee devices | $30–50 |
 | 4. Smart home radios | Z-Wave stick | Home Assistant Connect ZWA-2 or similar. Buy the version for your region (US Z-Wave runs on a different frequency than Europe's) | $40–65 |
 | 4. Smart home radios | USB extension cables (2) | Keeps the sticks away from the server's USB 3 ports, which can interfere with the radios | $5–10 each |
 | 5. Displays, buy last | Control display | Tablet, or a Raspberry Pi with a touchscreen. See the Displays section | $50–100 |
 | 5. Displays, buy last | Info display | E-ink panel, ESP32 touch panel or a second read-only tablet. See the Displays section | $50–150 |
-| 6. When a library exists | Media drive | A second 3.5" drive or an external USB drive, sized to your library plus about 50% growth. Not needed until you have files | $90–250 |
+| 6. When a video library exists | Video drive | An external USB drive, sized to your video library plus about 50% growth. Not needed until you have video | $90–250 |
 | Optional | 8-port gigabit switch | Only if your router is out of ports | about $20 |
 | Optional | Cloud backup | Encrypted offsite copy, e.g. Backblaze B2 | a few dollars a month |
 
-Steps 1–3 come to about $505–760. With the two radio sticks and the optional items the build lands near $600–900. Adding both displays brings it to roughly $650–1,150, which is under your $1,200 ceiling but close at the top end, so go lean on the info display if you want a buffer. The video drive is deferred until a video library exists. Adding it later brings the high end to roughly $1,400, so size it to what you own and revisit a NAS if the library gets large. SSD prices jumped in 2026, so a 4 TB SSD now costs far more than the old 4 TB hard drive estimate. See the Offline library section. Zigbee and Z-Wave are different radios, so you need one stick for each, and you can add the second later. Do not move your photos off Google until the backup drive is set up, because one drive can fail.
+Steps 1–3 come to about $725–970 with a 4 TB SATA SSD, or up to about $1,640 with a 4 TB NVMe. With the two radio sticks ($80–135) the SATA build lands near $810–1,105. The two displays ($100–250) can push the high end past your $1,200 ceiling, so go lean on them if you want a buffer. A video drive is deferred until a video library exists, and adding it later costs roughly $90–250, so size it to what you own and revisit a NAS if the library gets large. Zigbee and Z-Wave are different radios, so you need one stick for each, and you can add the second later. Do not move your photos off Google until the backup drive is set up, because one drive can fail. SSD prices jumped in 2026 (see the Offline library section).
 
 You can start with your existing ISP router. A managed switch, VLANs and a dedicated firewall like OPNsense or UniFi can come later, once you are comfortable.
 
@@ -156,7 +156,7 @@ This build should serve a home for years, with a few known limits. A sensible up
 
 ### Where it will pinch
 
-- **Single drive, no redundancy.** The plan relies on backups rather than a mirror. If you want a mirrored pair later, you need a case with two 3.5" bays, so check this before buying if it matters to you.
+- **Single drive, no redundancy.** The plan relies on backups rather than a mirror. A mini PC with one data SSD cannot mirror. If you later want a mirrored pair, a NAS (Option B) is the upgrade.
 - **The first photo import is slow.** Immich's face recognition and video transcoding are the heaviest load, and an older CPU will take a while on your 1 TB library. It is a one-time cost, and new photos are light work afterward.
 - **Used hardware has age.** Expect to replace the server in roughly 5–8 years.
 - **One box is a single point of failure.** If it dies, the house loses Pi-hole and Home Assistant until you restore from backup. A second small machine later can reduce that.
@@ -201,7 +201,7 @@ A little structure up front saves the most pain later. Most homelab trouble come
 - **Use Google Takeout to export.** Export your library in large chunks, and keep the original files until the import is checked.
 - **Expect messy metadata.** Takeout stores dates and locations in separate files, so a plain import can scramble photo dates. Look for an import tool made for Takeout, such as the community tool immich-go, and check its current instructions before you start.
 - **Import a small batch first.** Check that dates, albums and video playback look right before importing the rest.
-- **Delete from Google last.** Wait until the photos are on the photo drive and on the backup drive.
+- **Delete from Google last.** Wait until the photos are on the data SSD and on the backup drive.
 
 ## Source control
 
@@ -380,7 +380,7 @@ You found a Ubiquiti EdgeRouter X, a round Ubiquiti access point and a PoE injec
 - **Safety:** Ubiquiti uses different PoE types (24 V and 48 V). Read each label and match adapters to devices before plugging anything in. Factory reset and update the firmware before connecting to the internet.
 - **Decision:** keep the eero for now. Revisit after the server and UPS are running. Identify the access point model and the injector voltage in the meantime.
 
-## Phase two: smart mirror
+## Phase 2: smart mirror
 
 A mirror with a screen behind it, showing the time, your calendar, the weather and news. The data comes from the web, not from sensors. You own none of the hardware yet.
 
@@ -393,7 +393,7 @@ A mirror with a screen behind it, showing the time, your calendar, the weather a
 - **When:** after the core system runs.
 - **Details:** `docs/phase_2/smart-mirror.md` and `docs/phase_2/smart-mirror-shopping-list.md` in the repo.
 
-## Phase two: water leak sensors (Govee)
+## Phase 2: water leak sensors (Govee)
 
 Reserved space for Govee water leak sensors. Models and counts are not known yet.
 
@@ -403,7 +403,7 @@ Reserved space for Govee water leak sensors. Models and counts are not known yet
 - **Local-first note:** the gateway depends on Govee's cloud.
 - **Details:** `docs/phase_2/water-sensors.md` in the repo.
 
-## Phase three: Christmas tree
+## Phase 3: Christmas tree
 
 Automate a dumb Christmas tree with a smart plug that Home Assistant switches on a schedule. It builds on a working phase 1, and you own no hardware for it yet.
 
@@ -430,7 +430,7 @@ Added December 11, 2026. Details in `docs/phase_1/operations.md`.
 - Immich family setup.
 - A baseline network speed test.
 
-## Phase two additions: extra services and network performance
+## Phase 2 additions: extra services and network performance
 
 Added December 11, 2026. Details in `docs/phase_2/extra-services.md` and `docs/phase_2/network-performance.md`.
 
@@ -449,6 +449,13 @@ Added December 11, 2026. Details in `docs/phase_2/extra-services.md` and `docs/p
 - **Sensor counts:** `docs/common/sensor-plan.md` is a per-room template. A typical three-bedroom home works out to about 9 temperature sensors, 8 door contacts, 5 motion sensors, 9 leak sensors and 10 plugs, before subtracting what you own. Fill it in from the new floor plan.
 - **RAM:** with the added services, prefer a mini PC with 32 GB of RAM or one that can be upgraded to it.
 
+## Phase three additions: info dashboard and garden sensors
+
+Added December 17, 2026.
+
+- **Live info dashboard:** scores, headlines and info matched to your interests, driven by a parameters file in the repo. Sports from the community TeamTracker integration (it uses ESPN's unofficial scoreboard endpoints, so it can break), news from RSS feeds and a feed reader. Details in `docs/phase_3/info-dashboard.md`.
+- **Soil and garden sensors:** indoor and outdoor plants, pots and beds reporting to Home Assistant. Soil sensors are indicative, not precise, and readings vary by brand, so calibrate. Options are Zigbee, Ecowitt with a gateway, Bluetooth, and ESPHome. Hold purchases until after the move. Details in `docs/phase_3/garden-sensors.md`.
+
 ## Suggested build order
 
 1. Install Proxmox and give the server a fixed IP address.
@@ -465,7 +472,7 @@ Added December 11, 2026. Details in `docs/phase_2/extra-services.md` and `docs/p
 - Smart home radios: your devices use both Zigbee and Z-Wave, so the plan includes one stick for each.
 - Displays: one for controlling things and one for information. You have no spare tablet, so you plan to look on Marketplace.
 - Source control: Forgejo on the server, with a private GitHub repo as the starting home and later the offsite mirror.
-- Photo storage: Option A, one box. You settled on a ready-made mini PC with SSDs (no 3.5" hard drive) on November 27, 2026. Decided November 25, 2026. A separate NAS stays an option if the media library grows large.
+- Photo storage: Option A, one box (decided November 25, 2026). You settled on a ready-made mini PC with SSDs, with no 3.5" hard drive, on November 27, 2026. A separate NAS stays an option if the library grows large.
 - Media server: Jellyfin, chosen November 25, 2026. Plex is out of the plan.
 - TV: one Samsung Smart TV. Its model year decides whether the Jellyfin app is in the store or needs sideloading.
 - Streaming services stay separate from Jellyfin. Test them after the Pi-hole switch.
@@ -473,9 +480,10 @@ Added December 11, 2026. Details in `docs/phase_2/extra-services.md` and `docs/p
 - Remote access: none for now. If added later, Tailscale is your preference (noted December 4, 2026).
 - Offline library: English Wikipedia with Kiwix, and maps for the United States and Canada (world if affordable), with a cold hard drive copy.
 - SSD plan: one 4 TB SSD plus a hard drive for backups and the cold copy, decided December 6, 2026. The second 2 TB SSD is dropped for now.
-- Spare gear: a Ubiquiti EdgeRouter X, round access point and PoE injector, noted December 8, 2026. A phase-two option. The eero stays for now.
-- Phase two: smart mirror with MagicMirror on the server and a Raspberry Pi display, web data only. No hardware yet. Added December 8, 2026.
+- Spare gear: a Ubiquiti EdgeRouter X, round access point and PoE injector, noted December 8, 2026. A phase 2 option. The eero stays for now.
+- Phase 2: smart mirror with MagicMirror on the server and a Raspberry Pi display, web data only. No hardware yet. Added December 8, 2026.
 - Water leak sensors: Govee, reserved as phase 2. Models and the Home Assistant route are open. Added December 9, 2026.
 - Docs are split into common, phase 1 and phase 2. Added December 9, 2026.
 - Phase 3: automate a dumb Christmas tree with a smart plug. Added December 10, 2026.
 - Added December 11, 2026: ten operations ideas to phase 1, eight extra services and a network performance item to phase 2, and a per-room sensor plan. Local cameras and a local voice assistant are parked.
+- Added December 17, 2026: a live info dashboard and soil and garden sensors, both in phase 3.

@@ -1,4 +1,4 @@
-# Phase two: smart mirror
+# Phase 2: smart mirror
 
 **Phase 2.** Part of the phase 2 docs. See `docs/README.md` for the full layout.
 
@@ -6,7 +6,7 @@ Last updated: 2026-12-08
 
 A mirror with a screen behind it, showing the time, your calendar, the weather and news. The data comes from the web, not from sensors. The homelab fetches it and serves it, and a small device behind the mirror displays it.
 
-**Status:** phase two. Build the core system first (Proxmox, Home Assistant, backups, sensors). You own none of this hardware yet. See `docs/phase_2/smart-mirror-shopping-list.md` for everything to buy.
+**Status:** phase 2. Build the core system first (Proxmox, Home Assistant, backups, sensors). You own none of this hardware yet. See `docs/phase_2/smart-mirror-shopping-list.md` for everything to buy.
 
 ## How it works
 
@@ -143,9 +143,9 @@ The frame opening should be at least as big as the visible screen. The mirror sh
 - **Pi fails:** replace it and flash the same setup. Keep notes in git.
 - **Screen stays on all night:** set the schedule so the screen is off when no one is around.
 
-## Budget (rough, phase two only)
+## Budget (rough, phase 2 only)
 
-The $1,200 ceiling covers phase one. Phase two is extra. Only the Raspberry Pi prices below were checked (late 2026). Everything else is an estimate to compare against current listings.
+The $1,200 ceiling covers phase one. Phase 2 is extra. Only the Raspberry Pi prices below were checked (late 2026). Everything else is an estimate to compare against current listings.
 
 - Display: $0 to $200, depending on reuse
 - Raspberry Pi: $35 to $75, plus accessories

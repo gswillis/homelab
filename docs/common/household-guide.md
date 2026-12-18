@@ -27,6 +27,8 @@ Anything marked "later" in this guide is phase 2. Phase 3 is seasonal fun, like 
 | Music (later) | Plays our own music files on the TV and phones | Our music at home, without a subscription |
 | Water leak sensors (later) | Warn us if water starts leaking | An alert on our phones |
 | Christmas tree and outdoor lights (later) | Switch the tree and outdoor lights on at dusk and off at night | The lights come on by themselves. You can still use the plugs manually |
+| Sports and news screen (later) | Shows our team scores and headlines on a screen | Live info, set up by the person in charge |
+| Plant sensors (later) | Tell us when a plant needs water | An alert on our phones |
 
 ## What is inside and around the box
 
