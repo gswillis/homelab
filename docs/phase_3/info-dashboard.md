@@ -1,5 +1,7 @@
 # Live info dashboard: sports, news and your interests
 
+Part of phase 3. Checklist: `docs/phase_3/phase-3-checklist.md`.
+
 Last updated: 2026-12-17
 
 **Phase 3.** A dashboard that pulls in live scores, news and other info matched to your interests, driven by a set of parameters you keep in a file. It builds on a working phase 1 server, and it pairs well with the smart mirror from phase 2. You own no hardware for it yet. Source details come from December 2026 searches, and data sources change, so check each one's current terms before relying on it.

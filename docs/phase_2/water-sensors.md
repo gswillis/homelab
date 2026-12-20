@@ -86,3 +86,9 @@ Only the gateway bundle price was found in a listing. The rest are estimates.
 - [ ] Set up the layered alerts and a local audible alarm
 - [ ] Reserve an address for the gateway
 - [ ] Add the sensors to the device inventory and the naming scheme
+
+## See also
+
+- `docs/common/sensor-plan.md` for how many leak sensors a home typically needs and where
+- `docs/phase_1/operations.md` for the alert paths (section 2)
+- `docs/phase_2/extra-services.md` for freeze and door alerts (section 3)

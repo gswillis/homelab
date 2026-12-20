@@ -1,5 +1,7 @@
 # Soil moisture and garden sensors
 
+Part of phase 3. Checklist: `docs/phase_3/phase-3-checklist.md`.
+
 Last updated: 2026-12-17
 
 **Phase 3.** Sensors for indoor plants and pots, and for outdoor pots, beds and gardens, reporting to Home Assistant. You own none yet, and you are moving, so hold purchases until you know the plants and the space. Product details come from December 2026 searches. Prices are from listings, some in euros, and vary by store.

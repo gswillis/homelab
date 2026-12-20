@@ -48,6 +48,7 @@ homelab/
       christmas-tree.md              automating a dumb Christmas tree
       exterior-lights.md             strings of exterior lights
       info-dashboard.md              live sports, news and interests dashboard
+      phase-3-checklist.md           checklist for everything in phase 3
       garden-sensors.md              soil moisture and garden sensors
   scripts/
     create-issues.ps1                creates the GitHub labels and issues (run once)
@@ -150,7 +151,7 @@ Start only after the phase 1 checks pass. See `docs/phase_2/phase-2-checklist.md
 
 ### Phase 3: seasonal and fun automation
 
-Builds on a working phase 1. See `docs/phase_3/christmas-tree.md`.
+Builds on a working phase 1. See `docs/phase_3/phase-3-checklist.md`, and `docs/phase_3/christmas-tree.md` for the tree.
 
 - [ ] Check the tree's lights: type, total watts and controller behavior
 - [ ] Choose smart plug, WLED lights or ready-made smart lights
@@ -162,6 +163,6 @@ Builds on a working phase 1. See `docs/phase_3/christmas-tree.md`.
 
 ## Related docs
 
-- Homelab plan for beginners (Claude Doc): https://claude.ai/artifact/3WD3cZwmQWyBf69dWfvY4i
+- The current plan is `docs/common/plan.md`. The old Claude Doc version is out of date and is not used.
 - Home system guide for everyone (Claude Doc): https://claude.ai/artifact/EK3qYxEh1GnvbNwvT8KciU
 - Password manager guide for the homelab (Claude Doc): https://claude.ai/artifact/JF3u9Fiz3Z7crv5aYFtN6B

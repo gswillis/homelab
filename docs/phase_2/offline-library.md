@@ -112,6 +112,8 @@ SSD prices jumped in 2026 because of an AI-driven flash memory shortage, and rel
 
 The second 2 TB SSD is poor value, because Wikipedia and maps are replaceable and fit on the 4 TB data drive. Spend on a cold external hard drive instead, which gives a real offline copy for much less. Buy for what you will use in the next two years, and decide against live prices on the day you buy. This is an open decision in `docs/common/architecture.md`.
 
+Phase 2 services also add data, such as scanned documents, audiobooks and the feed reader. They are small next to photos, but check the data SSD's free space as they grow.
+
 ## Deterioration and cold storage
 
 - These files are replaceable. Losing them costs time, not irreplaceable memories.

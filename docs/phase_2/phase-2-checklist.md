@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-09
 
-Phase 2 adds functionality on top of the working phase 1 server. Do not start it until the checks in `docs/phase_1/server-day-checklist.md` pass. Work top to bottom, change one thing at a time, and take a Proxmox snapshot before risky changes.
+Phase 2 adds functionality on top of the working phase 1 server. Phase 3 (`docs/phase_3/phase-3-checklist.md`) comes after. Do not start it until the checks in `docs/phase_1/server-day-checklist.md` pass. Work top to bottom, change one thing at a time, and take a Proxmox snapshot before risky changes.
 
 ## Jellyfin
 

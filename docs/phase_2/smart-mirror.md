@@ -25,6 +25,13 @@ flowchart LR
 - **Modules** do the work. Defaults include a clock, calendar, weather, news feed and compliments. The community has written over a thousand more. Check the official docs for the current module list.
 - **Project status:** MagicMirror has been community-led since January 2024, when its creator moved the repository to a community organization.
 
+## More things the mirror could show
+
+- **Sports scores and headlines** from the info dashboard (`docs/phase_3/info-dashboard.md`).
+- **Recipes and the shopping list** from the household apps (`docs/phase_2/extra-services.md`).
+- **A private calendar** from a Radicale server instead of Google, once remote access exists.
+- Keep the mirror uncluttered. A few lines read better than a full page.
+
 ## Design choice
 
 | Option | How it works | Pros | Cons |

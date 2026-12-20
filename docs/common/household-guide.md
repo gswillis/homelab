@@ -15,7 +15,7 @@ Everything stays inside our home. Nothing here can be reached from outside, so s
 - **Phase 1 is the basics:** ad blocking, photo storage and smart sensors. This comes first.
 - **Phase 2 adds more:** our music, an offline copy of Wikipedia and maps, a smart mirror, and water leak sensors.
 
-Anything marked "later" in this guide is phase 2. Phase 3 is seasonal fun, like making the Christmas tree lights switch on and off by themselves.
+Anything marked "later" in this guide is phase 2. Phase 3 is seasonal and fun things, like Christmas lights that switch on and off by themselves, a sports and news screen, and sensors that tell us when a plant needs water.
 
 ## What the box does
 

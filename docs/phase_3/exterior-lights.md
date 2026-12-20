@@ -1,5 +1,7 @@
 # Exterior holiday lights
 
+Part of phase 3. Checklist: `docs/phase_3/phase-3-checklist.md`.
+
 Last updated: 2026-12-10
 
 **Phase 3.** Strings of outdoor lights switched by Home Assistant, alongside the tree (`docs/phase_3/christmas-tree.md`). You own no hardware for it yet, and you are moving, so the realistic target is next season. Plug prices come from retailer listings in December 2026 and vary by store.

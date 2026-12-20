@@ -134,3 +134,9 @@ Reserve a block outside the router's automatic range for infrastructure. Write t
 - After pointing the eero's DNS at Pi-hole, open each streaming app on the TV (Netflix, Hulu, HBO Max, Prime, Disney+, YouTube, YouTube TV, Paramount). If one breaks, allowlist the blocked domain in Pi-hole, or turn Custom DNS off in the eero app.
 - Wi-Fi uses WPA2 or WPA3 with a strong password, plus a guest network for visitors.
 - Smart-home devices may move to their own network later. Not needed to start.
+
+## See also
+
+- `docs/phase_2/network-performance.md` for speed tests, Wi-Fi tuning and Zigbee channel choice
+- `docs/phase_1/operations.md` for monitoring, local DNS names and alerts
+- `docs/common/moving-plan.md` for what changes after the move

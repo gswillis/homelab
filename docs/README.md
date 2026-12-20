@@ -54,6 +54,7 @@ Phase 2 starts only after the phase 1 checks pass. Phase 3 builds on a working p
 | File | What it is |
 |---|---|
 | `phase_3/christmas-tree.md` | Automating a dumb Christmas tree: options, parts, safety, automations, checklist |
+| `phase_3/phase-3-checklist.md` | Checklist for everything in phase 3 |
 | `phase_3/info-dashboard.md` | Live sports, news and interests, driven by a parameters file |
 | `phase_3/garden-sensors.md` | Soil moisture and garden sensors for indoor and outdoor plants |
 | `phase_3/exterior-lights.md` | Strings of exterior lights: outdoor plugs, cold ratings, load, GFCI, zones, automations |

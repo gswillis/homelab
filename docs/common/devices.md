@@ -79,3 +79,18 @@ Reserved space. Models and counts are not known yet. See `docs/phase_2/water-sen
 - [ ] Write down the sensor and gateway model numbers
 - [ ] Record the battery type and the date you replace it
 - [ ] Test each sensor monthly with a wet finger
+
+## Soil moisture sensors (phase 3)
+
+Reserved space. Plants, zones and sensor types are not known yet. See `docs/phase_3/garden-sensors.md`.
+
+| Planned name | Product | Radio | Power | Location | Status | Notes |
+|---|---|---|---|---|---|---|
+| `room_soil_01` | Sensor type to be chosen | Zigbee, Ecowitt, Bluetooth or ESPHome | Battery | TBD | Not set up | One per plant type or watering zone |
+
+## Planned counts
+
+How many of each sensor a home like yours typically needs, with a worksheet, is in `docs/common/sensor-plan.md`. Fill in the worksheet after the move, then add the planned devices to this inventory.
+
+Low-battery alerts for every battery sensor are part of the Home Assistant basics pack in `docs/phase_1/operations.md`.
+

@@ -46,7 +46,7 @@ Work top to bottom. Change one thing at a time and test after each step. Take a 
 - [ ] Pair the Shelly Wave Plug US over Z-Wave, using SmartStart or the 5-digit PIN from its DSK label (photo in the password manager)
 - [ ] Place the plug in a central spot, because it repeats the Z-Wave signal
 - [ ] Check that the plug reports power (W) and energy (kWh)
-- [ ] Name the devices and areas using `docs/common/naming-scheme.md`
+- [ ] Name the devices and areas using `docs/common/naming-scheme.md`, and note planned counts in `docs/common/sensor-plan.md`
 - [ ] Commit the configuration to git (not `secrets.yaml`)
 - [ ] Add the Home Assistant basics pack (`docs/phase_1/operations.md`, section 9)
 

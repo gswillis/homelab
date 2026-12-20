@@ -97,3 +97,8 @@ Cost = (number of each type) multiplied by the current price of that type. Check
 - [ ] Pick radios for each type (Zigbee for most battery sensors, Z-Wave for plugs, or whatever the product supports)
 - [ ] Add the planned devices to `docs/common/devices.md`
 - [ ] Name them with `docs/common/naming-scheme.md`
+
+## See also
+
+- `docs/phase_1/operations.md` for low-battery alerts
+- `docs/phase_2/network-performance.md` for choosing the Zigbee channel before pairing

@@ -102,3 +102,9 @@ Zigbee and 2.4 GHz Wi-Fi share the same airwaves. When a Wi-Fi network sits on y
 - [ ] Place the router or nodes, and try wired backhaul
 - [ ] Set up the `iperf3` and optional Speedtest Tracker containers
 - [ ] Re-test every quarter and after changes
+
+## See also
+
+- `docs/phase_1/operations.md` for monitoring and the iperf3 container
+- `docs/common/sensor-plan.md` for radio planning
+- `docs/common/moving-plan.md`, because you redo the baseline after the move

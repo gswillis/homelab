@@ -8,7 +8,7 @@ This is the design reference to check before spending any money. Each decision i
 
 - **Phase 1: basic server functionality.** Network, the mini PC, Proxmox, Pi-hole, Home Assistant, Immich, Forgejo, backups and power, plus operations and monitoring (`docs/phase_1/operations.md`). Checklist: `docs/phase_1/server-day-checklist.md`.
 - **Phase 2: adding functionality.** Jellyfin, the offline library, displays, the smart mirror, Govee water sensors, remote access, spare gear, extra services (`docs/phase_2/extra-services.md`) and network performance (`docs/phase_2/network-performance.md`). Checklist: `docs/phase_2/phase-2-checklist.md`.
-- **Phase 3: seasonal and fun automation.** The Christmas tree and exterior lights (`docs/phase_3/christmas-tree.md`), a live info dashboard (`docs/phase_3/info-dashboard.md`) and soil and garden sensors (`docs/phase_3/garden-sensors.md`).
+- **Phase 3: seasonal and fun automation.** The Christmas tree and exterior lights (`docs/phase_3/christmas-tree.md`, checklist `docs/phase_3/phase-3-checklist.md`), a live info dashboard (`docs/phase_3/info-dashboard.md`) and soil and garden sensors (`docs/phase_3/garden-sensors.md`).
 - **Common:** decisions and notes that apply to every phase.
 
 Each decision below has a **Phase** line. Phase 2 starts only after the phase 1 checks pass, and phase 3 builds on a working phase 1.

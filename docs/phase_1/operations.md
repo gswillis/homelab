@@ -98,3 +98,9 @@ These ten functions run alongside the core server. They were chosen from `docs/c
 ## Capacity check
 
 These services are small, but they add up. Many small containers use around 100 to 700 MB of memory each. After phase 1, check Proxmox's memory use, and think about 32 GB of RAM if you add all of phase 2. See `docs/phase_2/extra-services.md`.
+
+## See also
+
+- `docs/common/sensor-plan.md` for how many sensors you will have, and so how many batteries to watch
+- `docs/phase_2/water-sensors.md` for the leak alerts that use these alert paths
+- `docs/common/ideas.md` for the reasoning behind each item

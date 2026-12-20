@@ -78,3 +78,9 @@ These services were chosen from `docs/common/ideas.md` on 2026-12-11. The local 
 - [ ] Check Proxmox's memory and CPU use after each new service
 - [ ] Plan for 32 GB of RAM if you run most of these, and note that the mini PC choice may need to allow upgrading
 - [ ] Keep every service small and in its own container, so one problem does not stop the others
+
+## See also
+
+- `docs/phase_2/water-sensors.md` for leak sensors, which pair with the safety alerts in section 3
+- `docs/common/sensor-plan.md` for sensor counts
+- `docs/common/moving-plan.md` because energy monitoring waits for the new panel

@@ -70,6 +70,10 @@ git push
 
 When the server exists, copy your public key into the server's `authorized_keys` file, and log in with `ssh root@SERVER-ADDRESS` or a normal user. Once key login works, you can turn off password login on the server.
 
+## After it works
+
+Once key login to the server works, turn off password login as part of the hardening baseline in `docs/phase_1/operations.md` (section 3). Take a Proxmox snapshot first and keep the console reachable, so a mistake cannot lock you out.
+
 ## Rules
 
 - Never share, email, paste or commit the private key (`id_ed25519`). The `.gitignore` in this repo blocks `id_*` files for safety.

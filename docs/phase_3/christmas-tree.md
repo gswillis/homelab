@@ -1,5 +1,7 @@
 # Automating a "dumb" Christmas tree
 
+Part of phase 3. Checklist: `docs/phase_3/phase-3-checklist.md`.
+
 Last updated: 2026-12-10
 
 **Phase 3.** A tree with ordinary lights, switched on and off by Home Assistant. Phase 3 is seasonal fun that builds on a working phase 1 server. You own no hardware for it yet, and the tree season is nearly over, so the realistic target is next year. Prices below are rough estimates and were not checked.

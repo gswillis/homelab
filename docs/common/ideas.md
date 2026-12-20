@@ -236,3 +236,15 @@ Prices and details come from December 2026 searches where noted. Everything else
 ## What happened
 
 All ideas were accepted except P2-2 and P2-3. New ideas can be added here in the same format.
+
+## Added later by you
+
+| Idea | Phase | Where it went |
+|---|---|---|
+| Sensors per room | Common | `docs/common/sensor-plan.md` |
+| Network and Wi-Fi performance | Phase 2 | `docs/phase_2/network-performance.md` |
+| Live info dashboard (sports, news, interests) | Phase 3 | `docs/phase_3/info-dashboard.md` |
+| Soil moisture and garden sensors | Phase 3 | `docs/phase_3/garden-sensors.md` |
+| Christmas tree and exterior lights | Phase 3 | `docs/phase_3/christmas-tree.md` and `docs/phase_3/exterior-lights.md` |
+| Govee water leak sensors | Phase 2 | `docs/phase_2/water-sensors.md` |
+

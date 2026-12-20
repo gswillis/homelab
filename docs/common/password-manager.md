@@ -24,6 +24,8 @@ Check current pricing and plan limits on each vendor's site before signing up.
 - Proxmox, Pi-hole, Home Assistant, Immich and Forgejo logins
 - GitHub login and recovery codes
 - Jellyfin admin login
+- Logins for the other services as you add them: Uptime Kuma, ntfy, the file share, Paperless-ngx, the start page, the household apps and wiki, Radicale and the feed reader
+- Immich accounts for each household member (they keep their own passwords)
 - Tailscale account login, if you add it later
 - Govee account login (for the water sensors) and the smart mirror's calendar link and weather API key, never in git
 - SSH key passphrase
