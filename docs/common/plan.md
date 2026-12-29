@@ -9,7 +9,6 @@ The docs in the repo are split by phase (see `docs/README.md`).
 - **Phase 1: basic server functionality.** The mini PC, Proxmox, Pi-hole, Home Assistant, Immich, Forgejo, backups, the UPS and the radio sticks. This is what the shopping table below covers. It now also includes operations and monitoring (see `docs/phase_1/operations.md`).
 - **Phase 2: adding functionality.** Extra services (`docs/phase_2/extra-services.md`), network performance (`docs/phase_2/network-performance.md`), Jellyfin and music, the offline library (Wikipedia and maps), displays, the smart mirror, Govee water leak sensors, remote access and the spare Ubiquiti gear.
 - **Phase 3: seasonal and fun automation.** The Christmas tree and exterior lights, a live info dashboard (sports, news and interests), and soil and garden sensors.
-- **Phase 4: big lifts.** Long-term goals to be subdivided and prioritized later, such as offsite backup, local cameras, smart EV charging and a network rebuild.
 - **Common:** accounts, naming, security, source control and the move.
 
 The sections below are labeled where they belong to phase 2.
@@ -450,7 +449,7 @@ Added December 11, 2026. Details in `docs/phase_2/extra-services.md` and `docs/p
 - **Sensor counts:** `docs/common/sensor-plan.md` is a per-room template. A typical three-bedroom home works out to about 9 temperature sensors, 8 door contacts, 5 motion sensors, 9 leak sensors and 10 plugs, before subtracting what you own. Fill it in from the new floor plan.
 - **RAM:** with the added services, prefer a mini PC with 32 GB of RAM or one that can be upgraded to it.
 
-## Phase 3 additions: info dashboard and garden sensors
+## Phase three additions: info dashboard and garden sensors
 
 Added December 17, 2026.
 

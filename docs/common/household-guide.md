@@ -1,6 +1,6 @@
 # Home system guide for everyone
 
-Updated Dec 23, 2026
+Updated Dec 9, 2026
 
 This is a small computer in our house that blocks ads, keeps our photos, and runs our smart sensors. Later it will also play our music and show our calendar on a mirror. You do not need to know anything technical to use it.
 
@@ -10,14 +10,12 @@ There is one small computer in our home. We call it the box. It runs quietly all
 
 Everything stays inside our home. Nothing here can be reached from outside, so strangers cannot get in.
 
-## Phases
+## Phase 1 and phase 2
 
 - **Phase 1 is the basics:** ad blocking, photo storage and smart sensors. This comes first.
-- **Phase 2 adds more:** our music, an offline copy of Wikipedia and maps, a smart mirror, water leak sensors, and a place for our scanned papers.
-- **Phase 3 is fun things:** Christmas lights that switch on and off by themselves, a sports and news screen, and sensors that tell us when a plant needs water.
-- **Phase 4 is big projects for the long term.**
+- **Phase 2 adds more:** our music, an offline copy of Wikipedia and maps, a smart mirror, and water leak sensors.
 
-Anything marked "later" in this guide is phase 2 or later.
+Anything marked "later" in this guide is phase 2. Phase 3 is seasonal and fun things, like Christmas lights that switch on and off by themselves, a sports and news screen, and sensors that tell us when a plant needs water.
 
 ## What the box does
 
@@ -58,11 +56,11 @@ Programs are the jobs the box does. Each job has a name. You might hear these na
 | Home Assistant | The place where all our sensors connect and work together |
 | Immich | Our photo program. It keeps your phone photos and lets you search them |
 | Forgejo | Keeps our settings and notes safe, with a history, like an undo button for the system |
-| Start page | One page with links to everything on the box |
-| Monitoring | Watches the box and tells the person in charge if something stops |
 | Jellyfin (later) | Our own streaming service for our music, and movies and shows if we get any |
 | Kiwix (later) | Our own offline copy of Wikipedia and maps, which we can read at home without the internet |
 | MagicMirror (later) | Builds the page for our smart mirror, which will show the time, calendar, weather and news |
+| Start page | One page with links to everything on the box |
+| Monitoring | Watches the box and tells the person in charge if something stops |
 | Paperless (later) | Keeps our scanned papers so we can search them |
 | Household wiki (later) | One place for manuals, emergency steps and this guide |
 

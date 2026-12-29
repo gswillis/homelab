@@ -41,6 +41,21 @@ Details in `docs/phase_3/garden-sensors.md`. After the move.
 - [ ] Add the dashboard, the dry alerts and the low-battery alerts
 - [ ] Decide on automatic watering, with a failsafe
 
+## Extra automations
+
+Details in `docs/phase_3/extra-automations.md`.
+
+- [ ] Movie night lighting and TV sync
+- [ ] Laundry done and appliance alerts
+- [ ] Closet and pantry door lighting
+- [ ] Adaptive circadian and bedside button lighting
+- [ ] Guest, party, and vacation modes
+- [ ] Smart IR/RF hub for dumb appliances
+- [ ] Indoor air quality and bathroom fan automation
+- [ ] Window-open climate interlock
+- [ ] Ambient status nightlight or e-ink glance
+- [ ] Weather-aware morning routine
+
 ## After phase 3
 
 - [ ] Update the household guide and the plan with what you built

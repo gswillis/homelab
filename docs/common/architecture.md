@@ -1,6 +1,6 @@
 # Architecture
 
-Last updated: 2026-12-23 (rebuilt after a lost working copy; phases 1 to 4, operations, extra services, sensor plan, network performance, phase 3 and phase 4 added)
+Last updated: 2026-12-11 (operations, extra services, sensor plan and network performance added)
 
 This is the design reference to check before spending any money. Each decision is recorded with the choice, the reasons, the cost if it turns out wrong, and what would change it. Update it whenever a decision changes.
 
@@ -8,8 +8,7 @@ This is the design reference to check before spending any money. Each decision i
 
 - **Phase 1: basic server functionality.** Network, the mini PC, Proxmox, Pi-hole, Home Assistant, Immich, Forgejo, backups and power, plus operations and monitoring (`docs/phase_1/operations.md`). Checklist: `docs/phase_1/server-day-checklist.md`.
 - **Phase 2: adding functionality.** Jellyfin, the offline library, displays, the smart mirror, Govee water sensors, remote access, spare gear, extra services (`docs/phase_2/extra-services.md`) and network performance (`docs/phase_2/network-performance.md`). Checklist: `docs/phase_2/phase-2-checklist.md`.
-- **Phase 3: fun, medium goals.** The Christmas tree and exterior lights (`docs/phase_3/christmas-tree.md`, checklist `docs/phase_3/phase-3-checklist.md`), a live info dashboard (`docs/phase_3/info-dashboard.md`) and soil and garden sensors (`docs/phase_3/garden-sensors.md`). More ranked ideas are in `docs/common/ideas-phase-3-4.md`.
-- **Phase 4: big lifts.** Long-term goals such as offsite backup, local cameras, smart EV charging and a network rebuild, to be subdivided and prioritized later. See `docs/phase_4/phase-4-overview.md`.
+- **Phase 3: seasonal and fun automation.** The Christmas tree and exterior lights (`docs/phase_3/christmas-tree.md`, checklist `docs/phase_3/phase-3-checklist.md`), a live info dashboard (`docs/phase_3/info-dashboard.md`) and soil and garden sensors (`docs/phase_3/garden-sensors.md`).
 - **Common:** decisions and notes that apply to every phase.
 
 Each decision below has a **Phase** line. Phase 2 starts only after the phase 1 checks pass, and phase 3 builds on a working phase 1.
@@ -74,7 +73,7 @@ flowchart TB
 
 ### Option B: server plus a separate NAS - not chosen for now
 
-A small Proxmox box runs the services. A 2-bay NAS holds the photos on two mirrored drives. Immich runs either on the NAS (in Docker) or on the server with the library on the NAS.
+A small Proxmox box runs the services (the diagram does not show the phase 2 additions). A 2-bay NAS holds the photos on two mirrored drives. Immich runs either on the NAS (in Docker) or on the server with the library on the NAS.
 
 ```mermaid
 flowchart TB
@@ -194,7 +193,7 @@ Status values: Decided, Open.
 - **Choice:** the eero's Custom DNS points to Pi-hole, with a public resolver as the second server.
 - **Why:** it applies network-wide and needs no per-device setup, and the second server keeps the internet working when the server is off.
 - **Trade-offs:** Pi-hole sees requests from the eero, so no per-device stats. Some lookups may go to the public resolver and skip blocking. Check how much in the Pi-hole query log. Test your streaming apps after the switch, because blocking can occasionally break an app. If one breaks, allowlist the domain it needs.
-- **Would change it:** a second Pi-hole on a small device as the secondary, if the leaks bother you. The spare EdgeRouter X could replace the eero and give Pi-hole per-device stats (see `docs/phase_1/network-plan.md`). The spare EdgeRouter X could replace the eero and give Pi-hole per-device stats (see `docs/phase_1/network-plan.md`).
+- **Would change it:** a second Pi-hole on a small device as the secondary, if the leaks bother you. The spare EdgeRouter X could replace the eero and give Pi-hole per-device stats (see `docs/phase_1/network-plan.md`).
 - **Status:** Decided for now. Review after a week of real use.
 
 ### D6. Network separation
@@ -203,7 +202,7 @@ Status values: Decided, Open.
 - **Choice:** one network plus the eero guest network for visitors.
 - **Why:** simplest, and enough to start.
 - **Cost if wrong:** medium to high if you later want smart devices isolated on their own network.
-- **Would change it:** you want smart-home devices separated. Check what your eero supports before assuming it can. The spare EdgeRouter X supports VLANs, but using it means swapping the router (see `docs/phase_1/network-plan.md`). The spare EdgeRouter X supports VLANs, but using it means swapping the router (see `docs/phase_1/network-plan.md`).
+- **Would change it:** you want smart-home devices separated. Check what your eero supports before assuming it can. The spare EdgeRouter X supports VLANs, but using it means swapping the router (see `docs/phase_1/network-plan.md`).
 - **Status:** Decided for now.
 
 ### D7. Radios
@@ -357,7 +356,7 @@ Status values: Decided, Open.
 - **Why:** it keeps the tree dumb, uses the stick and Home Assistant you already plan to have, and stays local.
 - **Checks first:** total watts against the plug rating, and whether a pre-lit tree's controller restarts by itself when power returns.
 - **Safety:** schedule an off-time, keep the plug visible, and do not rely on a schedule for a real tree's watering.
-- **Exterior lights:** strings of outdoor lights need outdoor-rated plugs (IP65 or better), GFCI outlets, a check of the plug's rated temperature range against winter lows, and a load check. Your indoor Wave Plug US must not be used outdoors. Choose the hardware after the move. Your current setup is one roofline set in series on one non-smart plug.
+- **Exterior lights:** strings of outdoor lights need outdoor-rated plugs (IP65 or better), GFCI outlets, a check of the plug's rated temperature range against winter lows, and a load check. Plug options and the cold-rating catch are in `docs/phase_3/exterior-lights.md`. Choose the hardware after the move. Your indoor Wave Plug US must not be used outdoors.
 - **Details:** see `docs/phase_3/christmas-tree.md` and `docs/phase_3/exterior-lights.md`.
 - **Cost if wrong:** low. It is a plug and two automations.
 - **Status:** Decided to do it, later. A basic outlet timer covers this season.
@@ -483,9 +482,9 @@ Status values: Decided, Open.
 
 ### D37. Parked ideas
 
-- **Phase:** Phase 4 candidates
-- **Choice:** local camera recording (Frigate) and a local voice assistant were considered and left out of phase 2. They are now phase 4 candidates (`docs/phase_4/phase-4-overview.md`).
-- **Status:** Parked 2026-12-11, now a phase 4 candidate.
+- **Phase:** Not in the plan
+- **Choice:** local camera recording (Frigate) and a local voice assistant were considered and left out for now. They stay in `docs/common/ideas.md`.
+- **Status:** Parked 2026-12-11.
 
 ### D38. Live info dashboard
 
@@ -530,11 +529,11 @@ For each scenario: the planned answer, what you need to build so the answer is t
 | Server off while the mirror is on | The mirror goes blank or shows an error | Wait for the server. The mirror recovers when it returns | [ ] |
 | Internet down | Mirror calendar, weather and news stop updating and the clock keeps running | Wait for the internet | [ ] |
 | Govee gateway offline | Leak alerts to the app stop, and Home Assistant may stop seeing wet or dry changes (depends on the route) | Keep sensors on a gateway with its own alerts, test monthly, add a local audible alarm | [ ] |
-| Leak sensor battery dies | The sensor stops reporting. A leak may go unnoticed | Record the battery type and date, check every few months, test with a wet finger | [ ] |
 | Outdoor plug fails in the cold or a GFCI trips | The exterior lights go out or stay on | Choose a plug rated for your winter lows, keep covers on, and know where the GFCI reset is | [ ] |
-| Tree plug or Home Assistant fails | The tree stays on or off at the wrong time | Know where the plug is, and keep the off-time automation. A real tree still needs daily watering | [ ] |
 | An info dashboard source breaks | A score or feed goes blank or stale | Check the source, keep a fallback feed, and expect unofficial endpoints to change | [ ] |
 | A soil sensor reads wrong or dies | A plant gets overwatered or dies | Calibrate, require a low reading to persist, set low-battery alerts, and protect outdoor sensors in winter | [ ] |
+| Tree plug or Home Assistant fails | The tree stays on or off at the wrong time | Know where the plug is, and keep the off-time automation. A real tree still needs daily watering | [ ] |
+| Leak sensor battery dies | The sensor stops reporting. A leak may go unnoticed | Record the battery type and date, check every few months, test with a wet finger | [ ] |
 | Alert path fails | An alert never reaches you | Use two paths for important alerts, and send a test down every path | [ ] |
 | A backup fails silently | You find out when you need it | Verification and a failure alert, plus a quarterly restore test | [ ] |
 | A config export leaks a secret | A password or key reaches git | Review the diff, keep `secrets.yaml` ignored, and rotate anything that leaked | [ ] |
@@ -633,8 +632,12 @@ Repeat the restore drills about every three months.
 - [x] Media server: Jellyfin, chosen 2026-11-25. Plex is out of the plan.
 - [x] Remote access: none for now. If added later, Tailscale (your preference, noted 2026-12-04).
 - [x] SSD plan: one 4 TB SSD plus a hard drive, decided 2026-12-06. Pick SATA or NVMe by the mini PC's slots and live prices.
-- [ ] Moving soon, location unknown: hold location-dependent decisions (see `docs/common/moving-plan.md`).
+- [ ] Christmas tree (phase 3): check the tree's lights and controller, then choose a plug or WLED.
+- [ ] Info dashboard (phase 3): list your interests, and choose the display.
+- [ ] Garden sensors (phase 3): list the plants and zones, and choose a sensor type after the move.
+- [ ] Exterior lights (phase 3): list the strings, check outlets and the winter low against each plug's rated range, then choose the plug type after the move.
 - [ ] Spare Ubiquiti gear: identify the access point model and the injector voltage, then decide whether to use it in phase 2.
+- [ ] Moving soon, location unknown: hold location-dependent decisions (see `docs/common/moving-plan.md`).
 - [ ] Smart mirror: wall spot, size, orientation, display (reuse or buy) and mirror material (see `docs/phase_2/smart-mirror.md`).
 - [ ] Govee water sensors: identify the models and choose the Home Assistant route (see `docs/phase_2/water-sensors.md`).
 - [ ] Sensor plan: fill in the per-room worksheet from the floor plan (see `docs/common/sensor-plan.md`).
@@ -642,11 +645,6 @@ Repeat the restore drills about every three months.
 - [ ] Alert paths: decide the routes for each alert type (see `docs/phase_1/operations.md`).
 - [ ] Energy monitor model and electrician, after the move.
 - [ ] Domain name for local HTTPS, if you go ahead.
-- [ ] Christmas tree (phase 3): check the tree's lights and controller, then choose a plug or WLED.
-- [ ] Exterior lights (phase 3): list the strings, check outlets and the winter low against each plug's rated range, then choose the plug type after the move.
-- [ ] Info dashboard (phase 3): list your interests, and choose the display.
-- [ ] Garden sensors (phase 3): list the plants and zones, and choose a sensor type after the move.
-- [ ] Phase 3 and phase 4 ideas: choose from `docs/common/ideas-phase-3-4.md`.
 - [ ] Confirm the mini PC's slots (2.5" SATA bay or a second M.2) and whether it includes a system SSD.
 - [ ] Map sizes for the United States, Canada and the world, once downloaded.
 - [ ] Samsung TV model year, and whether the Jellyfin app is available for it (sideload or a streaming device if not).

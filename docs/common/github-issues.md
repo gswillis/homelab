@@ -27,6 +27,7 @@ On GitHub, open the repo, then Projects, then New project, and choose Board. Add
 | `phase-1` | `#1D76DB` | Phase 1: basic server functionality |
 | `phase-2` | `#534AB7` | Phase 2: adding functionality |
 | `phase-3` | `#BA7517` | Phase 3: seasonal and fun automation |
+| `phase-4` | `#3D4852` | Phase 4: future prosumer infrastructure |
 | `common` | `#6E7781` | Applies to every phase |
 | `hardware` | `#0E8A16` | Buying or installing hardware |
 | `network` | `#0075CA` | Router, DNS and addresses |
@@ -893,3 +894,71 @@ Labels: `phase-3`, `smart-home`, `waiting-on-hardware`
 - [ ] A dry alert that waits for the reading to stay low, and a daily summary
 - [ ] Low-battery alerts
 - [ ] Optional automatic watering, with a maximum run time and a leak or flow failsafe
+
+
+### 82. Extra automations: review and pick phase 3 quality-of-life additions
+
+Labels: `phase-3`, `smart-home`, `decision`
+
+See `docs/phase_3/extra-automations.md`.
+
+- [ ] Review the ten ideas (movie night lighting, laundry alerts, closet lighting, circadian lighting, guest/party/vacation modes, IR/RF hub, bath fan/IAQ, window-open interlock, ambient nightlight, weather morning routine)
+- [ ] Pick one at a time, test for a week, and keep manual controls working
+
+## Phase 4: prosumer infrastructure (future)
+
+See `docs/phase_4/phase-4-roadmap.md` and `docs/phase_4/phase-4-checklist.md`.
+
+### 83. Phase 4: dedicated NAS (Option B)
+
+Labels: `phase-4`, `hardware`, `backup`, `decision`
+
+- [ ] Confirm trigger (>75% data SSD, large video library, or desire for mirrored storage)
+- [ ] Choose NAS/drives, verify UPS runtime, and migrate with checksums
+
+### 84. Phase 4: Proxmox cluster and Proxmox Backup Server (PBS)
+
+Labels: `phase-4`, `hardware`, `software`, `backup`
+
+- [ ] Add a second node (plus a third or QDevice for quorum)
+- [ ] Consider network/PoE Zigbee and Z-Wave coordinators
+- [ ] Deploy PBS and verify a test restore
+
+### 85. Phase 4: network segmentation (VLANs) and dedicated firewall
+
+Labels: `phase-4`, `network`, `security`, `hardware`
+
+- [ ] Replace router or set eero to bridge/AP mode
+- [ ] Configure `Trusted`, `IoT`, `Cameras`, and `Guest` VLANs
+- [ ] Verify Pi-hole per-device stats, TV apps, and Jellyfin discovery
+
+### 86. Phase 4: local security cameras (Frigate)
+
+Labels: `phase-4`, `smart-home`, `hardware`, `software`
+
+- [ ] Deploy Frigate on a dedicated drive/VM inside the `Cameras` VLAN
+
+### 87. Phase 4: true local AI and voice control
+
+Labels: `phase-4`, `smart-home`, `hardware`, `software`
+
+- [ ] Unpark Home Assistant local Assist voice satellites
+- [ ] Optional local LLM node for offline alert summaries
+
+### 88. Phase 4: mmWave room presence and Bayesian occupancy
+
+Labels: `phase-4`, `smart-home`, `hardware`
+
+- [ ] Upgrade key rooms from PIR motion sensors to mmWave radar
+
+### 89. Phase 4: long-term telemetry (InfluxDB + Grafana)
+
+Labels: `phase-4`, `software`
+
+- [ ] Export Home Assistant and Proxmox metrics for multi-year dashboards
+
+### 90. Phase 4: 10-inch mini rack cleanup
+
+Labels: `phase-4`, `hardware`
+
+- [ ] Consolidate gear, patch panel, PoE injector, and UPS with labeled cabling

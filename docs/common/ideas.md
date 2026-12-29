@@ -152,7 +152,7 @@ Prices and details come from December 2026 searches where noted. Everything else
 - **Needs:** cameras (PoE and wired are best), storage, and a processor with hardware video decoding. Frigate's current advice is a modern Intel mini PC using OpenVINO, and Coral accelerators are no longer recommended for most new installs. One user got about 30 days of continuous recording for 12 cameras on a purpose-sized drive.
 - **Watch out:** video fills drives fast, so keep it off the photo SSD. One community user reported that camera trouble on the same machine made their Zigbee network unreliable, so keep Frigate in its own VM and watch your radios. Cameras raise privacy questions for neighbors and visitors.
 - **My take:** later. It is the biggest item on the list.
-- **Decision:** Parked on 2026-12-11, and now a phase 4 candidate. See `docs/phase_4/phase-4-overview.md`.
+- **Decision:** Parked on 2026-12-11. Not in the plan yet.
 
 ### P2-3. Local voice assistant
 
@@ -161,7 +161,7 @@ Prices and details come from December 2026 searches where noted. Everything else
 - **Needs:** the speaker, and a fast enough server. Fully local speech recognition is recommended on an Intel N100 or better. A lighter "Focused Local" mode handles limited commands on weaker hardware.
 - **Watch out:** it is labelled a preview, and speech quality depends on your hardware and language. It also shares the server with everything else.
 - **My take:** maybe. Fun, but not essential.
-- **Decision:** Parked on 2026-12-11, and now a phase 4 candidate. See `docs/phase_4/phase-4-overview.md`.
+- **Decision:** Parked on 2026-12-11. Not in the plan yet.
 
 ### P2-4. Energy monitoring
 
@@ -247,4 +247,4 @@ All ideas were accepted except P2-2 and P2-3. New ideas can be added here in the
 | Soil moisture and garden sensors | Phase 3 | `docs/phase_3/garden-sensors.md` |
 | Christmas tree and exterior lights | Phase 3 | `docs/phase_3/christmas-tree.md` and `docs/phase_3/exterior-lights.md` |
 | Govee water leak sensors | Phase 2 | `docs/phase_2/water-sensors.md` |
-| More phase 3 and phase 4 ideas, ranked | Phase 3 and 4 | `docs/common/ideas-phase-3-4.md` |
+
