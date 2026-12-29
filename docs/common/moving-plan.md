@@ -1,6 +1,6 @@
 # Moving plan
 
-Last updated: 2026-12-09
+Last updated: 2026-12-23
 
 You are moving soon, and you do not know where yet. This sorts the homelab work into what you can do now, what to hold until you know the new place, and how to move the system without losing data.
 

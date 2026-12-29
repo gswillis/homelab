@@ -1,6 +1,6 @@
 # Homelab flow diagrams
 
-Two diagrams: what you have working today, and how it fits into the full homelab plan. Green boxes in the second diagram are things you already have. Purple boxes are phase 2 additions, and the amber box is phase 3. Everything else is phase 1.
+Two diagrams: what you have working today, and how it fits into the full homelab plan. Green boxes in the second diagram are things you already have. Purple boxes are phase 2 additions, and amber boxes are phase 3. Everything else is phase 1.
 
 ## 1. Your flow today
 
@@ -102,13 +102,13 @@ flowchart TB
     JELLYFIN -->|"music"| DATA
     KIWIX -->|"serves Wikipedia and maps"| DATA
     MIRROR -->|"shows the page"| MAGIC
+    MIRROR -.->|"can show"| DASH
     MAGIC -.->|"fetches web data"| NET
+    DASH -.->|"data from the web"| NET
     LEAK -.->|"route to be decided"| HA
     HA -.->|"switches the plug on a schedule"| TREE
     HA -.->|"outdoor plugs, schedule"| EXT
     SOIL -.->|"radio, route to be decided"| HA
-    DASH -.->|"data from the web"| NET
-    MIRROR -.->|"can show"| DASH
     UPTIME -.->|"alerts"| NTFY
     NTFY -.->|"push and email"| PHONE
     PC -->|"backs up to"| FILES
@@ -152,7 +152,7 @@ Legend:
 - Dotted arrow: radio links, power and optional copies.
 - Green boxes: things you already have set up.
 - Purple boxes: phase 2 additions.
-- Amber box: phase 3.
+- Amber boxes: phase 3 additions.
 
 ## 3. What changes when the server arrives
 

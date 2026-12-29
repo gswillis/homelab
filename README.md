@@ -4,7 +4,8 @@ Plans, configs and notes for my home server. No outside access, local first.
 
 - **Phase 1:** basic server functionality (Proxmox, Pi-hole, Home Assistant, Immich, Forgejo, backups and power).
 - **Phase 2:** adding functionality (Jellyfin, offline library, smart mirror, water leak sensors, displays, remote access).
-- **Phase 3:** seasonal and fun automation (the Christmas tree, exterior lights, a live info dashboard and garden sensors).
+- **Phase 3:** fun, medium goals and quality-of-life projects (the Christmas tree, exterior lights, a live info dashboard and garden sensors).
+- **Phase 4:** big lifts and long-term goals (candidates include offsite backup, cameras, EV charging and a network rebuild).
 
 Last updated: 2026-12-09
 
@@ -29,6 +30,7 @@ homelab/
       moving-plan.md                 what to do now and later, around the move
       sensor-plan.md                 how many sensors and plugs per room
       ideas.md                       ten more ideas each for phase 1 and phase 2, to decide
+      ideas-phase-3-4.md             ten ranked ideas each for phase 3 and phase 4, to decide
     phase_1/                         basic server functionality
       network-plan.md                router facts, eero notes, address plan, DNS
       server-day-checklist.md        step-by-step checklist for the core server
@@ -44,11 +46,13 @@ homelab/
       water-sensors.md               Govee water leak sensors
       extra-services.md              Paperless, energy, safety alerts, HTTPS, books, apps, wiki, calendar
       network-performance.md         speed baseline, tuning, Zigbee and Wi-Fi channels
-    phase_3/                         seasonal and fun automation
+    phase_3/                         fun, medium goals and quality-of-life projects
       christmas-tree.md              automating a dumb Christmas tree
       exterior-lights.md             strings of exterior lights
       info-dashboard.md              live sports, news and interests dashboard
       phase-3-checklist.md           checklist for everything in phase 3
+    phase_4/                         big lifts, subdivided and prioritized later
+      phase-4-overview.md            candidates, dependencies, how to subdivide
       garden-sensors.md              soil moisture and garden sensors
   scripts/
     create-issues.ps1                creates the GitHub labels and issues (run once)
@@ -147,9 +151,9 @@ Start only after the phase 1 checks pass. See `docs/phase_2/phase-2-checklist.md
 - [ ] Remote access with Tailscale, optional
 - [ ] Extra services (`docs/phase_2/extra-services.md`): Paperless-ngx, energy monitoring, home safety alerts, local HTTPS, audiobooks and ebooks, household apps, household wiki, private calendar
 - [ ] Network performance: tune placement, backhaul, cabling and channels, then re-test every quarter (`docs/phase_2/network-performance.md`)
-- Parked, not in the plan: local cameras (Frigate) and a local voice assistant (`docs/common/ideas.md`)
+- Parked from phase 2, now phase 4 candidates: local cameras (Frigate) and a local voice assistant (`docs/phase_4/phase-4-overview.md`)
 
-### Phase 3: seasonal and fun automation
+### Phase 3: fun, medium goals
 
 Builds on a working phase 1. See `docs/phase_3/phase-3-checklist.md`, and `docs/phase_3/christmas-tree.md` for the tree.
 
@@ -160,6 +164,13 @@ Builds on a working phase 1. See `docs/phase_3/phase-3-checklist.md`, and `docs/
 - [ ] Info dashboard (`docs/phase_3/info-dashboard.md`): list your interests, then set up TeamTracker and a feed reader
 - [ ] Garden sensors (`docs/phase_3/garden-sensors.md`): list plants and zones, choose a sensor type after the move
 - [ ] Exterior lights (`docs/phase_3/exterior-lights.md`): list strings and watts, check outlets and the winter low against each plug's rated range, choose the plug type after the move
+
+### Phase 4: big lifts
+
+Nothing is committed yet. See `docs/phase_4/phase-4-overview.md` and the ranked ideas in `docs/common/ideas-phase-3-4.md`.
+
+- [ ] Choose which phase 3 and phase 4 ideas to include
+- Candidates: offsite backup, local cameras, smart EV charging, network rebuild, structured wiring, entry and access, local voice assistant, power resilience, NAS, local AI
 
 ## Related docs
 

@@ -46,8 +46,8 @@ Home Assistant's YAML syntax changes between versions, so check the documentatio
 
 ## Other things you will meet
 
-- **Soil and plant sensors (phase 3):** moisture readings are entities too, with numeric values you can alert on. See `docs/phase_3/garden-sensors.md`.
 - **Leak alerts (phase 2):** once the Govee water sensors are set up, a leak sensor is just another entity, usually a binary sensor that is on when wet. See `docs/phase_2/water-sensors.md`.
+- **Soil and plant sensors (phase 3):** moisture readings are entities too, with numeric values you can alert on. See `docs/phase_3/garden-sensors.md`.
 - **Dashboards:** screens made of cards that show entities and buttons. Your control tablet will show one.
 - **Helpers:** extra switches, numbers and timers you create yourself, such as a "guest mode" toggle.
 - **Notifications:** messages sent to your phone or a dashboard. Keep them local, to match your no-outside-access goal.

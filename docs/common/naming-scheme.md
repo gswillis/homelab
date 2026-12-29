@@ -24,10 +24,10 @@ Pick names once and keep them. Renaming entities later breaks dashboards and aut
 | Light | `light` | `living_room_light_01` |
 | Tablet or display | `tablet`, `display` | `kitchen_tablet_01` |
 | Water leak sensor | `leak` | `basement_leak_01` |
+| Smart mirror | `mirror` | `hallway_mirror_01` |
 | Seasonal lights (the tree plug) | `tree` | `living_room_tree_01` |
 | Exterior light zones | `lights` | `outside_lights_01` |
 | Soil moisture sensor | `soil` | `kitchen_soil_01`, `garden_soil_01` |
-| Smart mirror | `mirror` | `hallway_mirror_01` |
 
 ## Home Assistant
 

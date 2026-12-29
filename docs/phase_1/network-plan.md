@@ -2,7 +2,7 @@
 
 **Phase 1.** Part of the phase 1 docs. See `docs/README.md` for the full layout.
 
-Last updated: 2026-12-09
+Last updated: 2026-12-23
 
 Fill in the blanks when you open the eero app. Do not guess addresses. Use the ones the app shows.
 
