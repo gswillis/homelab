@@ -53,7 +53,12 @@ homelab/
       phase-3-checklist.md           checklist for everything in phase 3
     phase_4/                         big lifts, subdivided and prioritized later
       phase-4-overview.md            candidates, dependencies, how to subdivide
+      big-lifts.md                   staged checklists for all ten big lifts
+      phase-4-checklist.md           summary checklist for phase 4
       garden-sensors.md              soil moisture and garden sensors
+      fun-projects.md                ten fun projects (lighting, music, photo frame and more)
+      now-playing-display.md         what you are listening to, last ten songs, today's vibe
+      vinyl-recognition.md           recognizing records on a dumb record player
   scripts/
     create-issues.ps1                creates the GitHub labels and issues (run once)
   homeassistant/
@@ -155,22 +160,29 @@ Start only after the phase 1 checks pass. See `docs/phase_2/phase-2-checklist.md
 
 ### Phase 3: fun, medium goals
 
-Builds on a working phase 1. See `docs/phase_3/phase-3-checklist.md`, and `docs/phase_3/christmas-tree.md` for the tree.
+Builds on a working phase 1. Checklist: `docs/phase_3/phase-3-checklist.md`.
 
-- [ ] Check the tree's lights: type, total watts and controller behavior
-- [ ] Choose smart plug, WLED lights or ready-made smart lights
-- [ ] Pair the plug and add the on-at-dusk and off-at-bedtime automations
-- [ ] Optional this season: a basic outlet timer
-- [ ] Info dashboard (`docs/phase_3/info-dashboard.md`): list your interests, then set up TeamTracker and a feed reader
-- [ ] Garden sensors (`docs/phase_3/garden-sensors.md`): list plants and zones, choose a sensor type after the move
-- [ ] Exterior lights (`docs/phase_3/exterior-lights.md`): list strings and watts, check outlets and the winter low against each plug's rated range, choose the plug type after the move
+- [ ] Christmas tree and exterior lights (`docs/phase_3/christmas-tree.md`, `docs/phase_3/exterior-lights.md`)
+- [ ] Info dashboard (`docs/phase_3/info-dashboard.md`)
+- [ ] Garden sensors (`docs/phase_3/garden-sensors.md`)
+- [ ] Ten fun projects (`docs/phase_3/fun-projects.md`): lighting scenes, appliance alerts, movie night, photo frame, multi-room music, climate comfort, air quality, guest mode, window coverings, game server
+- [ ] Now playing display (`docs/phase_3/now-playing-display.md`)
+- [ ] Record player recognition (`docs/phase_3/vinyl-recognition.md`)
 
 ### Phase 4: big lifts
 
-Nothing is committed yet. See `docs/phase_4/phase-4-overview.md` and the ranked ideas in `docs/common/ideas-phase-3-4.md`.
+All ten included on 2026-12-26, to be subdivided and prioritized later. Staged checklists are in `docs/phase_4/big-lifts.md`, and the summary is in `docs/phase_4/phase-4-checklist.md`.
 
-- [ ] Choose which phase 3 and phase 4 ideas to include
-- Candidates: offsite backup, local cameras, smart EV charging, network rebuild, structured wiring, entry and access, local voice assistant, power resilience, NAS, local AI
+- [ ] Offsite backup and redundancy
+- [ ] Local camera recording (Frigate)
+- [ ] Smart EV charging and energy management
+- [ ] Network rebuild
+- [ ] Structured wiring
+- [ ] Entry and access
+- [ ] Local voice assistant
+- [ ] Power resilience
+- [ ] NAS and storage expansion
+- [ ] Local AI services
 
 ## Related docs
 

@@ -117,6 +117,13 @@ Reserve a block outside the router's automatic range for infrastructure. Write t
 | Mealie (`mealie`), Homebox (`homebox`), wiki (`wiki`), Radicale (`radicale`) | | Fixed. Phase 2 |
 | iperf3 (`iperf3`) | | Fixed. Phase 2 |
 | FreshRSS (`freshrss`) | | Fixed. Phase 3 |
+| Music Assistant (`musicassistant`) | | Fixed. Phase 3 |
+| Now playing service (`nowplaying`) | | Fixed. Phase 3 |
+| Photo frame (`immichframe`) | | Fixed. Phase 3 |
+| Now playing display and photo frame Pi | | Reserved. Phase 3 |
+| Record recognizer (`vinylid`) | | Reserved. Phase 3 |
+| Game server (`minecraft`) | | Fixed. Phase 3, only with spare capacity |
+| Camera recorder (`frigate`) and backup server (`pbs`) | | Fixed. Phase 4 |
 | Ecowitt gateway | | Reserved. Phase 3, only if you choose Ecowitt soil sensors |
 
 ## DNS design

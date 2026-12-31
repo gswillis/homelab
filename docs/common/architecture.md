@@ -1,6 +1,6 @@
 # Architecture
 
-Last updated: 2026-12-23 (rebuilt after a lost working copy; phases 1 to 4, operations, extra services, sensor plan, network performance, phase 3 and phase 4 added)
+Last updated: 2026-12-26 (all phase 3 and phase 4 ideas added, now playing display and record player recognition)
 
 This is the design reference to check before spending any money. Each decision is recorded with the choice, the reasons, the cost if it turns out wrong, and what would change it. Update it whenever a decision changes.
 
@@ -8,8 +8,8 @@ This is the design reference to check before spending any money. Each decision i
 
 - **Phase 1: basic server functionality.** Network, the mini PC, Proxmox, Pi-hole, Home Assistant, Immich, Forgejo, backups and power, plus operations and monitoring (`docs/phase_1/operations.md`). Checklist: `docs/phase_1/server-day-checklist.md`.
 - **Phase 2: adding functionality.** Jellyfin, the offline library, displays, the smart mirror, Govee water sensors, remote access, spare gear, extra services (`docs/phase_2/extra-services.md`) and network performance (`docs/phase_2/network-performance.md`). Checklist: `docs/phase_2/phase-2-checklist.md`.
-- **Phase 3: fun, medium goals.** The Christmas tree and exterior lights (`docs/phase_3/christmas-tree.md`, checklist `docs/phase_3/phase-3-checklist.md`), a live info dashboard (`docs/phase_3/info-dashboard.md`) and soil and garden sensors (`docs/phase_3/garden-sensors.md`). More ranked ideas are in `docs/common/ideas-phase-3-4.md`.
-- **Phase 4: big lifts.** Long-term goals such as offsite backup, local cameras, smart EV charging and a network rebuild, to be subdivided and prioritized later. See `docs/phase_4/phase-4-overview.md`.
+- **Phase 3: fun, medium goals.** The Christmas tree and exterior lights (`docs/phase_3/christmas-tree.md`, checklist `docs/phase_3/phase-3-checklist.md`), a live info dashboard (`docs/phase_3/info-dashboard.md`) and soil and garden sensors (`docs/phase_3/garden-sensors.md`). Ten more fun projects (`docs/phase_3/fun-projects.md`), a now playing display (`docs/phase_3/now-playing-display.md`) and record player recognition (`docs/phase_3/vinyl-recognition.md`) were added on 2026-12-26. The ranking is in `docs/common/ideas-phase-3-4.md`.
+- **Phase 4: big lifts.** Long-term goals such as offsite backup, local cameras, smart EV charging and a network rebuild, to be subdivided and prioritized later. See `docs/phase_4/phase-4-overview.md`, `docs/phase_4/big-lifts.md` and `docs/phase_4/phase-4-checklist.md`.
 - **Common:** decisions and notes that apply to every phase.
 
 Each decision below has a **Phase** line. Phase 2 starts only after the phase 1 checks pass, and phase 3 builds on a working phase 1.
@@ -481,11 +481,11 @@ Status values: Decided, Open.
 - **Details:** `docs/common/sensor-plan.md`.
 - **Status:** Open. Waiting on the floor plan.
 
-### D37. Parked ideas
+### D37. Parked ideas, now phase 4
 
-- **Phase:** Phase 4 candidates
-- **Choice:** local camera recording (Frigate) and a local voice assistant were considered and left out of phase 2. They are now phase 4 candidates (`docs/phase_4/phase-4-overview.md`).
-- **Status:** Parked 2026-12-11, now a phase 4 candidate.
+- **Phase:** Phase 4
+- **Choice:** local camera recording (Frigate) and a local voice assistant were left out of phase 2. They are now phase 4 big lifts (D53 and D58).
+- **Status:** Included in phase 4 on 2026-12-26.
 
 ### D38. Live info dashboard
 
@@ -504,6 +504,173 @@ Status values: Decided, Open.
 - **Rules:** require a reading to stay low for a while before alerting, and add a failsafe to any automatic watering.
 - **Details:** `docs/phase_3/garden-sensors.md`.
 - **Status:** Decided to do it, later. Hold purchases until after the move.
+
+### D40. Lighting scenes and routines
+
+- **Phase:** Phase 3
+- **Choice:** scenes (movie, reading, goodnight), a sunrise wake-up and motion path lights, using local Zigbee or Z-Wave bulbs and switches.
+- **Watch out:** bulbs behind ordinary wall switches stop working when the switch is off.
+- **Details:** `docs/phase_3/fun-projects.md` (project 1)
+- **Status:** Included 2026-12-26.
+
+### D41. Appliance cycle alerts
+
+- **Phase:** Phase 3
+- **Choice:** a phone alert when the washer, dryer or dishwasher finishes.
+- **Rule:** a metering plug only suits 120 V appliances within its limit. Use a clamp-on energy monitor or a vibration sensor for big or 240 V appliances.
+- **Details:** `docs/phase_3/fun-projects.md` (project 2)
+- **Status:** Included 2026-12-26.
+
+### D42. Movie night scene
+
+- **Phase:** Phase 3
+- **Choice:** one button that dims the lights and turns on the Samsung TV.
+- **Watch out:** TV power-on support depends on the model, and Samsung TVs can drop off the network in standby.
+- **Details:** `docs/phase_3/fun-projects.md` (project 3)
+- **Status:** Included 2026-12-26.
+
+### D43. Family photo frame from Immich
+
+- **Phase:** Phase 3
+- **Choice:** ImmichFrame or Immich Kiosk on a Pi and a display.
+- **Rule:** use a dedicated limited Immich account for the frame, because it holds an API key.
+- **Details:** `docs/phase_3/fun-projects.md` (project 4)
+- **Status:** Included 2026-12-26.
+
+### D44. Multi-room music
+
+- **Phase:** Phase 3
+- **Choice:** Music Assistant (`musicassistant`) bringing Spotify and your own music into one library, played on several speakers.
+- **Watch out:** updates have occasionally broken Spotify sign-in.
+- **Details:** `docs/phase_3/fun-projects.md` (project 5)
+- **Status:** Included 2026-12-26.
+
+### D45. Climate comfort automations
+
+- **Phase:** Phase 3
+- **Choice:** humidity-driven bathroom fan, fans that follow temperature, and a window-open pause, after the move.
+- **Watch out:** do not automate heating or cooling equipment you do not understand.
+- **Details:** `docs/phase_3/fun-projects.md` (project 6)
+- **Status:** Included 2026-12-26.
+
+### D46. Air quality and weather station
+
+- **Phase:** Phase 3
+- **Choice:** indoor air quality and an outdoor weather station, possibly sharing an Ecowitt gateway with the soil sensors.
+- **Details:** `docs/phase_3/fun-projects.md` (project 7)
+- **Status:** Included 2026-12-26.
+
+### D47. Guest mode
+
+- **Phase:** Phase 3
+- **Choice:** a dashboard QR code for the guest Wi-Fi and a visitors scene.
+- **Details:** `docs/phase_3/fun-projects.md` (project 8)
+- **Status:** Included 2026-12-26.
+
+### D48. Window coverings
+
+- **Phase:** Phase 3
+- **Choice:** motorized blinds on Zigbee or Z-Wave, after the move.
+- **Details:** `docs/phase_3/fun-projects.md` (project 9)
+- **Status:** Included 2026-12-26. Hold until after the move.
+
+### D49. Local game server
+
+- **Phase:** Phase 3
+- **Choice:** a household game server (`minecraft`) with a memory limit, only with spare capacity.
+- **Details:** `docs/phase_3/fun-projects.md` (project 10)
+- **Status:** Included 2026-12-26. Low priority.
+
+### D50. Now playing display
+
+- **Phase:** Phase 3
+- **Choice:** a screen outside the office showing the current song, the last ten songs and a short "today's vibe" line. A local `nowplaying` service gathers plays from Spotify, Jellyfin, Music Assistant and the record player recognizer, and serves a web page to a Pi or tablet.
+- **Facts:** Spotify closed its audio features and analysis endpoints to new apps in November 2024, so the vibe line is built from tags, with optional local analysis of owned files or a language model.
+- **Privacy:** add a private mode, keep history local, and keep keys out of git.
+- **Details:** `docs/phase_3/now-playing-display.md`
+- **Status:** Included 2026-12-26. History option, vibe method and display are open.
+
+### D51. Record player recognition
+
+- **Phase:** Phase 3
+- **Choice:** identify records on the dumb record player and publish the track to Home Assistant, so the display can show it.
+- **Facts:** no recognizer is fully local. Fingerprints are computed locally and matched against online databases (Shazam, ACRCloud or AcoustID). Options include the Vinyl Listener Home Assistant app, Spindle, a Music Assistant provider, and an album-first approach with local fingerprints. NFC tags on sleeves are a fully local fallback.
+- **Hardware:** a line feed with a phono preamp and a USB audio adapter beats a microphone.
+- **Details:** `docs/phase_3/vinyl-recognition.md`
+- **Status:** Included 2026-12-26. Record player model and the option are open.
+
+### D52. Offsite backup and redundancy
+
+- **Phase:** Phase 4
+- **Choice:** a second small machine for backups and a secondary Pi-hole, plus an encrypted offsite copy of irreplaceable data.
+- **Why:** the data SSD has no mirror.
+- **Details:** `docs/phase_4/big-lifts.md` (lift 1)
+- **Status:** Included 2026-12-26. To be subdivided.
+
+### D53. Local camera recording (Frigate)
+
+- **Phase:** Phase 4
+- **Choice:** Frigate in its own VM on hardware with video decoding, with PoE cameras. Parked earlier as P2-2.
+- **Depends on:** structured wiring (D56), ideally the network rebuild (D55).
+- **Details:** `docs/phase_4/big-lifts.md` (lift 2)
+- **Status:** Included 2026-12-26. To be subdivided.
+
+### D54. Smart EV charging and energy management
+
+- **Phase:** Phase 4
+- **Choice:** a Level 2 charger with local control and energy reporting, installed by an electrician. Choose one scheduler.
+- **Details:** `docs/phase_4/big-lifts.md` (lift 3)
+- **Status:** Included 2026-12-26. After the move.
+
+### D55. Network rebuild
+
+- **Phase:** Phase 4
+- **Choice:** your own router and access points, VLANs and wired backhaul, using the spare Ubiquiti gear as a start.
+- **Details:** `docs/phase_4/big-lifts.md` (lift 4)
+- **Status:** Included 2026-12-26. After the core system is stable and the move.
+
+### D56. Structured wiring
+
+- **Phase:** Phase 4
+- **Choice:** Ethernet runs, a patch panel, a PoE switch and a small cabinet.
+- **Details:** `docs/phase_4/big-lifts.md` (lift 5)
+- **Status:** Included 2026-12-26. Early in a new home.
+
+### D57. Entry and access
+
+- **Phase:** Phase 4
+- **Choice:** a smart lock, a video doorbell and a garage controller with local control where possible.
+- **Details:** `docs/phase_4/big-lifts.md` (lift 6)
+- **Status:** Included 2026-12-26.
+
+### D58. Local voice assistant
+
+- **Phase:** Phase 4
+- **Choice:** Home Assistant Assist with local speech services and a speaker. Parked earlier as P2-3.
+- **Details:** `docs/phase_4/big-lifts.md` (lift 7)
+- **Status:** Included 2026-12-26.
+
+### D59. Power resilience
+
+- **Phase:** Phase 4
+- **Choice:** a larger or online UPS, outage alerts and a plan for backup power.
+- **Rule:** never connect a generator without a proper transfer switch.
+- **Details:** `docs/phase_4/big-lifts.md` (lift 8)
+- **Status:** Included 2026-12-26.
+
+### D60. NAS and storage expansion
+
+- **Phase:** Phase 4
+- **Choice:** a separate NAS with mirrored drives, if data outgrows the data SSD (Option B revisited).
+- **Details:** `docs/phase_4/big-lifts.md` (lift 9)
+- **Status:** Included 2026-12-26. Only when needed.
+
+### D61. Local AI services
+
+- **Phase:** Phase 4
+- **Choice:** a local language model for Assist, document tagging or search, on dedicated hardware.
+- **Details:** `docs/phase_4/big-lifts.md` (lift 10)
+- **Status:** Included 2026-12-26. Needs hardware you do not have.
 
 ## Failure walkthrough
 
@@ -540,6 +707,11 @@ For each scenario: the planned answer, what you need to build so the answer is t
 | A config export leaks a secret | A password or key reaches git | Review the diff, keep `secrets.yaml` ignored, and rotate anything that leaked | [ ] |
 | Wi-Fi or internet slower than the plan | Streams buffer and pages crawl | Baseline test, find the bottleneck, fix placement, backhaul or cabling | [ ] |
 | A new service uses too much memory | Other containers slow or stop | Check memory after each service, and plan 32 GB of RAM | [ ] |
+| Now playing source goes offline | The screen shows an old song or the idle state | Show a clear idle state, keep history local, and test each source failing | [ ] |
+| Record recognition misses or is wrong | The wrong song, or no song, appears | Expect misses, show an unknown record state, add a manual override and NFC tags | [ ] |
+| An offsite backup fails or cannot be restored | You find out when you need it | Test a restore from each copy, and alert on failures | [ ] |
+| Camera storage fills | Recording stops or the oldest footage is lost | Size the video drive from the camera count, and alert before it fills | [ ] |
+| A big lift cuts the internet or power | The household loses service | Tell the household, do it when nobody is online, and keep a rollback plan | [ ] |
 | A streaming app breaks after the Pi-hole switch | Netflix, Hulu or another app stops loading | Allowlist the blocked domain in Pi-hole, or turn Custom DNS off in the eero app to go back | [ ] |
 
 ### What changes with a NAS (Option B)
@@ -615,6 +787,7 @@ Do these before trusting the system with the only copy of anything.
 | Offline library check | Plug in the cold drive and compare checksums with the manifest | Every file matches | Every 6 to 12 months |
 | Leak sensor test | Touch the sensor contacts with a wet finger | The alert reaches you, with the server off too | Monthly, after setup |
 | Alert test | Send a test alert down every path | Each one arrives | After setup, and every quarter |
+| Offsite restore test | Restore a folder from the offsite copy | Files open and match | After setup, and every year |
 | Network baseline | Run wired, Wi-Fi and iperf3 tests | Wired is near the plan speed, and Wi-Fi meets your targets | After the move, and every quarter |
 
 Repeat the restore drills about every three months.
@@ -646,7 +819,10 @@ Repeat the restore drills about every three months.
 - [ ] Exterior lights (phase 3): list the strings, check outlets and the winter low against each plug's rated range, then choose the plug type after the move.
 - [ ] Info dashboard (phase 3): list your interests, and choose the display.
 - [ ] Garden sensors (phase 3): list the plants and zones, and choose a sensor type after the move.
-- [ ] Phase 3 and phase 4 ideas: choose from `docs/common/ideas-phase-3-4.md`.
+- [x] Phase 3 and phase 4 ideas: all included on 2026-12-26 (D40 to D61).
+- [ ] Now playing display: the history option (local or Last.fm), the vibe method and the display hardware.
+- [ ] Record player: the model, whether it has a phono preamp, and the recognition option.
+- [ ] Phase 4: the order and budget for each big lift.
 - [ ] Confirm the mini PC's slots (2.5" SATA bay or a second M.2) and whether it includes a system SSD.
 - [ ] Map sizes for the United States, Canada and the world, once downloaded.
 - [ ] Samsung TV model year, and whether the Jellyfin app is available for it (sideload or a streaming device if not).

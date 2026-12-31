@@ -5,8 +5,8 @@ The docs are split by phase.
 - **common:** applies to every phase. The architecture, the diagrams, the device inventory, naming, accounts and tools, the plan, the household guide, the issues list, the sensor plan, the ideas and the moving plan.
 - **phase_1:** implementing basic server functionality: the network, the server, Pi-hole, Home Assistant, Immich, Forgejo, backups, power, and operations and monitoring.
 - **phase_2:** adding functionality: Jellyfin, the offline library, the smart mirror, water leak sensors, extra services, network performance, displays, remote access and spare gear.
-- **phase_3:** fun, medium goals and quality-of-life projects: the Christmas tree and exterior lights, a live info dashboard, and soil and garden sensors.
-- **phase_4:** big lifts and long-term goals, to be subdivided and prioritized later.
+- **phase_3:** fun, medium goals and quality-of-life projects: the Christmas tree and exterior lights, a live info dashboard, soil and garden sensors, ten more fun projects, a now playing display and record player recognition.
+- **phase_4:** big lifts and long-term goals (offsite backup, cameras, EV charging, a network rebuild and more), each to be subdivided and prioritized later.
 
 Phase 2 starts only after the phase 1 checks pass. Phase 3 builds on a working phase 1.
 
@@ -14,7 +14,7 @@ Phase 2 starts only after the phase 1 checks pass. Phase 3 builds on a working p
 
 | File | What it is |
 |---|---|
-| `common/architecture.md` | Design options, decisions D1 to D39, failure walkthrough, runbooks, drills, open decisions |
+| `common/architecture.md` | Design options, decisions D1 to D61, failure walkthrough, runbooks, drills, open decisions |
 | `common/flow-diagrams.md` | Today's flow and the full plan as diagrams, with phase 2 and phase 3 items marked |
 | `common/devices.md` | Inventory of sensors and other devices |
 | `common/naming-scheme.md` | How to name rooms, devices, containers and VMs |
@@ -58,6 +58,9 @@ Phase 2 starts only after the phase 1 checks pass. Phase 3 builds on a working p
 | `phase_3/phase-3-checklist.md` | Checklist for everything in phase 3 |
 | `phase_3/christmas-tree.md` | Automating a dumb Christmas tree: options, parts, safety, automations, checklist |
 | `phase_3/exterior-lights.md` | Strings of exterior lights: outdoor plugs, cold ratings, load, GFCI, zones, automations |
+| `phase_3/fun-projects.md` | Ten fun projects: lighting, appliance alerts, movie night, photo frame, music, climate, air quality, guest mode, blinds, game server |
+| `phase_3/now-playing-display.md` | A screen outside the office showing what you are listening to, the last ten songs and today's vibe |
+| `phase_3/vinyl-recognition.md` | Recognizing records on a dumb record player, and feeding the display |
 | `phase_3/info-dashboard.md` | Live sports, news and interests, driven by a parameters file |
 | `phase_3/garden-sensors.md` | Soil moisture and garden sensors for indoor and outdoor plants |
 
@@ -65,6 +68,8 @@ Phase 2 starts only after the phase 1 checks pass. Phase 3 builds on a working p
 
 | File | What it is |
 |---|---|
+| `phase_4/big-lifts.md` | Staged checklists for all ten big lifts |
+| `phase_4/phase-4-checklist.md` | Summary checklist for phase 4 |
 | `phase_4/phase-4-overview.md` | The big-lift candidates, dependencies, and how to subdivide and prioritize them |
 
 ## Rules for new docs

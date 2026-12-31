@@ -60,6 +60,14 @@ Pick names once and keep them. Renaming entities later breaks dashboards and aut
 | Radicale container | `radicale` |
 | iperf3 and speed test container | `iperf3` |
 | Feed reader container (info dashboard) | `freshrss` |
+| Music Assistant | `musicassistant` |
+| Photo frame service | `immichframe` |
+| Now playing service | `nowplaying` |
+| Record recognizer | `vinylid` |
+| Game server | `minecraft` |
+| Camera recorder (phase 4) | `frigate` |
+| Backup server (phase 4) | `pbs` |
+| Local AI service (phase 4) | `localai` |
 | Test VM | `test-` plus a short label |
 
 Proxmox IDs: 100s for infrastructure, 200s for apps, 900s for tests.

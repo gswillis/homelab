@@ -15,7 +15,7 @@ Everything stays inside our home. Nothing here can be reached from outside, so s
 - **Phase 1 is the basics:** ad blocking, photo storage and smart sensors. This comes first.
 - **Phase 2 adds more:** our music, an offline copy of Wikipedia and maps, a smart mirror, water leak sensors, and a place for our scanned papers.
 - **Phase 3 is fun things:** Christmas lights that switch on and off by themselves, a sports and news screen, and sensors that tell us when a plant needs water.
-- **Phase 4 is big projects for the long term.**
+- **Phase 4 is big projects for the long term:** safer backups, cameras, car charging and a faster network. These are planned, not started.
 
 Anything marked "later" in this guide is phase 2 or later.
 
@@ -29,6 +29,8 @@ Anything marked "later" in this guide is phase 2 or later.
 | Music (later) | Plays our own music files on the TV and phones | Our music at home, without a subscription |
 | Water leak sensors (later) | Warn us if water starts leaking | An alert on our phones |
 | Christmas tree and outdoor lights (later) | Switch the tree and outdoor lights on at dusk and off at night | The lights come on by themselves. You can still use the plugs manually |
+| Now playing screen (later) | Shows what song is playing, including from the record player | A screen outside the office |
+| Photo frame (later) | Shows our family photos on a screen | A slideshow in the house |
 | Sports and news screen (later) | Shows our team scores and headlines on a screen | Live info, set up by the person in charge |
 | Plant sensors (later) | Tell us when a plant needs water | An alert on our phones |
 

@@ -183,3 +183,76 @@ Legend:
 | Claude | Chat with copy and paste | Same, plus your configs already in git to paste from |
 
 Moving to Forgejo is just adding a second remote to your existing repo and pushing. Your history comes with it.
+
+## 4. Phase 3 and phase 4 additions
+
+How the later phases connect to the core system. Amber boxes are phase 3, and red boxes are phase 4.
+
+```mermaid
+flowchart LR
+    HA["Home Assistant"]
+    IMMICH["Immich"]
+    JF["Jellyfin"]
+    DATA["Data SSD"]
+    SPOT["Spotify"]
+
+    subgraph P3["Phase 3"]
+        TT["Record player"]
+        VINYL["Vinyl recognizer"]
+        NP["Now playing service"]
+        SCREEN["Display outside the office"]
+        MAS["Music Assistant"]
+        SPEAKERS["Speakers in several rooms"]
+        FRAME["Photo frame"]
+        LIGHTS["Lighting scenes"]
+        APPL["Appliance cycle alerts"]
+        AIRQ["Air quality and weather"]
+        GAME["Game server"]
+    end
+
+    subgraph P4["Phase 4"]
+        OFFSITE["Offsite backup and redundancy"]
+        WIRING["Structured wiring"]
+        NETRB["Network rebuild"]
+        CAMS["Local cameras"]
+        EVSE["EV charger and energy"]
+        ENTRY["Smart lock and doorbell"]
+        VOICE["Local voice assistant"]
+        POWER["Power resilience"]
+        NASX["NAS and storage expansion"]
+        LOCALAI["Local AI services"]
+    end
+
+    SPOT --> NP
+    JF --> NP
+    MAS --> NP
+    HA --> NP
+    TT --> VINYL
+    VINYL -->|"MQTT"| HA
+    NP --> SCREEN
+    MAS --> SPEAKERS
+    IMMICH --> FRAME
+    HA --> LIGHTS
+    HA --> APPL
+    AIRQ --> HA
+
+    DATA --> OFFSITE
+    WIRING --> NETRB
+    WIRING --> CAMS
+    NETRB --> CAMS
+    CAMS -.-> ENTRY
+    HA --> EVSE
+    HA --> VOICE
+    MAS -.-> VOICE
+    HA --> POWER
+    OFFSITE -.-> NASX
+    VOICE -.-> LOCALAI
+
+    classDef phase3 fill:#FAEEDA,stroke:#854F0B,color:#412402
+    classDef phase4 fill:#FAECE7,stroke:#993C1D,color:#4A1B0C
+    class TT,VINYL,NP,SCREEN,MAS,SPEAKERS,FRAME,LIGHTS,APPL,AIRQ,GAME phase3
+    class OFFSITE,WIRING,NETRB,CAMS,EVSE,ENTRY,VOICE,POWER,NASX,LOCALAI phase4
+```
+
+Details: `docs/phase_3/fun-projects.md`, `docs/phase_3/now-playing-display.md`, `docs/phase_3/vinyl-recognition.md` and `docs/phase_4/big-lifts.md`.
+

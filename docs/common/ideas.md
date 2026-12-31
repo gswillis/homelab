@@ -247,4 +247,6 @@ All ideas were accepted except P2-2 and P2-3. New ideas can be added here in the
 | Soil moisture and garden sensors | Phase 3 | `docs/phase_3/garden-sensors.md` |
 | Christmas tree and exterior lights | Phase 3 | `docs/phase_3/christmas-tree.md` and `docs/phase_3/exterior-lights.md` |
 | Govee water leak sensors | Phase 2 | `docs/phase_2/water-sensors.md` |
-| More phase 3 and phase 4 ideas, ranked | Phase 3 and 4 | `docs/common/ideas-phase-3-4.md` |
+| More phase 3 and phase 4 ideas, ranked, all included | Phase 3 and 4 | `docs/common/ideas-phase-3-4.md` |
+| Now playing display | Phase 3 | `docs/phase_3/now-playing-display.md` |
+| Record player recognition | Phase 3 | `docs/phase_3/vinyl-recognition.md` |

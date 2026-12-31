@@ -1,8 +1,8 @@
 # Ideas for phase 3 and phase 4, ranked
 
-Last updated: 2026-12-23
+Last updated: 2026-12-26 (all twenty ideas included)
 
-Ten ideas for each phase, ranked by priority. Nothing here is in the plan yet. Tick one box per idea, and I will fold your choices into the architecture, checklists, README tracker and issues.
+Ten ideas for each phase, ranked by priority. On 2026-12-26 you chose to include all twenty ideas. They are now in the plan: phase 3 in `docs/phase_3/fun-projects.md` and phase 4 in `docs/phase_4/big-lifts.md`, with decisions D40 to D61 in the architecture.
 
 ## How the phases are defined
 
@@ -52,7 +52,7 @@ Facts below come from December 2026 searches where noted. Everything else is gen
 - **Needs:** smart bulbs or switches on Zigbee or Z-Wave (local), and the motion sensors from `docs/common/sensor-plan.md`.
 - **Watch out:** smart bulbs behind ordinary wall switches stop working when the switch is off. Prefer smart switches, or tell the household to leave the switch on.
 - **My take:** include first.
-- **Your decision:** [ ] Include in phase 3  [ ] Move to phase 4  [ ] Skip
+- **Decision:** Included in phase 3 on 2026-12-26. See `docs/phase_3/fun-projects.md`.
 
 ### P3-2. Appliance cycle alerts
 
@@ -61,7 +61,7 @@ Facts below come from December 2026 searches where noted. Everything else is gen
 - **Needs:** a sensor that suits each appliance. A plug with power metering works only for appliances on an ordinary 120 V outlet, within the plug's limit (the Wave Plug US is rated up to about 15 A and 1800 W). A washing machine can run close to that limit, and dryers and ovens use 240 V.
 - **Watch out:** for big or 240 V appliances, use a clamp-on energy monitor on the circuit (see P2-4) or a vibration sensor, not a smart plug. Follow the plug's load limits.
 - **My take:** include, but choose the sensor per appliance.
-- **Your decision:** [ ] Include in phase 3  [ ] Move to phase 4  [ ] Skip
+- **Decision:** Included in phase 3 on 2026-12-26. See `docs/phase_3/fun-projects.md`.
 
 ### P3-3. Movie night scene
 
@@ -70,7 +70,7 @@ Facts below come from December 2026 searches where noted. Everything else is gen
 - **Needs:** Home Assistant's Samsung TV integration, and lights from P3-1. Check what it can do for your model, because powering a TV on is often the limit.
 - **Watch out:** Samsung TVs sometimes drop off the network in standby.
 - **My take:** include after P3-1.
-- **Your decision:** [ ] Include in phase 3  [ ] Move to phase 4  [ ] Skip
+- **Decision:** Included in phase 3 on 2026-12-26. See `docs/phase_3/fun-projects.md`.
 
 ### P3-4. Family photo frame from Immich
 
@@ -79,7 +79,7 @@ Facts below come from December 2026 searches where noted. Everything else is gen
 - **Needs:** Immich running, a Raspberry Pi and a display (or a tablet with a kiosk browser). Immich Kiosk shows a slideshow in any browser. ImmichFrame can blend several accounts.
 - **Watch out:** a frame holds an API key to your library, so use a dedicated limited account and album. The tools are tied to Immich versions, and one ImmichFrame release needed Immich v3.2.0 or newer.
 - **My take:** include.
-- **Your decision:** [ ] Include in phase 3  [ ] Move to phase 4  [ ] Skip
+- **Decision:** Included in phase 3 on 2026-12-26. See `docs/phase_3/fun-projects.md`.
 
 ### P3-5. Multi-room music
 
@@ -88,7 +88,7 @@ Facts below come from December 2026 searches where noted. Everything else is gen
 - **Needs:** speakers that support a protocol Music Assistant can use, and your Spotify account for that source.
 - **Watch out:** a forum user reported a Spotify sign-in problem after one update, so expect occasional breakage. Check which protocols your speakers support.
 - **My take:** include if you have or want more than one speaker.
-- **Your decision:** [ ] Include in phase 3  [ ] Move to phase 4  [ ] Skip
+- **Decision:** Included in phase 3 on 2026-12-26. See `docs/phase_3/fun-projects.md`.
 
 ### P3-6. Climate comfort automations
 
@@ -97,7 +97,7 @@ Facts below come from December 2026 searches where noted. Everything else is gen
 - **Needs:** the sensors, a smart plug or switch for each fan, and a thermostat with a local integration, if you want that.
 - **Watch out:** do not automate heating or cooling equipment you do not understand. Check what your system supports in the new home.
 - **My take:** maybe, after the move.
-- **Your decision:** [ ] Include in phase 3  [ ] Move to phase 4  [ ] Skip
+- **Decision:** Included in phase 3 on 2026-12-26. See `docs/phase_3/fun-projects.md`.
 
 ### P3-7. Air quality and weather station
 
@@ -106,7 +106,7 @@ Facts below come from December 2026 searches where noted. Everything else is gen
 - **Needs:** sensors and a gateway. Check which are local and which need a cloud.
 - **Watch out:** cheap air quality sensors vary a lot, so treat the numbers as a guide.
 - **My take:** maybe.
-- **Your decision:** [ ] Include in phase 3  [ ] Move to phase 4  [ ] Skip
+- **Decision:** Included in phase 3 on 2026-12-26. See `docs/phase_3/fun-projects.md`.
 
 ### P3-8. Guest mode
 
@@ -115,7 +115,7 @@ Facts below come from December 2026 searches where noted. Everything else is gen
 - **Needs:** the eero guest network, and a dashboard.
 - **Watch out:** devices on the guest network cannot reach your server, by design.
 - **My take:** maybe. It is small.
-- **Your decision:** [ ] Include in phase 3  [ ] Move to phase 4  [ ] Skip
+- **Decision:** Included in phase 3 on 2026-12-26. See `docs/phase_3/fun-projects.md`.
 
 ### P3-9. Window coverings
 
@@ -124,7 +124,7 @@ Facts below come from December 2026 searches where noted. Everything else is gen
 - **Needs:** battery or wired motors with Zigbee or Z-Wave, and careful measuring. It can be expensive.
 - **Watch out:** it is windows-specific, so wait until you move and know the windows. Check whether you may modify them if you rent.
 - **My take:** later.
-- **Your decision:** [ ] Include in phase 3  [ ] Move to phase 4  [ ] Skip
+- **Decision:** Included in phase 3 on 2026-12-26. See `docs/phase_3/fun-projects.md`.
 
 ### P3-10. Local game server
 
@@ -133,7 +133,7 @@ Facts below come from December 2026 searches where noted. Everything else is gen
 - **Needs:** a container with several GB of memory, depending on players. Keep it off the production VMs.
 - **Watch out:** it can steal CPU and memory from the core services. With no remote access, only people on your network can join, unless you later add Tailscale.
 - **My take:** low priority, and only if there is spare capacity.
-- **Your decision:** [ ] Include in phase 3  [ ] Move to phase 4  [ ] Skip
+- **Decision:** Included in phase 3 on 2026-12-26. See `docs/phase_3/fun-projects.md`.
 
 # Phase 4: ten big lifts
 
@@ -146,7 +146,7 @@ Each of these will be subdivided into stages (research, decision, budget, instal
 - **Needs:** a second machine (Proxmox Backup Server, for example, is usually run on separate hardware), more storage, and an encrypted offsite copy.
 - **Watch out:** every copy needs testing, and an offsite copy depends on your upload speed. Prices were not checked.
 - **My take:** rank 1.
-- **Your decision:** [ ] Include in phase 4  [ ] Later  [ ] Skip
+- **Decision:** Included in phase 4 on 2026-12-26. See `docs/phase_4/big-lifts.md`.
 
 ### P4-2. Local camera recording (Frigate)
 
@@ -155,7 +155,7 @@ Each of these will be subdivided into stages (research, decision, budget, instal
 - **Watch out:** video fills drives fast, so keep it off the photo SSD. One community user reported camera trouble on the same machine making their Zigbee network unreliable, so run it in its own VM. Think about privacy for visitors and neighbors.
 - **Depends on:** structured wiring (P4-5) and ideally the network rebuild (P4-4).
 - **My take:** rank 2.
-- **Your decision:** [ ] Include in phase 4  [ ] Later  [ ] Skip
+- **Decision:** Included in phase 4 on 2026-12-26. See `docs/phase_4/big-lifts.md`.
 
 ### P4-3. Smart EV charging and energy management
 
@@ -165,7 +165,7 @@ Each of these will be subdivided into stages (research, decision, budget, instal
 - **Needs:** an electrician and enough panel capacity, plus the panel monitor from P2-4. Do not use a smart plug on an EV charger.
 - **Watch out:** installation costs and permits. Prices were not checked.
 - **My take:** rank 3, after the move.
-- **Your decision:** [ ] Include in phase 4  [ ] Later  [ ] Skip
+- **Decision:** Included in phase 4 on 2026-12-26. See `docs/phase_4/big-lifts.md`.
 
 ### P4-4. Network rebuild
 
@@ -174,7 +174,7 @@ Each of these will be subdivided into stages (research, decision, budget, instal
 - **Watch out:** a mistake takes the whole house offline. Do it when nobody is online, after the core system is stable and after the move.
 - **Depends on:** structured wiring (P4-5) for the best results.
 - **My take:** rank 4.
-- **Your decision:** [ ] Include in phase 4  [ ] Later  [ ] Skip
+- **Decision:** Included in phase 4 on 2026-12-26. See `docs/phase_4/big-lifts.md`.
 
 ### P4-5. Structured wiring
 
@@ -183,7 +183,7 @@ Each of these will be subdivided into stages (research, decision, budget, instal
 - **Needs:** cable, tools or a low-voltage contractor, and permission if you rent.
 - **Watch out:** drilling and fire-stopping rules. Do it before the walls are finished and the furniture is set.
 - **My take:** rank 5. Do it early in a new home if you plan the others.
-- **Your decision:** [ ] Include in phase 4  [ ] Later  [ ] Skip
+- **Decision:** Included in phase 4 on 2026-12-26. See `docs/phase_4/big-lifts.md`.
 
 ### P4-6. Entry and access
 
@@ -191,7 +191,7 @@ Each of these will be subdivided into stages (research, decision, budget, instal
 - **Needs:** a Z-Wave or Zigbee lock for local control. Many doorbells depend on a cloud, while PoE doorbells with a local stream work better with Frigate.
 - **Watch out:** keep a physical key and a battery plan. Check your lease or association rules. Security products are only as strong as their updates.
 - **My take:** rank 6.
-- **Your decision:** [ ] Include in phase 4  [ ] Later  [ ] Skip
+- **Decision:** Included in phase 4 on 2026-12-26. See `docs/phase_4/big-lifts.md`.
 
 ### P4-7. Local voice assistant
 
@@ -200,7 +200,7 @@ Each of these will be subdivided into stages (research, decision, budget, instal
 - **Watch out:** it is labelled a preview, and speech quality depends on your hardware and language. It shares the server with everything else.
 - **Pairs with:** P3-5 (multi-room music).
 - **My take:** rank 7.
-- **Your decision:** [ ] Include in phase 4  [ ] Later  [ ] Skip
+- **Decision:** Included in phase 4 on 2026-12-26. See `docs/phase_4/big-lifts.md`.
 
 ### P4-8. Power resilience
 
@@ -209,24 +209,29 @@ Each of these will be subdivided into stages (research, decision, budget, instal
 - **Needs:** runtime calculations, and an electrician for any generator or battery connection.
 - **Watch out:** never connect a generator to the house without a proper transfer switch.
 - **My take:** rank 8.
-- **Your decision:** [ ] Include in phase 4  [ ] Later  [ ] Skip
+- **Decision:** Included in phase 4 on 2026-12-26. See `docs/phase_4/big-lifts.md`.
 
 ### P4-9. NAS and storage expansion
 
 - **What:** a separate NAS with mirrored drives for photos, documents and media. This revisits Option B.
 - **Needs:** a 2-bay NAS and two drives, and an update to the backup plan. SSD prices are high in 2026, so check them.
 - **My take:** rank 9. Do it only if your data outgrows the data SSD.
-- **Your decision:** [ ] Include in phase 4  [ ] Later  [ ] Skip
+- **Decision:** Included in phase 4 on 2026-12-26. See `docs/phase_4/big-lifts.md`.
 
 ### P4-10. Local AI services
 
 - **What:** a local language model for Assist, smart tagging in Paperless-ngx, or search over your documents and photos.
 - **Needs:** a strong graphics card or a lot of memory. Your mini PC is not sized for it.
 - **My take:** rank 10. Revisit if you buy suitable hardware.
-- **Your decision:** [ ] Include in phase 4  [ ] Later  [ ] Skip
+- **Decision:** Included in phase 4 on 2026-12-26. See `docs/phase_4/big-lifts.md`.
 
-## How to decide
+## Added later by you
 
-1. Tick one box per idea.
-2. Tell me which numbers to include, and any rank changes you want.
-3. I will add phase 3 picks to `docs/phase_3/` and the checklist, and phase 4 picks to `docs/phase_4/`, with issues and diagram updates.
+| Idea | Phase | Where it went |
+|---|---|---|
+| Now playing display: "Sir is currently listening to ...", the last ten songs and "today's vibe" | Phase 3 | `docs/phase_3/now-playing-display.md` (D50) |
+| Recognizing records on a dumb record player | Phase 3 | `docs/phase_3/vinyl-recognition.md` (D51) |
+
+## What happened
+
+All twenty ideas were accepted. New ideas can be added here in the same format.

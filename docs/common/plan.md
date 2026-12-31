@@ -8,8 +8,8 @@ The docs in the repo are split by phase (see `docs/README.md`).
 
 - **Phase 1: basic server functionality.** The mini PC, Proxmox, Pi-hole, Home Assistant, Immich, Forgejo, backups, the UPS and the radio sticks. This is what the shopping table below covers. It now also includes operations and monitoring (see `docs/phase_1/operations.md`).
 - **Phase 2: adding functionality.** Extra services (`docs/phase_2/extra-services.md`), network performance (`docs/phase_2/network-performance.md`), Jellyfin and music, the offline library (Wikipedia and maps), displays, the smart mirror, Govee water leak sensors, remote access and the spare Ubiquiti gear.
-- **Phase 3: seasonal and fun automation.** The Christmas tree and exterior lights, a live info dashboard (sports, news and interests), and soil and garden sensors.
-- **Phase 4: big lifts.** Long-term goals to be subdivided and prioritized later, such as offsite backup, local cameras, smart EV charging and a network rebuild.
+- **Phase 3: fun, medium goals.** The Christmas tree and exterior lights, a live info dashboard, soil and garden sensors, ten more fun projects, a now playing display and record player recognition.
+- **Phase 4: big lifts.** Ten long-term goals to be subdivided and prioritized later: offsite backup, local cameras, smart EV charging, a network rebuild, structured wiring, entry and access, a local voice assistant, power resilience, a NAS and local AI.
 - **Common:** accounts, naming, security, source control and the move.
 
 The sections below are labeled where they belong to phase 2.
@@ -457,6 +457,20 @@ Added December 17, 2026.
 - **Live info dashboard:** scores, headlines and info matched to your interests, driven by a parameters file in the repo. Sports from the community TeamTracker integration (it uses ESPN's unofficial scoreboard endpoints, so it can break), news from RSS feeds and a feed reader. Details in `docs/phase_3/info-dashboard.md`.
 - **Soil and garden sensors:** indoor and outdoor plants, pots and beds reporting to Home Assistant. Soil sensors are indicative, not precise, and readings vary by brand, so calibrate. Options are Zigbee, Ecowitt with a gateway, Bluetooth, and ESPHome. Hold purchases until after the move. Details in `docs/phase_3/garden-sensors.md`.
 
+## Phase three: ten fun projects, now playing and records
+
+Added December 26, 2026. Details in `docs/phase_3/fun-projects.md`, `docs/phase_3/now-playing-display.md` and `docs/phase_3/vinyl-recognition.md`.
+
+- **Fun projects:** lighting scenes, appliance cycle alerts, a movie night scene, a family photo frame from Immich, multi-room music with Music Assistant, climate comfort automations, air quality and a weather station, guest mode, window coverings and a local game server.
+- **Now playing display:** a screen outside the office showing the current song, the last ten songs and a "today's vibe" line. Spotify closed its audio features endpoints to new apps in 2024, so the vibe comes from tags, local analysis of owned files, or a language model.
+- **Record player recognition:** no recognizer is fully local, because fingerprints are matched against online databases. Options are the Vinyl Listener Home Assistant app, Spindle, a Music Assistant provider, and an album-first approach, with NFC tags on sleeves as a local fallback. A line feed with a phono preamp beats a microphone.
+
+## Phase four: ten big lifts
+
+Added December 26, 2026. Staged checklists in `docs/phase_4/big-lifts.md`.
+
+Offsite backup and redundancy, local cameras (Frigate), smart EV charging and energy management, a network rebuild, structured wiring, entry and access, a local voice assistant, power resilience, NAS and storage expansion, and local AI services. Each will be subdivided and prioritized later, one at a time, after phases 1 and 2 are stable.
+
 ## Suggested build order
 
 1. Install Proxmox and give the server a fixed IP address.
@@ -488,3 +502,4 @@ Added December 17, 2026.
 - Phase 3: automate a dumb Christmas tree with a smart plug. Added December 10, 2026.
 - Added December 11, 2026: ten operations ideas to phase 1, eight extra services and a network performance item to phase 2, and a per-room sensor plan. Local cameras and a local voice assistant are parked.
 - Added December 17, 2026: a live info dashboard and soil and garden sensors, both in phase 3.
+- Added December 26, 2026: all ten phase 3 ideas, all ten phase 4 ideas, a now playing display and record player recognition.

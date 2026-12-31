@@ -4,7 +4,7 @@ Last updated: 2026-12-09
 
 This turns the open items into GitHub issues, grouped by phase. No issues have been created yet. Use GitHub Issues and a Projects board for tracking. Both are free on GitHub Free, so no Jira is needed.
 
-Labels `phase-1`, `phase-2`, `phase-3` and `common` show which phase an issue belongs to. Phase 2 starts after the phase 1 checks pass.
+Labels `phase-1`, `phase-2`, `phase-3`, `phase-4` and `common` show which phase an issue belongs to. Phase 2 starts after the phase 1 checks pass.
 
 ## Create them automatically
 
@@ -26,7 +26,8 @@ On GitHub, open the repo, then Projects, then New project, and choose Board. Add
 |---|---|---|
 | `phase-1` | `#1D76DB` | Phase 1: basic server functionality |
 | `phase-2` | `#534AB7` | Phase 2: adding functionality |
-| `phase-3` | `#BA7517` | Phase 3: seasonal and fun automation |
+| `phase-3` | `#BA7517` | Phase 3: fun, medium goals |
+| `phase-4` | `#993C1D` | Phase 4: big lifts |
 | `common` | `#6E7781` | Applies to every phase |
 | `hardware` | `#0E8A16` | Buying or installing hardware |
 | `network` | `#0075CA` | Router, DNS and addresses |
@@ -893,3 +894,236 @@ Labels: `phase-3`, `smart-home`, `waiting-on-hardware`
 - [ ] A dry alert that waits for the reading to stay low, and a daily summary
 - [ ] Low-battery alerts
 - [ ] Optional automatic watering, with a maximum run time and a leak or flow failsafe
+
+### 82. Fun: lighting scenes and routines
+
+Labels: `phase-3`, `smart-home`
+
+See `docs/phase_3/fun-projects.md`, project 1.
+
+- [ ] Pick bulbs or switches per room
+- [ ] Create the scenes, the sunrise routine and the night path lights
+- [ ] Tell the household how the switches should be left
+
+### 83. Fun: appliance cycle alerts
+
+Labels: `phase-3`, `smart-home`
+
+See `docs/phase_3/fun-projects.md`, project 2.
+
+- [ ] Check each appliance's label (volts and amps)
+- [ ] Choose a plug, a clamp-on monitor or a vibration sensor per appliance
+- [ ] Set the done rule and route the alert
+
+### 84. Fun: movie night scene
+
+Labels: `phase-3`, `smart-home`
+
+See `docs/phase_3/fun-projects.md`, project 3.
+
+- [ ] Check the Samsung TV integration for your model
+- [ ] Build the scene and a dashboard button
+
+### 85. Fun: family photo frame from Immich
+
+Labels: `phase-3`, `photos`, `hardware`
+
+See `docs/phase_3/fun-projects.md`, project 4.
+
+- [ ] Create a dedicated limited Immich user and album
+- [ ] Choose ImmichFrame or Immich Kiosk and check the Immich version
+- [ ] Set up the Pi or tablet and display
+
+### 86. Fun: multi-room music with Music Assistant
+
+Labels: `phase-3`, `media`, `smart-home`
+
+See `docs/phase_3/fun-projects.md`, project 5.
+
+- [ ] List the speakers and their protocols
+- [ ] Install Music Assistant, add Spotify and your own music
+- [ ] Group the speakers and test
+
+### 87. Fun: climate comfort automations
+
+Labels: `phase-3`, `smart-home`, `moving`
+
+See `docs/phase_3/fun-projects.md`, project 6. After the move.
+
+- [ ] Identify the HVAC equipment
+- [ ] Add the fan and window-open automations
+
+### 88. Fun: air quality and weather station
+
+Labels: `phase-3`, `smart-home`, `hardware`
+
+See `docs/phase_3/fun-projects.md`, project 7.
+
+- [ ] Choose sensors and a gateway, and check whether they are local
+- [ ] Place them and add the dashboard
+
+### 89. Fun: guest mode
+
+Labels: `phase-3`, `network`, `smart-home`
+
+See `docs/phase_3/fun-projects.md`, project 8.
+
+- [ ] Build the guest Wi-Fi QR card and the visitors scene
+
+### 90. Fun: window coverings
+
+Labels: `phase-3`, `hardware`, `smart-home`, `moving`
+
+See `docs/phase_3/fun-projects.md`, project 9. After the move.
+
+- [ ] Measure the windows and check whether you may modify them
+- [ ] Start with one window
+
+### 91. Fun: local game server
+
+Labels: `phase-3`, `software`
+
+See `docs/phase_3/fun-projects.md`, project 10.
+
+- [ ] Check spare capacity in Proxmox
+- [ ] Create the `minecraft` container with a memory limit and back up the world
+
+### 92. Now playing: choose the sources and the history option
+
+Labels: `phase-3`, `software`, `decision`
+
+See `docs/phase_3/now-playing-display.md`.
+
+- [ ] Choose the sources (Spotify, Jellyfin, Music Assistant, vinyl)
+- [ ] Choose the history option (local, or Last.fm)
+- [ ] Decide what "private mode" hides
+
+### 93. Now playing: build the service and the vibe rules
+
+Labels: `phase-3`, `software`, `waiting-on-hardware`
+
+- [ ] Build the `nowplaying` container and its web page
+- [ ] Keep the last ten songs
+- [ ] Write the tag-based vibe rules, and test with a few days of history
+- [ ] Ignore plays shorter than 30 seconds
+
+### 94. Now playing: choose and mount the display
+
+Labels: `phase-3`, `hardware`, `smart-home`
+
+- [ ] Choose a Pi with a small screen, a tablet, e-ink or an ESP32 display
+- [ ] Pick the spot outside the office, with power and a network
+- [ ] Test the idle state and a source failure
+
+### 95. Vinyl: check the record player and choose the recognition option
+
+Labels: `phase-3`, `hardware`, `decision`
+
+See `docs/phase_3/vinyl-recognition.md`.
+
+- [ ] Record the model, and whether it has a built-in phono preamp
+- [ ] Choose: Vinyl Listener (automatic), Spindle, a Music Assistant provider, or album first
+- [ ] Plan NFC tags on sleeves as a fallback
+
+### 96. Vinyl: hardware, setup and tests
+
+Labels: `phase-3`, `hardware`, `waiting-on-hardware`
+
+- [ ] Buy a USB audio adapter and an RCA Y-splitter, if using a line feed
+- [ ] Set up the recognizer and publish to Home Assistant over MQTT
+- [ ] Test several records, and note misses
+- [ ] Connect the result to the now playing display
+
+## Phase 4: big lifts
+
+### 97. Big lift 1: offsite backup and redundancy
+
+Labels: `phase-4`, `backup`
+
+See `docs/phase_4/big-lifts.md`, lift 1. Stages: research, decision, budget, prepare, install, test, document.
+
+- [ ] Research second machine options and cloud costs
+- [ ] Decide what goes offsite
+- [ ] Test a restore from each copy
+
+### 98. Big lift 2: local camera recording (Frigate)
+
+Labels: `phase-4`, `hardware`, `smart-home`
+
+See `docs/phase_4/big-lifts.md`, lift 2. Stages: research, decision, budget, prepare, install, test, document.
+
+- [ ] Decide camera count and privacy rules
+- [ ] Plan storage on its own drive
+- [ ] Depends on structured wiring
+
+### 99. Big lift 3: smart EV charging and energy management
+
+Labels: `phase-4`, `hardware`, `moving`
+
+See `docs/phase_4/big-lifts.md`, lift 3. Stages: research, decision, budget, prepare, install, test, document.
+
+- [ ] Choose the charger and the single scheduler
+- [ ] Panel capacity check and an electrician
+- [ ] Never use a smart plug on an EV charger
+
+### 100. Big lift 4: network rebuild
+
+Labels: `phase-4`, `network`
+
+See `docs/phase_4/big-lifts.md`, lift 4. Stages: research, decision, budget, prepare, install, test, document.
+
+- [ ] Plan VLANs and write a rollback plan
+- [ ] Use the spare Ubiquiti gear as a start, after the move
+
+### 101. Big lift 5: structured wiring
+
+Labels: `phase-4`, `hardware`, `moving`
+
+See `docs/phase_4/big-lifts.md`, lift 5. Stages: research, decision, budget, prepare, install, test, document.
+
+- [ ] Plan runs and the cabinet, and check permission if you rent
+- [ ] Label every cable and test each run
+
+### 102. Big lift 6: entry and access
+
+Labels: `phase-4`, `hardware`, `security`
+
+See `docs/phase_4/big-lifts.md`, lift 6. Stages: research, decision, budget, prepare, install, test, document.
+
+- [ ] Choose a local-control lock and doorbell
+- [ ] Keep a physical key and a battery plan
+
+### 103. Big lift 7: local voice assistant
+
+Labels: `phase-4`, `software`, `smart-home`
+
+See `docs/phase_4/big-lifts.md`, lift 7. Stages: research, decision, budget, prepare, install, test, document.
+
+- [ ] Check the current speaker and server requirements
+- [ ] Start with one room
+
+### 104. Big lift 8: power resilience
+
+Labels: `phase-4`, `hardware`
+
+See `docs/phase_4/big-lifts.md`, lift 8. Stages: research, decision, budget, prepare, install, test, document.
+
+- [ ] Calculate runtime for your load
+- [ ] An electrician and a transfer switch for any generator
+
+### 105. Big lift 9: NAS and storage expansion
+
+Labels: `phase-4`, `hardware`, `backup`
+
+See `docs/phase_4/big-lifts.md`, lift 9. Stages: research, decision, budget, prepare, install, test, document.
+
+- [ ] Only if data outgrows the data SSD
+- [ ] Plan the migration and a drive failure drill
+
+### 106. Big lift 10: local AI services
+
+Labels: `phase-4`, `software`, `decision`
+
+See `docs/phase_4/big-lifts.md`, lift 10. Stages: research, decision, budget, prepare, install, test, document.
+
+- [ ] Decide whether it is worth dedicated hardware

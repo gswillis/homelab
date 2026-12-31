@@ -2,22 +2,22 @@
 
 Last updated: 2026-12-23
 
-Phase 4 holds the large, long-term goals. Each one needs real money, wiring, an electrician or a second machine, so each will be subdivided and prioritized later. Nothing here is committed yet. The ranked list and the reasoning are in `docs/common/ideas-phase-3-4.md`.
+Phase 4 holds the large, long-term goals. Each one needs real money, wiring, an electrician or a second machine, so each will be subdivided and prioritized later. All ten candidates were included in the plan on 2026-12-26. Each is still to be subdivided and prioritized later. Staged checklists are in `docs/phase_4/big-lifts.md`, a summary checklist is in `docs/phase_4/phase-4-checklist.md`, and the ranked list and reasoning are in `docs/common/ideas-phase-3-4.md`.
 
 ## Candidates, in suggested priority order
 
-| Rank | Candidate | Status |
+| Rank | Included | Status |
 |---|---|---|
-| 1 | Offsite backup and redundancy | Candidate |
-| 2 | Local camera recording (Frigate) | Candidate. Parked earlier as P2-2 |
-| 3 | Smart EV charging and energy management | Candidate |
-| 4 | Network rebuild (own router, access points, VLANs) | Candidate |
-| 5 | Structured wiring | Candidate |
-| 6 | Entry and access (smart lock, doorbell) | Candidate |
-| 7 | Local voice assistant | Candidate. Parked earlier as P2-3 |
-| 8 | Power resilience | Candidate |
-| 9 | NAS and storage expansion | Candidate |
-| 10 | Local AI services | Candidate |
+| 1 | Offsite backup and redundancy | Included |
+| 2 | Local camera recording (Frigate) | Included. Parked earlier as P2-2 |
+| 3 | Smart EV charging and energy management | Included |
+| 4 | Network rebuild (own router, access points, VLANs) | Included |
+| 5 | Structured wiring | Included |
+| 6 | Entry and access (smart lock, doorbell) | Included |
+| 7 | Local voice assistant | Included. Parked earlier as P2-3 |
+| 8 | Power resilience | Included |
+| 9 | NAS and storage expansion | Included |
+| 10 | Local AI services | Included |
 
 ## How dependencies line up
 

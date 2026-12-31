@@ -41,6 +41,39 @@ Details in `docs/phase_3/garden-sensors.md`. After the move.
 - [ ] Add the dashboard, the dry alerts and the low-battery alerts
 - [ ] Decide on automatic watering, with a failsafe
 
+## Fun projects
+
+Details and notes for each are in `docs/phase_3/fun-projects.md`. One at a time.
+
+- [ ] Lighting scenes and routines
+- [ ] Appliance cycle alerts (choose the sensor per appliance)
+- [ ] Movie night scene
+- [ ] Family photo frame from Immich
+- [ ] Multi-room music with Music Assistant
+- [ ] Climate comfort automations
+- [ ] Air quality and weather station
+- [ ] Guest mode
+- [ ] Window coverings (after the move)
+- [ ] Local game server (only with spare capacity)
+
+## Now playing display
+
+Details in `docs/phase_3/now-playing-display.md`.
+
+- [ ] Decide the sources and the history option (local or Last.fm)
+- [ ] Build the `nowplaying` service and the web page
+- [ ] Write the vibe rules, and test with a few days of history
+- [ ] Choose and mount the display outside the office, with a private mode
+
+## Record player recognition
+
+Details in `docs/phase_3/vinyl-recognition.md`.
+
+- [ ] Check the record player and its phono preamp
+- [ ] Choose the recognition option (automatic, with NFC tags as a fallback)
+- [ ] Buy the USB audio adapter and splitter, set it up, and test with several records
+- [ ] Connect it to the now playing display
+
 ## After phase 3
 
 - [ ] Update the household guide and the plan with what you built
